@@ -121,7 +121,10 @@ export function ersteinstufungFor(category: AgeCategory | null): number {
 function monthsBetween(fromIso: string, toIso: string): number {
   const from = new Date(fromIso);
   const to = new Date(toIso);
-  return (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+  const months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
+  // A full month has only elapsed if the day-of-month has been reached.
+  // e.g. from=Aug 31, to=Sep 1: that's 0 complete months, not 1.
+  return to.getDate() < from.getDate() ? months - 1 : months;
 }
 
 /**

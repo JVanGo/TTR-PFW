@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   compareCompetitionPlayOrder,
+  inactivityDeductionAppliedAsOf,
+  isReturningAfterBreak,
   isYouthCompetition,
   ersteinstufungFor,
   isRealMatchRow,
@@ -100,6 +102,43 @@ describe("isRealMatchRow", () => {
     expect(isRealMatchRow("Ersteinstufung-Mindestwert")).toBe(false);
     expect(isRealMatchRow("Nachwuchs-Spielstärkezuwachs")).toBe(false);
     expect(isRealMatchRow("Inaktivitätsabzug")).toBe(false);
+  });
+});
+
+describe("inactivityDeductionAppliedAsOf", () => {
+  it("does not fire when fewer than 24 complete months have elapsed", () => {
+    // last match 31 Aug 2022 → 24 full months = 31 Aug 2024; 1 Aug 2024 is only 23 months
+    expect(inactivityDeductionAppliedAsOf("2022-08-31", "2024-08-01")).toBe(0);
+  });
+
+  it("fires at exactly 24 complete months", () => {
+    expect(inactivityDeductionAppliedAsOf("2022-08-31", "2024-08-31")).toBe(80);
+  });
+
+  it("fires one day after the 24-month anniversary", () => {
+    expect(inactivityDeductionAppliedAsOf("2022-08-31", "2024-09-01")).toBe(80);
+  });
+
+  it("escalates to stage 2 at 30 complete months", () => {
+    expect(inactivityDeductionAppliedAsOf("2022-01-15", "2024-07-15")).toBe(100);
+  });
+
+  it("escalates to stage 3 at 36 complete months", () => {
+    expect(inactivityDeductionAppliedAsOf("2022-01-15", "2025-01-15")).toBe(120);
+  });
+});
+
+describe("isReturningAfterBreak", () => {
+  it("is false when fewer than 12 complete months have elapsed", () => {
+    expect(isReturningAfterBreak("2023-06-30", "2024-06-01")).toBe(false);
+  });
+
+  it("is true at exactly 12 complete months", () => {
+    expect(isReturningAfterBreak("2023-06-30", "2024-06-30")).toBe(true);
+  });
+
+  it("is false for null (player never played)", () => {
+    expect(isReturningAfterBreak(null, "2024-01-01")).toBe(false);
   });
 });
 
