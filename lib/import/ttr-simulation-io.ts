@@ -1070,8 +1070,13 @@ export async function runSeasonSimulation(
   const { matchRows, summary, playerLastMatchDates } = await computeSeasonSimulation(supabase, log);
 
   log(`Replacing matches for season ${SEASON_LABEL}...`);
-  const { error: deleteError } = await supabase.from("matches").delete().eq("season", SEASON_LABEL);
-  if (deleteError) throw new Error(deleteError.message);
+
+  // Clear any stale draft rows left by a previous aborted run.
+  const { error: clearError } = await supabase
+    .from("season_draft")
+    .delete()
+    .eq("season", SEASON_LABEL);
+  if (clearError) throw new Error(clearError.message);
 
   // matchRows are in play order. A day can now end on more than one rating
   // (one per competition), so each row gets its own created_at, 1ms apart,
@@ -1083,11 +1088,22 @@ export async function runSeasonSimulation(
     ...toMatchesTableRow(row),
     created_at: new Date(insertStartMs + index).toISOString(),
   }));
+
+  // Write all new rows to the staging table while old data stays live.
   for (let i = 0; i < rows.length; i += 1000) {
     const chunk = rows.slice(i, i + 1000);
-    const { error } = await supabase.from("matches").insert(chunk);
+    const { error } = await supabase.from("season_draft").insert(chunk);
     if (error) throw new Error(error.message);
   }
+
+  // Atomically swap: delete old live rows and promote draft to live,
+  // all inside a single Postgres transaction. If this fails, old data
+  // is left completely intact.
+  const { error: commitError } = await supabase.rpc("commit_season_draft", {
+    p_season: SEASON_LABEL,
+  });
+  if (commitError) throw new Error(commitError.message);
+
   log(`  ${rows.length} match rows inserted.`);
 
   await applyLastMatchDatesToSupabase(supabase, playerLastMatchDates, log);
