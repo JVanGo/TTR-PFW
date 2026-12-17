@@ -6,7 +6,10 @@ export async function GET(request: NextRequest) {
   const code = url.searchParams.get("code");
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");
-  const next = url.searchParams.get("next") ?? "/admin";
+  const nextRaw = url.searchParams.get("next") ?? "/admin";
+  // Only allow relative paths — an absolute URL would bypass url.origin and
+  // redirect the user off-site after a successful login (open redirect).
+  const next = nextRaw.startsWith("/") && !nextRaw.startsWith("//") ? nextRaw : "/admin";
 
   const supabase = await createClient();
 
