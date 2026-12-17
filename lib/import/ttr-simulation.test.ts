@@ -256,8 +256,9 @@ describe("simulateSeason", () => {
     expect(aliceRows.map((r) => r.competition)).toEqual(["CH CAD (R1)", "CH SEN N2-D5 (R1)"]);
     expect(aliceRows[0].newTtr).toBe(1108);
     // Alice starts the senior match on 1108, not her start-of-day 1100.
+    // ttrDelta is now an exact float; round before comparing to the expected integer.
     const seniorDelta = Math.round(ratingDelta(1, winProbability(1108, 1100), 16));
-    expect(aliceRows[1].ttrDelta).toBe(seniorDelta);
+    expect(Math.round(aliceRows[1].ttrDelta)).toBe(seniorDelta);
     expect(aliceRows[1].newTtr).toBe(1108 + seniorDelta);
     // Carol sees Alice's rating after the youth game.
     expect(matchRows.find((r) => r.playerId === "c")!.opponentTtr).toBe(1108);
@@ -351,9 +352,10 @@ describe("simulateSeason", () => {
     expect(aliceRows[0].opponentTtr).toBe(1100);
     expect(aliceRows[0].newTtr).toBe(1108);
     // The second match must start from her post-first-match rating (1108), not her original 1100.
+    // ttrDelta is now an exact float; round the derived entering-rating before comparing.
     expect(aliceRows[1].matchDate).toBe("2025-09-05");
     const aliceTtrEnteringSecondMatch = aliceRows[1].newTtr - aliceRows[1].ttrDelta;
-    expect(aliceTtrEnteringSecondMatch).toBe(1108);
+    expect(Math.round(aliceTtrEnteringSecondMatch)).toBe(1108);
   });
 
   it("gives a u15 player K=24 (base 16 + the u15 bracket's own +8, not stacked with u21's +4)", () => {
@@ -754,7 +756,10 @@ describe("simulateSeason", () => {
       (r) => r.competition !== "Nachwuchs-Spielstärkezuwachs",
     );
     // The second match's starting point reflects the growth bonus already applied.
-    expect(cadetMatches[1].newTtr - cadetMatches[1].ttrDelta).toBe(cadetMatches[0].newTtr + 12);
+    // ttrDelta is now an exact float; round the derived entering-rating before comparing.
+    expect(Math.round(cadetMatches[1].newTtr - cadetMatches[1].ttrDelta)).toBe(
+      cadetMatches[0].newTtr + 12,
+    );
 
     expect(growthRowFor("b")).toBeUndefined(); // Espoirs: no growth bonus
     expect(growthRowFor("c")).toBeUndefined(); // adult: no growth bonus
