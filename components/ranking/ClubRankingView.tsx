@@ -11,7 +11,6 @@ import { LineupBuilder } from "@/components/ranking/LineupBuilder";
 interface Props {
   rows: RankingRow[];
   clubs: string[];
-  selectedLevel: string;
   initialClub: string;
   competitions: Competition[];
   teamCountsByCompetition: Record<string, Record<string, ClubTeamCount>>;
@@ -20,15 +19,13 @@ interface Props {
 }
 
 /**
- * The ranking narrowed by club and/or level, plus the Lineup Builder for the
- * club. With a club picked, `rows` holds only that club's players, so
- * picking another club in the dropdown loads that club's page (keeping the
- * class filter) rather than filtering locally.
+ * The ranking narrowed by club, plus the Lineup Builder for the club. With a
+ * club picked, `rows` holds only that club's players, so picking another club
+ * in the dropdown loads that club's page rather than filtering locally.
  */
 export function ClubRankingView({
   rows,
   clubs,
-  selectedLevel,
   initialClub,
   competitions,
   teamCountsByCompetition,
@@ -39,11 +36,9 @@ export function ClubRankingView({
   const [isPending, startTransition] = useTransition();
 
   const changeClub = (next: string) => {
-    const params = new URLSearchParams();
-    if (selectedLevel !== "All") params.set("level", selectedLevel);
-    if (next) params.set("club", next);
-    const query = params.toString();
-    startTransition(() => router.push(query ? `/ranking?${query}` : "/ranking"));
+    startTransition(() =>
+      router.push(next ? `/ranking?club=${encodeURIComponent(next)}` : "/ranking"),
+    );
   };
 
   // `rows` only ever contains roster-active players — lib/ranking.ts
@@ -58,13 +53,7 @@ export function ClubRankingView({
       }
       aria-busy={isPending}
     >
-      <RankingTable
-        rows={rows}
-        clubs={clubs}
-        selectedLevel={selectedLevel}
-        club={club}
-        onClubChange={changeClub}
-      />
+      <RankingTable rows={rows} clubs={clubs} club={club} onClubChange={changeClub} />
       {club && roster.length > 0 && (
         <LineupBuilder
           club={club}

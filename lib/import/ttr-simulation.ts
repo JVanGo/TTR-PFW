@@ -464,6 +464,16 @@ export function isYouthCompetition(competition: string): boolean {
 }
 
 /**
+ * True for a competition that spans multiple calendar days and must be
+ * treated as a single settlement unit — the national championships (CH NAT)
+ * can run over two days, but ratings are frozen for the whole event and
+ * settled once after the last day.
+ */
+export function isMultiDayCompetition(competition: string): boolean {
+  return competition.toUpperCase().startsWith("CH NAT");
+}
+
+/**
  * Within one day: youth competitions first, then everything else, each
  * alphabetically (so Crit MIN : Elim 1 comes before Elim 2, then Fin).
  * Ratings settle after each competition (see the main loop below).
@@ -701,15 +711,34 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
   }
 
   // Ratings are stable for a whole competition: every match/placement in one
-  // competition on a given date is scored using each player's rating as it
-  // stood BEFORE that competition began (nothing they, or their opponents, do
-  // earlier in the same competition moves the number mid-way). Its results
-  // are summed and applied once, when the competition ends, and every row
-  // from it displays the same settled "new TTR" — each row still shows its
-  // own individual point change (ttrDelta), just not its own running total.
-  // A player in two competitions on one day (e.g. CH CAD, then their senior
-  // league match) plays the second one on the rating the first settled to.
+  // competition is scored using each player's rating as it stood BEFORE that
+  // competition began. Its results are summed and applied once, when the
+  // competition ends, and every row from it displays the same settled "new TTR"
+  // — each row still shows its own individual point change (ttrDelta), just
+  // not its own running total. A player in two competitions on one day (e.g.
+  // CH CAD, then their senior league match) plays the second one on the rating
+  // the first settled to. Multi-day competitions (e.g. CH NAT) accumulate
+  // across all their days and settle once after the last day.
   // Until 2026-11-20 the whole day settled once instead.
+
+  // Pre-scan: for multi-day competitions, find the last date each one appears
+  // so we know when to settle.
+  const multiDayLastDate = new Map<string, string>();
+  for (const event of events) {
+    const comp = eventCompetition(event);
+    if (!isMultiDayCompetition(comp)) continue;
+    const existing = multiDayLastDate.get(comp);
+    if (!existing || event.isoDate > existing) multiDayLastDate.set(comp, event.isoDate);
+  }
+
+  interface MultiDayState {
+    delta: Map<string, number>;
+    matchCount: Map<string, number>;
+    touched: Set<string>;
+    rows: DayRow[];
+  }
+  const multiDayPending = new Map<string, MultiDayState>();
+
   let i = 0;
   while (i < events.length) {
     const dayIso = events[i].isoDate;
@@ -741,10 +770,37 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
 
     while (i < events.length && events[i].isoDate === dayIso) {
       const competitionNow = eventCompetition(events[i]);
-      const dayRows: DayRow[] = [];
-      const pendingDelta = new Map<string, number>();
-      const pendingMatchCount = new Map<string, number>();
-      const touched = new Set<string>();
+      const isMultiDay = isMultiDayCompetition(competitionNow);
+      // Multi-day competitions only settle on their last day.
+      const isLastDay = !isMultiDay || multiDayLastDate.get(competitionNow) === dayIso;
+
+      // For multi-day competitions, reuse the accumulated state from prior days;
+      // for single-day competitions, start fresh each time.
+      let dayRows: DayRow[];
+      let pendingDelta: Map<string, number>;
+      let pendingMatchCount: Map<string, number>;
+      let touched: Set<string>;
+
+      if (isMultiDay) {
+        if (!multiDayPending.has(competitionNow)) {
+          multiDayPending.set(competitionNow, {
+            delta: new Map(),
+            matchCount: new Map(),
+            touched: new Set(),
+            rows: [],
+          });
+        }
+        const mdState = multiDayPending.get(competitionNow)!;
+        dayRows = mdState.rows;
+        pendingDelta = mdState.delta;
+        pendingMatchCount = mdState.matchCount;
+        touched = mdState.touched;
+      } else {
+        dayRows = [];
+        pendingDelta = new Map();
+        pendingMatchCount = new Map();
+        touched = new Set();
+      }
 
       const addDelta = (key: string, amount: number) => {
         pendingDelta.set(key, (pendingDelta.get(key) ?? 0) + amount);
@@ -881,7 +937,7 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
         const kA = breakdownA.k;
         const paWinA = winProbability(ttrASnapshot, ttrBSnapshot);
         const resultA: 0 | 1 = match.a.won ? 1 : 0;
-        const deltaA = Math.round(ratingDelta(resultA, paWinA, kA));
+        const deltaA = ratingDelta(resultA, paWinA, kA);
 
         dayRows.push({
           settleKey: match.a.playerNameKey,
@@ -909,7 +965,7 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
           const kB = breakdownB.k;
           const paWinB = 1 - paWinA;
           const resultB: 0 | 1 = match.b.won ? 1 : 0;
-          const deltaB = Math.round(ratingDelta(resultB, paWinB, kB));
+          const deltaB = ratingDelta(resultB, paWinB, kB);
 
           dayRows.push({
             settleKey: stateBKey,
@@ -934,22 +990,31 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
         }
       }
 
-      // Settle the competition: apply every touched player's accumulated change once.
-      for (const key of touched) {
-        const state = states.get(key)!;
-        const delta = pendingDelta.get(key) ?? 0;
-        const matchesToday = pendingMatchCount.get(key) ?? 0;
-        state.ttr = state.ttr + delta;
-        state.careerMatches += matchesToday;
-        state.inactivityBonusRemaining = Math.max(0, state.inactivityBonusRemaining - matchesToday);
-        // `touched` is populated only via addDelta — placements and real
-        // graded wins/losses, never forfeits — so this is exactly "had a real
-        // result today," the right signal for the Inaktivitätsabzug clock.
-        state.lastMatchIsoDate = dayIso;
-      }
+      // Settle the competition: apply every touched player's accumulated change once,
+      // rounding the total once per competition (not per individual match).
+      // For multi-day competitions this only runs on the last day.
+      if (isLastDay) {
+        for (const key of touched) {
+          const state = states.get(key)!;
+          const delta = pendingDelta.get(key) ?? 0;
+          const matchesToday = pendingMatchCount.get(key) ?? 0;
+          state.ttr = Math.round(state.ttr + delta);
+          state.careerMatches += matchesToday;
+          state.inactivityBonusRemaining = Math.max(
+            0,
+            state.inactivityBonusRemaining - matchesToday,
+          );
+          // `touched` is populated only via addDelta — placements and real
+          // graded wins/losses, never forfeits — so this is exactly "had a real
+          // result today," the right signal for the Inaktivitätsabzug clock.
+          state.lastMatchIsoDate = dayIso;
+        }
 
-      for (const { settleKey, ...row } of dayRows) {
-        matchRows.push({ ...row, newTtr: states.get(settleKey)?.ttr ?? row.newTtr });
+        for (const { settleKey, ...row } of dayRows) {
+          matchRows.push({ ...row, newTtr: states.get(settleKey)?.ttr ?? row.newTtr });
+        }
+
+        if (isMultiDay) multiDayPending.delete(competitionNow);
       }
     }
   }

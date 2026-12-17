@@ -30,6 +30,26 @@ export const KLASSIERUNG_BANDS = [
 
 export type Klassierung = (typeof KLASSIERUNG_BANDS)[number];
 
+/** Each class with its DTR boundaries — used by the About page equivalence table. */
+export const KLASSIERUNG_BOUNDARIES: Array<{
+  label: Klassierung;
+  min: number;
+  max: number | null;
+}> = [
+  { label: "D3", min: 0, max: 999 },
+  { label: "D2", min: 1000, max: 1099 },
+  { label: "D1", min: 1100, max: 1199 },
+  { label: "C3", min: 1200, max: 1299 },
+  { label: "C2", min: 1300, max: 1399 },
+  { label: "C1", min: 1400, max: 1499 },
+  { label: "B3", min: 1500, max: 1599 },
+  { label: "B2", min: 1600, max: 1699 },
+  { label: "B1", min: 1700, max: 1799 },
+  { label: "A3", min: 1800, max: 1999 },
+  { label: "A2", min: 2000, max: 2349 },
+  { label: "A1", min: 2350, max: null },
+];
+
 export function klassierungForDtr(dtr: number): Klassierung {
   if (dtr <= 999) return "D3";
   if (dtr <= 1099) return "D2";

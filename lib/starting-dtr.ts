@@ -41,7 +41,7 @@ export function computeStartingDtr(matches: MatchForStartingDtr[]): number | nul
       if (row.new_ttr !== ordered[0].new_ttr) break;
       firstRunSum += row.ttr_delta;
     }
-    return ordered[0].new_ttr - firstRunSum;
+    return Math.round(ordered[0].new_ttr - firstRunSum);
   }
   const settledRow =
     earliestDayRows.find(
@@ -51,5 +51,5 @@ export function computeStartingDtr(matches: MatchForStartingDtr[]): number | nul
         m.competition !== "Inaktivitätsabzug",
     ) ?? earliestDayRows[0];
   const daySum = earliestDayRows.reduce((sum, m) => sum + m.ttr_delta, 0);
-  return settledRow.new_ttr - daySum;
+  return Math.round(settledRow.new_ttr - daySum);
 }

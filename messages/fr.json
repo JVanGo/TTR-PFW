@@ -178,6 +178,10 @@
     "inactivityBody": "Un joueur qui passe 24 mois ou plus sans match classé commence à perdre des points de DTR, car un classement qui n’a pas été mis à l’épreuve depuis si longtemps ne reflète plus son niveau actuel : −80 points à 24 mois, encore −20 à 30 mois, et un dernier −20 à 36 mois, soit une déduction maximale de −120. Les jeunes ne sont pas concernés par cette règle.",
     "distributionHeading": "Répartition actuelle des classements",
     "distributionSubtitle": "Comment les {count, number} valeurs de DTR actuelles se répartissent, par tranches de 100 points.",
+    "classesHeading": "Classements FLTT",
+    "classesSubtitle": "Chaque classement correspond à une plage DTR fixe.",
+    "classesColumnClass": "Classement",
+    "classesColumnRange": "Plage DTR",
     "lineupRulesHeading": "Règles de composition des équipes",
     "lineupRulesIntro1": "L’outil de composition des équipes sur la",
     "lineupRulesRankingLink": "page Classement",
@@ -196,7 +200,6 @@
     "backToRanking": "← Retour au classement"
   },
   "DtrDistributionChart": {
-    "tooltipCount": "{count, plural, one {# joueur} other {# joueurs}}",
-    "clickHint": "Cliquez pour voir la classe {klassierung} dans le classement →"
+    "tooltipCount": "{count, plural, one {# joueur} other {# joueurs}}"
   }
 }

@@ -17,7 +17,6 @@ interface Labels {
   columnRank: string;
   columnName: string;
   columnClub: string;
-  columnClass: string;
   columnDtr: string;
   inactiveBadge: string;
   noResults: string;
@@ -80,9 +79,6 @@ export function RankingTableRows({ rows, formatNumber, labels }: Props) {
               <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
                 {labels.columnClub}
               </th>
-              <th className="hidden px-3 py-2 text-left font-medium sm:table-cell">
-                {labels.columnClass}
-              </th>
               <th className="px-3 py-2 text-right font-medium whitespace-nowrap">
                 {labels.columnDtr}
                 <span className={WEEK_CHANGE_SLOT} aria-hidden="true" />
@@ -104,16 +100,15 @@ export function RankingTableRows({ rows, formatNumber, labels }: Props) {
                       {labels.inactiveBadge}
                     </span>
                   )}
-                  {/* On phones the club and class sit under the name instead of
-                    taking their own columns. */}
+                  {/* On phones the club sits under the name instead of
+                    taking its own column. */}
                   <span className="text-muted-foreground block text-xs sm:hidden">
-                    <ClubLink club={row.club} className="" /> · {row.klassierung}
+                    <ClubLink club={row.club} className="" />
                   </span>
                 </td>
                 <td className="hidden px-3 py-2 sm:table-cell">
                   <ClubLink club={row.club} className="text-muted-foreground" />
                 </td>
-                <td className="hidden px-3 py-2 sm:table-cell">{row.klassierung}</td>
                 <td className="px-3 py-2 text-right whitespace-nowrap tabular-nums">
                   {row.dtr}
                   <WeekChange change={row.weekChange} />
@@ -122,7 +117,7 @@ export function RankingTableRows({ rows, formatNumber, labels }: Props) {
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className="text-muted-foreground px-3 py-10 text-center">
+                <td colSpan={4} className="text-muted-foreground px-3 py-10 text-center">
                   {labels.noResults}
                 </td>
               </tr>

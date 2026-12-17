@@ -126,7 +126,6 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   // `ranking` and the current season's own `summary` come up empty).
   const currentDtr =
     ranking?.dtr ?? summary?.latest_ttr ?? seasonSummaries?.[0]?.latest_ttr ?? null;
-  const klassierung = ranking?.klassierung ?? null;
   const rankPosition = ranking?.rank ?? null;
   const totalPlayers = rankingRows.length;
 
@@ -188,14 +187,9 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
         <header className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{player.name}</h1>
-            {/* One row: class, age category, club, inactive and K badges. A div,
+            {/* One row: age category, club, inactive and K badges. A div,
               not a <p>, since the K badge's breakdown panel is a block element. */}
             <div className="text-muted-foreground mt-1 flex flex-wrap items-center gap-2 text-sm">
-              {klassierung && (
-                <span className="bg-muted text-foreground rounded-full px-2 py-0.5 text-xs font-medium">
-                  {klassierung}
-                </span>
-              )}
               {player.age_category && (
                 <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-900 dark:bg-blue-950 dark:text-blue-200">
                   {player.age_category}
@@ -355,7 +349,7 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
                           }
                         >
                           {m.ttr_delta > 0 ? "+" : ""}
-                          {m.ttr_delta}
+                          {Math.round(m.ttr_delta)}
                         </td>
                         <td className="text-muted-foreground px-3 py-2 text-right tabular-nums">
                           {m.k_factor ?? "—"}

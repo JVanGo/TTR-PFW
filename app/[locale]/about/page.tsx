@@ -4,12 +4,19 @@ import { getRankingRows } from "@/lib/ranking";
 import { bucketizeDtr } from "@/lib/dtr-distribution";
 import { DtrDistributionChart } from "@/components/about/DtrDistributionChart";
 import { TOLERANCE } from "@/lib/lineup";
+import { KLASSIERUNG_BOUNDARIES } from "@/lib/klassierung";
 
 // See app/[locale]/page.tsx for why: without a cookie-bound client, Next
 // would try to statically prerender this page at build time by hitting the
 // live database directly — getRankingRows() is already cached, so a
 // per-request render is cheap after the first hit.
 export const dynamic = "force-dynamic";
+
+function formatRange(min: number, max: number | null): string {
+  if (max === null) return "≥ " + min;
+  if (min === 0) return "< 1000";
+  return `${min}–${max}`;
+}
 
 export default async function AboutPage() {
   const t = await getTranslations("AboutPage");
@@ -45,6 +52,27 @@ export default async function AboutPage() {
       </p>
       <div className="mt-4 rounded-md border p-2">
         <DtrDistributionChart buckets={buckets} />
+      </div>
+
+      <h2 className="mt-8 text-lg font-semibold">{t("classesHeading")}</h2>
+      <p className="text-muted-foreground mt-2 text-sm leading-6">{t("classesSubtitle")}</p>
+      <div className="mt-4 overflow-x-auto rounded-md border">
+        <table className="w-full text-sm">
+          <thead className="bg-muted/80 text-muted-foreground">
+            <tr>
+              <th className="px-3 py-2 text-left font-medium">{t("classesColumnClass")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("classesColumnRange")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {KLASSIERUNG_BOUNDARIES.map(({ label, min, max }) => (
+              <tr key={label} className="border-t">
+                <td className="px-3 py-2 font-medium">{label}</td>
+                <td className="px-3 py-2 text-right tabular-nums">{formatRange(min, max)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <h2 className="mt-8 text-lg font-semibold">{t("lineupRulesHeading")}</h2>
