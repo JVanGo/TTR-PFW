@@ -75,6 +75,37 @@ export default async function AboutPage() {
         </table>
       </div>
 
+      <h2 className="mt-8 text-lg font-semibold">{t("tournamentHeading")}</h2>
+      <p className="text-muted-foreground mt-2 text-sm leading-6">{t("tournamentSubtitle")}</p>
+      <div className="mt-4 overflow-x-auto rounded-md border">
+        <table className="w-full text-sm">
+          <thead className="bg-muted/80 text-muted-foreground">
+            <tr>
+              <th className="px-3 py-2 text-left font-medium">{t("tournamentColumnPlace")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("tournamentColumnFull")}</th>
+              <th className="px-3 py-2 text-right font-medium">{t("tournamentColumnSmall")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-t">
+              <td className="px-3 py-2 tabular-nums">1</td>
+              <td className="px-3 py-2 text-right tabular-nums">+12</td>
+              <td className="px-3 py-2 text-right tabular-nums">+8</td>
+            </tr>
+            <tr className="border-t">
+              <td className="px-3 py-2 tabular-nums">2</td>
+              <td className="px-3 py-2 text-right tabular-nums">+8</td>
+              <td className="px-3 py-2 text-right tabular-nums">+4</td>
+            </tr>
+            <tr className="border-t">
+              <td className="px-3 py-2 tabular-nums">3</td>
+              <td className="px-3 py-2 text-right tabular-nums">+4</td>
+              <td className="px-3 py-2 text-right tabular-nums">+2</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2 className="mt-8 text-lg font-semibold">{t("lineupRulesHeading")}</h2>
       <p className="text-muted-foreground mt-2 text-sm leading-6">
         {t("lineupRulesIntro1")}{" "}
