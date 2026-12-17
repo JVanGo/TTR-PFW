@@ -33,7 +33,34 @@ async function requireAdmin(): Promise<string> {
   return user.email.toLowerCase();
 }
 
+function assertSafePdfUrl(raw: string): void {
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    throw new Error("Invalid URL.");
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error("Only https:// URLs are allowed.");
+  }
+  // Block requests to private/internal networks (cloud metadata, localhost, RFC-1918).
+  const host = parsed.hostname.toLowerCase();
+  if (
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "0.0.0.0" ||
+    host === "::1" ||
+    /^169\.254\./.test(host) || // link-local / AWS metadata
+    /^10\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+    /^192\.168\./.test(host)
+  ) {
+    throw new Error("URL points to a private or internal address.");
+  }
+}
+
 async function extractPdfText(url: string): Promise<string> {
+  assertSafePdfUrl(url);
   // Some sites block requests carrying Node's default fetch User-Agent (or
   // none at all) — a plain browser-like one avoids that class of failure.
   const res = await fetch(url, {
