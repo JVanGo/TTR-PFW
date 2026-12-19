@@ -83,9 +83,20 @@ describe("decideSmallCategory", () => {
     ).toBe("full");
   });
 
-  it("pools all but the lowest class in multi-class categories", () => {
-    expect(decide("A-B1", "KOOB Jerry")).toBe("reduced"); // 0+2+3 = 5 A players
-    expect(decide("A1-A3", "WANTZ Gene")).toBe("reduced"); // A1+A2 = 3
+  it("judges each A class by its own count in A-B1 and A1-A3", () => {
+    expect(decide("A-B1", "KOOB Jerry")).toBe("reduced"); // 3 A3s
+    expect(decide("A1-A3", "WANTZ Gene")).toBe("reduced"); // 1 A1
+    const ab1 = (counts: string, cls: string) =>
+      decideSmallCategory(
+        fileFor(
+          `Catégorie A-B1 participants: 30 (${counts})\n1. KOOB Jerry (Hueschtert-F.) ${cls}`,
+        ),
+        { isoDate: "2025-12-28", category: "A-B1", playerName: "KOOB Jerry" },
+      ).kind;
+    expect(ab1("0/2/6", "A3")).toBe("full"); // 6 A3s, though only 0+2 A1/A2
+    expect(ab1("0/2/6", "A2")).toBe("reduced"); // 2 A2s, though 8 A players pooled
+    expect(ab1("6/2/6", "A1")).toBe("full");
+    expect(ab1("0/2/6", "B1")).toBe("full"); // lowest class
   });
 
   it("counts every entrant in a single-class category", () => {

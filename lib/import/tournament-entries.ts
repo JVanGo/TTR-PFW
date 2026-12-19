@@ -9,8 +9,10 @@ import { join } from "node:path";
 // set it on 2026-11-01): if fewer than 6 players of a category's higher
 // Klassierung entered it, players of that Klassierung only get 8/4/2 instead
 // of the normal placement bonus. Decisions made when building it:
-//  - "higher Klassierung" = every class in the category except the lowest one,
-//    pooled (A-B1 "(0/2/6)" => 0+2+6 = 8 A players). Single-class categories
+//  - "higher Klassierung" = every class in the category except the lowest one.
+//    Where the PDF counts each class (A-B1 "(0/2/6)", A1-A3 "(1/2/28)"), a
+//    placer is judged by their own class's count (Jeff, 2026-12-19): in A-B1
+//    "(0/2/6)" an A2 placer is reduced (2 A2s), an A3 is not (6 A3s). Single-class categories
 //    (e.g. "D3") count all their entrants, so D3 with 5 entrants is reduced.
 //  - Fewer than 6 means 0-5: 3 or fewer gets the same 8/4/2 as 4-5 (Jeff,
 //    2026-11-01; FLTT's own current system gives nothing at 3 or fewer).
@@ -207,7 +209,7 @@ function isExcludedCategory(source: string, category: string): boolean {
 /**
  * The rule itself, for one placer in one category of one PDF.
  * Adult category "D2-D3": higher = D2, counted by "(21)". Multi-class "A-B1
- * (0/2/6)": every class but the lowest, pooled. Single class "D3": everyone.
+ * (0/2/6)": every class but the lowest, each judged by its own count. Single class "D3": everyone.
  * Youth "Ind. PrM-JUN C3 & JUN D (13)": the strongest class named (C3);
  * several counts ("A-B (0/1/1)") pool the classes they count.
  */
@@ -230,6 +232,18 @@ export function decideInCategory(
     } else {
       if (!counts) return full;
       higher = adult.slice(0, adult.length - 1);
+      if (counts.length > 1) {
+        // A-B1 "(0/2/6)" and A1-A3 "(1/2/28)" count each A class separately:
+        // an A1 placer is judged by the A1 count, an A2 by the A2 count, ...
+        // (Jeff, 2026-12-19). counts[i] belongs to adult[i].
+        const perClass = higher.map((_, i) => counts[i] ?? 0);
+        if (perClass.every((n) => n >= SMALL_CATEGORY_THRESHOLD)) return full;
+        const playerClass = findPlacerClass(doc.placers, playerName);
+        if (!playerClass) return { kind: "player-not-found", source: doc.source };
+        const i = higher.indexOf(playerClass);
+        if (i < 0 || perClass[i] >= SMALL_CATEGORY_THRESHOLD) return full;
+        return { kind: "reduced", source: doc.source, pooledHigherCount: perClass[i] };
+      }
       pooledHigherCount = counts.slice(0, adult.length - 1).reduce((a, b) => a + b, 0);
     }
   } else {
