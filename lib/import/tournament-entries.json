@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-01T22:36:51.016Z",
+  "syncedAt": "2026-12-19T10:29:07.864Z",
   "tournaments": [
     {
       "isoDate": "2025-08-31",
@@ -21122,6 +21122,4292 @@
         {
           "name": "befort marc",
           "playerClass": "B1"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-10-31",
+      "source": "2026-10-31-greiwemaacher.pdf",
+      "categories": {
+        "D3": {
+          "participants": 17,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "kurygin roman",
+              "place": 1
+            },
+            {
+              "name": "frisch jan",
+              "place": 2
+            },
+            {
+              "name": "manternach liz",
+              "place": 3
+            },
+            {
+              "name": "scalise joa",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 36,
+          "classCounts": [21],
+          "placers": [
+            {
+              "name": "beaujean kenzo",
+              "place": 1
+            },
+            {
+              "name": "giraud thomas",
+              "place": 2
+            },
+            {
+              "name": "donceel georges",
+              "place": 3
+            },
+            {
+              "name": "funck louis",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 42,
+          "classCounts": [22],
+          "placers": [
+            {
+              "name": "zhou emily",
+              "place": 1
+            },
+            {
+              "name": "gaspar vince",
+              "place": 2
+            },
+            {
+              "name": "schmit matti",
+              "place": 3
+            },
+            {
+              "name": "beaujean kenzo",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 41,
+          "classCounts": [19],
+          "placers": [
+            {
+              "name": "laguerre alexandre",
+              "place": 1
+            },
+            {
+              "name": "zizopoulos christos",
+              "place": 2
+            },
+            {
+              "name": "santantoni kenzo",
+              "place": 3
+            },
+            {
+              "name": "lambert jules",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 30,
+          "classCounts": [12],
+          "placers": [
+            {
+              "name": "reuter max",
+              "place": 1
+            },
+            {
+              "name": "steinmetzer jeff",
+              "place": 2
+            },
+            {
+              "name": "federspiel julien",
+              "place": 3
+            },
+            {
+              "name": "ries benoit",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 20,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "reuter max",
+              "place": 1
+            },
+            {
+              "name": "trindade araujo andre",
+              "place": 2
+            },
+            {
+              "name": "cecalupo stefano",
+              "place": 3
+            },
+            {
+              "name": "kohn marc",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 19,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "bastos soares rodrigo",
+              "place": 1
+            },
+            {
+              "name": "holcher julien",
+              "place": 2
+            },
+            {
+              "name": "feliciano santos rodrigo",
+              "place": 3
+            },
+            {
+              "name": "hortsch ronny",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 28,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "degeest seppe",
+              "place": 1
+            },
+            {
+              "name": "ibe chidi",
+              "place": 2
+            },
+            {
+              "name": "maciuca andrei marius",
+              "place": 3
+            },
+            {
+              "name": "feliciano santos rodrigo",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 36,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "genstrom alex",
+              "place": 1
+            },
+            {
+              "name": "ries gilles",
+              "place": 2
+            },
+            {
+              "name": "noel jean marie",
+              "place": 3
+            },
+            {
+              "name": "rastoder sadat",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 21,
+          "classCounts": [0, 0, 4],
+          "placers": [
+            {
+              "name": "weiten steve",
+              "place": 1
+            },
+            {
+              "name": "cammarota daniel",
+              "place": 2
+            },
+            {
+              "name": "lippert marc",
+              "place": 3
+            },
+            {
+              "name": "wiltzius alain",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "kurygin roman",
+          "playerClass": "D3"
+        },
+        {
+          "name": "beaujean kenzo",
+          "playerClass": "D2"
+        },
+        {
+          "name": "frisch jan",
+          "playerClass": "D3"
+        },
+        {
+          "name": "giraud thomas",
+          "playerClass": "D2"
+        },
+        {
+          "name": "manternach liz",
+          "playerClass": "D3"
+        },
+        {
+          "name": "donceel georges",
+          "playerClass": "D2"
+        },
+        {
+          "name": "scalise joa",
+          "playerClass": "D3"
+        },
+        {
+          "name": "funck louis",
+          "playerClass": "D2"
+        },
+        {
+          "name": "zhou emily",
+          "playerClass": "D1"
+        },
+        {
+          "name": "laguerre alexandre",
+          "playerClass": "C3"
+        },
+        {
+          "name": "gaspar vince",
+          "playerClass": "D1"
+        },
+        {
+          "name": "zizopoulos christos",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schmit matti",
+          "playerClass": "D1"
+        },
+        {
+          "name": "santantoni kenzo",
+          "playerClass": "C3"
+        },
+        {
+          "name": "lambert jules",
+          "playerClass": "C3"
+        },
+        {
+          "name": "reuter max",
+          "playerClass": "C2"
+        },
+        {
+          "name": "steinmetzer jeff",
+          "playerClass": "C2"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "federspiel julien",
+          "playerClass": "C2"
+        },
+        {
+          "name": "cecalupo stefano",
+          "playerClass": "C2"
+        },
+        {
+          "name": "ries benoit",
+          "playerClass": "C2"
+        },
+        {
+          "name": "kohn marc",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bastos soares rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "degeest seppe",
+          "playerClass": "B2"
+        },
+        {
+          "name": "holcher julien",
+          "playerClass": "B3"
+        },
+        {
+          "name": "ibe chidi",
+          "playerClass": "B2"
+        },
+        {
+          "name": "feliciano santos rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "maciuca andrei marius",
+          "playerClass": "B2"
+        },
+        {
+          "name": "hortsch ronny",
+          "playerClass": "B3"
+        },
+        {
+          "name": "genstrom alex",
+          "playerClass": "B1"
+        },
+        {
+          "name": "weiten steve",
+          "playerClass": "A3"
+        },
+        {
+          "name": "ries gilles",
+          "playerClass": "B1"
+        },
+        {
+          "name": "cammarota daniel",
+          "playerClass": "A3"
+        },
+        {
+          "name": "noel jean marie",
+          "playerClass": "B1"
+        },
+        {
+          "name": "lippert marc",
+          "playerClass": "A3"
+        },
+        {
+          "name": "rastoder sadat",
+          "playerClass": "B1"
+        },
+        {
+          "name": "wiltzius alain",
+          "playerClass": "B1"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-07",
+      "source": "2026-11-07-noumer.pdf",
+      "categories": {
+        "D3": {
+          "participants": 10,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "conil lacoste guillaume",
+              "place": 1
+            },
+            {
+              "name": "manternach liz",
+              "place": 2
+            },
+            {
+              "name": "muller martin",
+              "place": 3
+            },
+            {
+              "name": "dijou yannick",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 24,
+          "classCounts": [15],
+          "placers": [
+            {
+              "name": "giraud thomas",
+              "place": 1
+            },
+            {
+              "name": "donceel georges",
+              "place": 2
+            },
+            {
+              "name": "buchler pol",
+              "place": 3
+            },
+            {
+              "name": "faust nik",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 23,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "wecker alex",
+              "place": 1
+            },
+            {
+              "name": "lu xingle",
+              "place": 2
+            },
+            {
+              "name": "gavini alessandro",
+              "place": 3
+            },
+            {
+              "name": "dijou maxim",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 21,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 1
+            },
+            {
+              "name": "dijou maxim",
+              "place": 2
+            },
+            {
+              "name": "lu xingle",
+              "place": 3
+            },
+            {
+              "name": "agostini yannick",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 18,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "martin peschon noah",
+              "place": 1
+            },
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 2
+            },
+            {
+              "name": "peng miao",
+              "place": 3
+            },
+            {
+              "name": "czekus balazs",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 18,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "guedes sousa pedro",
+              "place": 1
+            },
+            {
+              "name": "zhou eddie",
+              "place": 2
+            },
+            {
+              "name": "schiltz claude",
+              "place": 3
+            },
+            {
+              "name": "thill jo",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 18,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "feliciano santos rodrigo",
+              "place": 1
+            },
+            {
+              "name": "bastos soares rodrigo",
+              "place": 2
+            },
+            {
+              "name": "magar jerry",
+              "place": 3
+            },
+            {
+              "name": "trindade araujo andre",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 17,
+          "classCounts": [7],
+          "placers": [
+            {
+              "name": "liu jin",
+              "place": 1
+            },
+            {
+              "name": "bastos soares rodrigo",
+              "place": 2
+            },
+            {
+              "name": "ibe chidi",
+              "place": 3
+            },
+            {
+              "name": "degeest seppe",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 17,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "befort marc",
+              "place": 1
+            },
+            {
+              "name": "mayer gregory",
+              "place": 2
+            },
+            {
+              "name": "trusheim magnus",
+              "place": 3
+            },
+            {
+              "name": "dieu nicolas",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "conil lacoste guillaume",
+          "playerClass": "D3"
+        },
+        {
+          "name": "giraud thomas",
+          "playerClass": "D2"
+        },
+        {
+          "name": "manternach liz",
+          "playerClass": "D3"
+        },
+        {
+          "name": "donceel georges",
+          "playerClass": "D2"
+        },
+        {
+          "name": "muller martin",
+          "playerClass": "D3"
+        },
+        {
+          "name": "buchler pol",
+          "playerClass": "D2"
+        },
+        {
+          "name": "dijou yannick",
+          "playerClass": "D3"
+        },
+        {
+          "name": "faust nik",
+          "playerClass": "D2"
+        },
+        {
+          "name": "wecker alex",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C3"
+        },
+        {
+          "name": "lu xingle",
+          "playerClass": "D1"
+        },
+        {
+          "name": "dijou maxim",
+          "playerClass": "D1"
+        },
+        {
+          "name": "gavini alessandro",
+          "playerClass": "D1"
+        },
+        {
+          "name": "agostini yannick",
+          "playerClass": "C3"
+        },
+        {
+          "name": "martin peschon noah",
+          "playerClass": "C2"
+        },
+        {
+          "name": "guedes sousa pedro",
+          "playerClass": "C1"
+        },
+        {
+          "name": "zhou eddie",
+          "playerClass": "C1"
+        },
+        {
+          "name": "peng miao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "schiltz claude",
+          "playerClass": "C1"
+        },
+        {
+          "name": "czekus balazs",
+          "playerClass": "C2"
+        },
+        {
+          "name": "thill jo",
+          "playerClass": "C2"
+        },
+        {
+          "name": "feliciano santos rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "liu jin",
+          "playerClass": "B2"
+        },
+        {
+          "name": "bastos soares rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "magar jerry",
+          "playerClass": "B3"
+        },
+        {
+          "name": "ibe chidi",
+          "playerClass": "B2"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "degeest seppe",
+          "playerClass": "B2"
+        },
+        {
+          "name": "befort marc",
+          "playerClass": "B1"
+        },
+        {
+          "name": "mayer gregory",
+          "playerClass": "B1"
+        },
+        {
+          "name": "trusheim magnus",
+          "playerClass": "B1"
+        },
+        {
+          "name": "dieu nicolas",
+          "playerClass": "B2"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-08",
+      "source": "2026-11-08-lenger.pdf",
+      "categories": {
+        "D3": {
+          "participants": 22,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "floch amaury",
+              "place": 1
+            },
+            {
+              "name": "kurygin roman",
+              "place": 2
+            },
+            {
+              "name": "koch cedric",
+              "place": 3
+            },
+            {
+              "name": "kim anton",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 37,
+          "classCounts": [16],
+          "placers": [
+            {
+              "name": "hellenbrand lynn",
+              "place": 1
+            },
+            {
+              "name": "hoffmann fynn",
+              "place": 2
+            },
+            {
+              "name": "donceel georges",
+              "place": 3
+            },
+            {
+              "name": "hoffmann luca",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 34,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "zhou emily",
+              "place": 1
+            },
+            {
+              "name": "lu xingle",
+              "place": 2
+            },
+            {
+              "name": "wolff bartolini jos",
+              "place": 3
+            },
+            {
+              "name": "vintera martin",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 35,
+          "classCounts": [17],
+          "placers": [
+            {
+              "name": "laguerre alexandre",
+              "place": 1
+            },
+            {
+              "name": "korotich mikhail",
+              "place": 2
+            },
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 3
+            },
+            {
+              "name": "zhou emily",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 27,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "bodson lex",
+              "place": 1
+            },
+            {
+              "name": "laguerre alexandre",
+              "place": 2
+            },
+            {
+              "name": "sun junyang",
+              "place": 3
+            },
+            {
+              "name": "morgado leon",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 22,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "zhou eddie",
+              "place": 1
+            },
+            {
+              "name": "guedes sousa pedro",
+              "place": 2
+            },
+            {
+              "name": "schaack charles",
+              "place": 3
+            },
+            {
+              "name": "trindade araujo andre",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 26,
+          "classCounts": [14],
+          "placers": [
+            {
+              "name": "bastos soares rodrigo",
+              "place": 1
+            },
+            {
+              "name": "music sanel",
+              "place": 2
+            },
+            {
+              "name": "marxer sebastien",
+              "place": 3
+            },
+            {
+              "name": "guedes sousa pedro",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 31,
+          "classCounts": [16],
+          "placers": [
+            {
+              "name": "sun pumo",
+              "place": 1
+            },
+            {
+              "name": "kertesz mark",
+              "place": 2
+            },
+            {
+              "name": "kornemark elliot",
+              "place": 3
+            },
+            {
+              "name": "kohll georges",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 34,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "pujal stanislas",
+              "place": 1
+            },
+            {
+              "name": "di cino luca",
+              "place": 2
+            },
+            {
+              "name": "espinosa jose",
+              "place": 3
+            },
+            {
+              "name": "gratia steve",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 30,
+          "classCounts": [1, 1, 11],
+          "placers": [
+            {
+              "name": "stephany loris",
+              "place": 1
+            },
+            {
+              "name": "hencz zoltan",
+              "place": 2
+            },
+            {
+              "name": "weiten steve",
+              "place": 3
+            },
+            {
+              "name": "stephany noah",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "floch amaury",
+          "playerClass": "D3"
+        },
+        {
+          "name": "hellenbrand lynn",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kurygin roman",
+          "playerClass": "D3"
+        },
+        {
+          "name": "hoffmann fynn",
+          "playerClass": "D2"
+        },
+        {
+          "name": "koch cedric",
+          "playerClass": "D3"
+        },
+        {
+          "name": "donceel georges",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kim anton",
+          "playerClass": "D3"
+        },
+        {
+          "name": "hoffmann luca",
+          "playerClass": "D2"
+        },
+        {
+          "name": "zhou emily",
+          "playerClass": "D1"
+        },
+        {
+          "name": "laguerre alexandre",
+          "playerClass": "C3"
+        },
+        {
+          "name": "lu xingle",
+          "playerClass": "D1"
+        },
+        {
+          "name": "korotich mikhail",
+          "playerClass": "C3"
+        },
+        {
+          "name": "wolff bartolini jos",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C3"
+        },
+        {
+          "name": "vintera martin",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bodson lex",
+          "playerClass": "C2"
+        },
+        {
+          "name": "zhou eddie",
+          "playerClass": "C1"
+        },
+        {
+          "name": "guedes sousa pedro",
+          "playerClass": "C1"
+        },
+        {
+          "name": "sun junyang",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schaack charles",
+          "playerClass": "C1"
+        },
+        {
+          "name": "morgado leon",
+          "playerClass": "C3"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bastos soares rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "sun pumo",
+          "playerClass": "B2"
+        },
+        {
+          "name": "music sanel",
+          "playerClass": "B3"
+        },
+        {
+          "name": "kertesz mark",
+          "playerClass": "B2"
+        },
+        {
+          "name": "marxer sebastien",
+          "playerClass": "B3"
+        },
+        {
+          "name": "kornemark elliot",
+          "playerClass": "B2"
+        },
+        {
+          "name": "kohll georges",
+          "playerClass": "B2"
+        },
+        {
+          "name": "pujal stanislas",
+          "playerClass": "B1"
+        },
+        {
+          "name": "stephany loris",
+          "playerClass": "A1"
+        },
+        {
+          "name": "di cino luca",
+          "playerClass": "B1"
+        },
+        {
+          "name": "hencz zoltan",
+          "playerClass": "A2"
+        },
+        {
+          "name": "espinosa jose",
+          "playerClass": "B1"
+        },
+        {
+          "name": "weiten steve",
+          "playerClass": "A3"
+        },
+        {
+          "name": "gratia steve",
+          "playerClass": "B2"
+        },
+        {
+          "name": "stephany noah",
+          "playerClass": "A3"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-15",
+      "source": "2026-11-15-rued.pdf",
+      "categories": {
+        "D3": {
+          "participants": 25,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "koch cedric",
+              "place": 1
+            },
+            {
+              "name": "guenassia remy",
+              "place": 2
+            },
+            {
+              "name": "manternach liz",
+              "place": 3
+            },
+            {
+              "name": "menges malo",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 41,
+          "classCounts": [17],
+          "placers": [
+            {
+              "name": "montillet thibaut",
+              "place": 1
+            },
+            {
+              "name": "bossio dylan",
+              "place": 2
+            },
+            {
+              "name": "floch amaury",
+              "place": 3
+            },
+            {
+              "name": "dulik mia",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 32,
+          "classCounts": [15],
+          "placers": [
+            {
+              "name": "elanov arsalan",
+              "place": 1
+            },
+            {
+              "name": "luo lingfei",
+              "place": 2
+            },
+            {
+              "name": "floch erwan",
+              "place": 3
+            },
+            {
+              "name": "schmit matti",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 33,
+          "classCounts": [17],
+          "placers": [
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 1
+            },
+            {
+              "name": "feyder noah",
+              "place": 2
+            },
+            {
+              "name": "montillet casanova enrique",
+              "place": 3
+            },
+            {
+              "name": "mortier cis",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 25,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "reuter max",
+              "place": 1
+            },
+            {
+              "name": "vintera artur",
+              "place": 2
+            },
+            {
+              "name": "montillet casanova enrique",
+              "place": 3
+            },
+            {
+              "name": "li lucas wanhao",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 15,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "guedes sousa pedro",
+              "place": 1
+            },
+            {
+              "name": "trindade araujo andre",
+              "place": 2
+            },
+            {
+              "name": "higgins holly",
+              "place": 3
+            },
+            {
+              "name": "marx emile",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 28,
+          "classCounts": [19],
+          "placers": [
+            {
+              "name": "bastos soares rodrigo",
+              "place": 1
+            },
+            {
+              "name": "xia aaron",
+              "place": 2
+            },
+            {
+              "name": "holcher julien",
+              "place": 3
+            },
+            {
+              "name": "achutegui aitor",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 25,
+          "classCounts": [7],
+          "placers": [
+            {
+              "name": "bastos soares rodrigo",
+              "place": 1
+            },
+            {
+              "name": "xia aaron",
+              "place": 2
+            },
+            {
+              "name": "cosnier eva",
+              "place": 3
+            },
+            {
+              "name": "achutegui aitor",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 16,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "poos christian",
+              "place": 1
+            },
+            {
+              "name": "sinner pit",
+              "place": 2
+            },
+            {
+              "name": "cosnier eva",
+              "place": 3
+            },
+            {
+              "name": "goksel ilhan",
+              "place": 3
+            }
+          ]
+        },
+        "A3-B1": {
+          "participants": 11,
+          "classCounts": [1],
+          "placers": [
+            {
+              "name": "weber laurent",
+              "place": 1
+            },
+            {
+              "name": "befort marc",
+              "place": 2
+            },
+            {
+              "name": "fridrici jean gilles",
+              "place": 3
+            },
+            {
+              "name": "steinmetzer sam",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "koch cedric",
+          "playerClass": "D3"
+        },
+        {
+          "name": "montillet thibaut",
+          "playerClass": "D2"
+        },
+        {
+          "name": "guenassia remy",
+          "playerClass": "D3"
+        },
+        {
+          "name": "bossio dylan",
+          "playerClass": "D2"
+        },
+        {
+          "name": "manternach liz",
+          "playerClass": "D3"
+        },
+        {
+          "name": "floch amaury",
+          "playerClass": "D2"
+        },
+        {
+          "name": "menges malo",
+          "playerClass": "D3"
+        },
+        {
+          "name": "dulik mia",
+          "playerClass": "D2"
+        },
+        {
+          "name": "elanov arsalan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C3"
+        },
+        {
+          "name": "luo lingfei",
+          "playerClass": "D1"
+        },
+        {
+          "name": "feyder noah",
+          "playerClass": "C3"
+        },
+        {
+          "name": "floch erwan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "montillet casanova enrique",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schmit matti",
+          "playerClass": "D1"
+        },
+        {
+          "name": "mortier cis",
+          "playerClass": "C3"
+        },
+        {
+          "name": "reuter max",
+          "playerClass": "C2"
+        },
+        {
+          "name": "guedes sousa pedro",
+          "playerClass": "C1"
+        },
+        {
+          "name": "vintera artur",
+          "playerClass": "C2"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "higgins holly",
+          "playerClass": "C1"
+        },
+        {
+          "name": "li lucas wanhao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "marx emile",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bastos soares rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "xia aaron",
+          "playerClass": "B3"
+        },
+        {
+          "name": "holcher julien",
+          "playerClass": "B3"
+        },
+        {
+          "name": "cosnier eva",
+          "playerClass": "B2"
+        },
+        {
+          "name": "achutegui aitor",
+          "playerClass": "B3"
+        },
+        {
+          "name": "poos christian",
+          "playerClass": "B1"
+        },
+        {
+          "name": "weber laurent",
+          "playerClass": "A3"
+        },
+        {
+          "name": "sinner pit",
+          "playerClass": "B1"
+        },
+        {
+          "name": "befort marc",
+          "playerClass": "B1"
+        },
+        {
+          "name": "fridrici jean gilles",
+          "playerClass": "B1"
+        },
+        {
+          "name": "goksel ilhan",
+          "playerClass": "B2"
+        },
+        {
+          "name": "steinmetzer sam",
+          "playerClass": "B1"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-22",
+      "source": "2026-11-22-ch-reg-centre.pdf",
+      "categories": {
+        "D2-D3": {
+          "participants": 21,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "donceel georges",
+              "place": 1
+            },
+            {
+              "name": "wong ng louis",
+              "place": 2
+            },
+            {
+              "name": "kraus lucie",
+              "place": 3
+            },
+            {
+              "name": "prykhodko david",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 28,
+          "classCounts": [12],
+          "placers": [
+            {
+              "name": "cirillo andrea",
+              "place": 1
+            },
+            {
+              "name": "kraus julien",
+              "place": 2
+            },
+            {
+              "name": "goksel naim",
+              "place": 3
+            },
+            {
+              "name": "wahl sven",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 26,
+          "classCounts": [13],
+          "placers": [
+            {
+              "name": "trindade araujo andre",
+              "place": 1
+            },
+            {
+              "name": "zhou eddie",
+              "place": 2
+            },
+            {
+              "name": "keiffer jim",
+              "place": 3
+            },
+            {
+              "name": "vintera artur",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 29,
+          "classCounts": [15],
+          "placers": [
+            {
+              "name": "ramanantsialonina andry",
+              "place": 1
+            },
+            {
+              "name": "bastos soares rodrigo",
+              "place": 2
+            },
+            {
+              "name": "oberti scafato mattia",
+              "place": 3
+            },
+            {
+              "name": "ibe chidi",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 24,
+          "classCounts": [0, 0, 10],
+          "placers": [
+            {
+              "name": "lair sandro",
+              "place": 1
+            },
+            {
+              "name": "biewer steve",
+              "place": 2
+            },
+            {
+              "name": "bonert sebastien",
+              "place": 3
+            },
+            {
+              "name": "wegener pit",
+              "place": 3
+            }
+          ]
+        },
+        "Préminimes": {
+          "participants": 24,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "wolter noah",
+              "place": 1
+            },
+            {
+              "name": "xia aaron",
+              "place": 2
+            },
+            {
+              "name": "zhou eddie",
+              "place": 3
+            },
+            {
+              "name": "guedes sousa pedro",
+              "place": 3
+            }
+          ]
+        },
+        "Minimes": {
+          "participants": 20,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "chen ange",
+              "place": 1
+            },
+            {
+              "name": "sahr misha",
+              "place": 2
+            },
+            {
+              "name": "sun pumo",
+              "place": 3
+            },
+            {
+              "name": "salvadori louis",
+              "place": 3
+            }
+          ]
+        },
+        "Cadets": {
+          "participants": 18,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "schmit mil",
+              "place": 1
+            },
+            {
+              "name": "oresta jacopo",
+              "place": 2
+            },
+            {
+              "name": "bastos soares rodrigo",
+              "place": 3
+            },
+            {
+              "name": "goksel ilhan",
+              "place": 3
+            }
+          ]
+        },
+        "Juniors-U21": {
+          "participants": 11,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "kornemark elliot",
+              "place": 1
+            },
+            {
+              "name": "soldan matej",
+              "place": 2
+            },
+            {
+              "name": "kraus finn",
+              "place": 3
+            },
+            {
+              "name": "keiffer jim",
+              "place": 3
+            }
+          ]
+        },
+        "Vétérans": {
+          "participants": 26,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "coat denis",
+              "place": 1
+            },
+            {
+              "name": "fritsch martin",
+              "place": 2
+            },
+            {
+              "name": "laplume tom",
+              "place": 3
+            },
+            {
+              "name": "recht alain",
+              "place": 3
+            }
+          ]
+        },
+        "Double Dames": {
+          "participants": 10,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "colling valentina lopes gaspar eva",
+              "place": 1
+            },
+            {
+              "name": "schoellen marie schoellen sophia",
+              "place": 2
+            },
+            {
+              "name": "sok bovy zhou emily",
+              "place": 3
+            },
+            {
+              "name": "cong shuyuan cong angel hao",
+              "place": 3
+            }
+          ]
+        },
+        "Double Messieurs": {
+          "participants": 66,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "reuter chris gui kai qi",
+              "place": 1
+            },
+            {
+              "name": "bonert sebastien dumont tom",
+              "place": 2
+            },
+            {
+              "name": "persson leif wegener pit",
+              "place": 3
+            },
+            {
+              "name": "feidt laurent laplume tom",
+              "place": 3
+            }
+          ]
+        },
+        "Double Mixte": {
+          "participants": 18,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "lair sandro schoellen marie",
+              "place": 1
+            },
+            {
+              "name": "pornet david triboi catalina",
+              "place": 2
+            },
+            {
+              "name": "reuter chris schoellen sophia",
+              "place": 3
+            },
+            {
+              "name": "maciuca andrei marius maciuca andreea",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "donceel georges",
+          "playerClass": "D2"
+        },
+        {
+          "name": "cirillo andrea",
+          "playerClass": "C3"
+        },
+        {
+          "name": "wong ng louis",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kraus julien",
+          "playerClass": "C3"
+        },
+        {
+          "name": "kraus lucie",
+          "playerClass": "D2"
+        },
+        {
+          "name": "goksel naim",
+          "playerClass": "C3"
+        },
+        {
+          "name": "prykhodko david",
+          "playerClass": "D2"
+        },
+        {
+          "name": "wahl sven",
+          "playerClass": "C3"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "ramanantsialonina andry",
+          "playerClass": "B2"
+        },
+        {
+          "name": "zhou eddie",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bastos soares rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "keiffer jim",
+          "playerClass": "C1"
+        },
+        {
+          "name": "oberti scafato mattia",
+          "playerClass": "B3"
+        },
+        {
+          "name": "vintera artur",
+          "playerClass": "C2"
+        },
+        {
+          "name": "ibe chidi",
+          "playerClass": "B2"
+        },
+        {
+          "name": "lair sandro",
+          "playerClass": "A3"
+        },
+        {
+          "name": "biewer steve",
+          "playerClass": "A3"
+        },
+        {
+          "name": "bonert sebastien",
+          "playerClass": "A3"
+        },
+        {
+          "name": "wegener pit",
+          "playerClass": "A3"
+        },
+        {
+          "name": "wolter noah",
+          "playerClass": "B2"
+        },
+        {
+          "name": "chen ange",
+          "playerClass": "B1"
+        },
+        {
+          "name": "xia aaron",
+          "playerClass": "B3"
+        },
+        {
+          "name": "sahr misha",
+          "playerClass": "B1"
+        },
+        {
+          "name": "sun pumo",
+          "playerClass": "B2"
+        },
+        {
+          "name": "guedes sousa pedro",
+          "playerClass": "C1"
+        },
+        {
+          "name": "salvadori louis",
+          "playerClass": "B2"
+        },
+        {
+          "name": "schmit mil",
+          "playerClass": "B1"
+        },
+        {
+          "name": "kornemark elliot",
+          "playerClass": "B2"
+        },
+        {
+          "name": "oresta jacopo",
+          "playerClass": "B2"
+        },
+        {
+          "name": "soldan matej",
+          "playerClass": "B2"
+        },
+        {
+          "name": "kraus finn",
+          "playerClass": "B2"
+        },
+        {
+          "name": "goksel ilhan",
+          "playerClass": "B2"
+        },
+        {
+          "name": "coat denis",
+          "playerClass": "B1"
+        },
+        {
+          "name": "fritsch martin",
+          "playerClass": "B1"
+        },
+        {
+          "name": "laplume tom",
+          "playerClass": "B1"
+        },
+        {
+          "name": "recht alain",
+          "playerClass": "B1"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-22",
+      "source": "2026-11-22-ch-reg-est.pdf",
+      "categories": {
+        "D2-D3": {
+          "participants": 39,
+          "classCounts": [28],
+          "placers": [
+            {
+              "name": "rivron guillaume",
+              "place": 1
+            },
+            {
+              "name": "paladi mihail",
+              "place": 2
+            },
+            {
+              "name": "faust nik",
+              "place": 3
+            },
+            {
+              "name": "meurier christophe",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 37,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "gengler filip",
+              "place": 1
+            },
+            {
+              "name": "feyder noah",
+              "place": 2
+            },
+            {
+              "name": "ovalle jerez joaquin",
+              "place": 3
+            },
+            {
+              "name": "schmit matti",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 15,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "apel bob",
+              "place": 1
+            },
+            {
+              "name": "kellouj inass",
+              "place": 2
+            },
+            {
+              "name": "thoss steve",
+              "place": 3
+            },
+            {
+              "name": "ries benoit",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 20,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "oms mara",
+              "place": 1
+            },
+            {
+              "name": "kohll georges",
+              "place": 2
+            },
+            {
+              "name": "loureiro adrien",
+              "place": 3
+            },
+            {
+              "name": "gambuto francois",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 16,
+          "classCounts": [0, 1, 7],
+          "placers": [
+            {
+              "name": "habscheid sam",
+              "place": 1
+            },
+            {
+              "name": "schlotthauer vincent",
+              "place": 2
+            },
+            {
+              "name": "moes jeff",
+              "place": 3
+            },
+            {
+              "name": "zeimes ronny",
+              "place": 3
+            }
+          ]
+        },
+        "Préminimes": {
+          "participants": 16,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "stemper noah",
+              "place": 1
+            },
+            {
+              "name": "frigo roxanne",
+              "place": 2
+            },
+            {
+              "name": "quintus jendrik",
+              "place": 3
+            },
+            {
+              "name": "bernard tun",
+              "place": 3
+            }
+          ]
+        },
+        "Minimes": {
+          "participants": 16,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "kohll georges",
+              "place": 1
+            },
+            {
+              "name": "ries benoit",
+              "place": 2
+            },
+            {
+              "name": "gengler filip",
+              "place": 3
+            },
+            {
+              "name": "schmit matti",
+              "place": 3
+            }
+          ]
+        },
+        "Cadets": {
+          "participants": 13,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "trusheim magnus",
+              "place": 1
+            },
+            {
+              "name": "stemper anna lena",
+              "place": 2
+            },
+            {
+              "name": "apel max",
+              "place": 3
+            },
+            {
+              "name": "buttini joelle",
+              "place": 3
+            }
+          ]
+        },
+        "Juniors-U21": {
+          "participants": 16,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "ries gilles",
+              "place": 1
+            },
+            {
+              "name": "schuder minden jona",
+              "place": 2
+            },
+            {
+              "name": "loureiro adrien",
+              "place": 3
+            },
+            {
+              "name": "schmit luca",
+              "place": 3
+            }
+          ]
+        },
+        "Vétérans": {
+          "participants": 13,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "moes jeff",
+              "place": 1
+            },
+            {
+              "name": "wang yahui",
+              "place": 2
+            },
+            {
+              "name": "gambuto francois",
+              "place": 3
+            },
+            {
+              "name": "hortsch ronny",
+              "place": 3
+            }
+          ]
+        },
+        "Double Dames": {
+          "participants": 16,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "kellouj inass steglich denise",
+              "place": 1
+            },
+            {
+              "name": "oms mara scholtes lynn",
+              "place": 2
+            },
+            {
+              "name": "goedert claire brandenburger michele",
+              "place": 3
+            },
+            {
+              "name": "stemper anna lena buttini michelle",
+              "place": 3
+            }
+          ]
+        },
+        "Double Messieurs": {
+          "participants": 58,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "stephany loris fuentes leandro",
+              "place": 1
+            },
+            {
+              "name": "habscheid sam schlotthauer vincent",
+              "place": 2
+            },
+            {
+              "name": "befort marc mayer gregory",
+              "place": 3
+            },
+            {
+              "name": "boesen nico zeimes ronny",
+              "place": 3
+            }
+          ]
+        },
+        "Double Mixte": {
+          "participants": 26,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "fuentes leandro schuder minden jona",
+              "place": 1
+            },
+            {
+              "name": "oms thierry oms mara",
+              "place": 2
+            },
+            {
+              "name": "santomauro giuseppe steglich denise",
+              "place": 3
+            },
+            {
+              "name": "marxer sebastien kellouj inass",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "rivron guillaume",
+          "playerClass": "D2"
+        },
+        {
+          "name": "gengler filip",
+          "playerClass": "C3"
+        },
+        {
+          "name": "paladi mihail",
+          "playerClass": "D2"
+        },
+        {
+          "name": "feyder noah",
+          "playerClass": "C3"
+        },
+        {
+          "name": "faust nik",
+          "playerClass": "D2"
+        },
+        {
+          "name": "ovalle jerez joaquin",
+          "playerClass": "D1"
+        },
+        {
+          "name": "meurier christophe",
+          "playerClass": "D2"
+        },
+        {
+          "name": "schmit matti",
+          "playerClass": "D1"
+        },
+        {
+          "name": "apel bob",
+          "playerClass": "C1"
+        },
+        {
+          "name": "oms mara",
+          "playerClass": "B2"
+        },
+        {
+          "name": "kellouj inass",
+          "playerClass": "C1"
+        },
+        {
+          "name": "kohll georges",
+          "playerClass": "B2"
+        },
+        {
+          "name": "thoss steve",
+          "playerClass": "C1"
+        },
+        {
+          "name": "loureiro adrien",
+          "playerClass": "B2"
+        },
+        {
+          "name": "ries benoit",
+          "playerClass": "C1"
+        },
+        {
+          "name": "gambuto francois",
+          "playerClass": "B2"
+        },
+        {
+          "name": "habscheid sam",
+          "playerClass": "A2"
+        },
+        {
+          "name": "schlotthauer vincent",
+          "playerClass": "A3"
+        },
+        {
+          "name": "moes jeff",
+          "playerClass": "A3"
+        },
+        {
+          "name": "zeimes ronny",
+          "playerClass": "A3"
+        },
+        {
+          "name": "stemper noah",
+          "playerClass": "C1"
+        },
+        {
+          "name": "frigo roxanne",
+          "playerClass": "D2"
+        },
+        {
+          "name": "quintus jendrik",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bernard tun",
+          "playerClass": "D1"
+        },
+        {
+          "name": "trusheim magnus",
+          "playerClass": "B1"
+        },
+        {
+          "name": "ries gilles",
+          "playerClass": "B1"
+        },
+        {
+          "name": "stemper anna lena",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schuder minden jona",
+          "playerClass": "B1"
+        },
+        {
+          "name": "apel max",
+          "playerClass": "C3"
+        },
+        {
+          "name": "buttini joelle",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schmit luca",
+          "playerClass": "B2"
+        },
+        {
+          "name": "wang yahui",
+          "playerClass": "B1"
+        },
+        {
+          "name": "hortsch ronny",
+          "playerClass": "B3"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-22",
+      "source": "2026-11-22-ch-reg-nord.pdf",
+      "categories": {
+        "D2-D3": {
+          "participants": 27,
+          "classCounts": [14],
+          "placers": [
+            {
+              "name": "flick mathis",
+              "place": 1
+            },
+            {
+              "name": "poirrier sam",
+              "place": 2
+            },
+            {
+              "name": "maus marine",
+              "place": 3
+            },
+            {
+              "name": "schuh ben",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 27,
+          "classCounts": [13],
+          "placers": [
+            {
+              "name": "maus adelin",
+              "place": 1
+            },
+            {
+              "name": "van mierlo rafael",
+              "place": 2
+            },
+            {
+              "name": "kons claude",
+              "place": 3
+            },
+            {
+              "name": "victor felix",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 23,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "roulling andjiane",
+              "place": 1
+            },
+            {
+              "name": "augst chris",
+              "place": 2
+            },
+            {
+              "name": "dal zuffo guillaume",
+              "place": 3
+            },
+            {
+              "name": "goedert noe",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 13,
+          "classCounts": [2],
+          "placers": [
+            {
+              "name": "kanive watry pol",
+              "place": 1
+            },
+            {
+              "name": "teixeira leandro",
+              "place": 2
+            },
+            {
+              "name": "gomes matos marjolaine",
+              "place": 3
+            },
+            {
+              "name": "van der elst theo",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 17,
+          "classCounts": [0, 2, 8],
+          "placers": [
+            {
+              "name": "ferber foos",
+              "place": 1
+            },
+            {
+              "name": "singeorzan bogdan",
+              "place": 2
+            },
+            {
+              "name": "koob jerry",
+              "place": 3
+            },
+            {
+              "name": "ferber nick",
+              "place": 3
+            }
+          ]
+        },
+        "Préminimes": {
+          "participants": 14,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "goedert noe",
+              "place": 1
+            },
+            {
+              "name": "dijou maxim",
+              "place": 2
+            },
+            {
+              "name": "boonen louis",
+              "place": 3
+            },
+            {
+              "name": "gilis erwan",
+              "place": 3
+            }
+          ]
+        },
+        "Minimes": {
+          "participants": 18,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "van der elst theo",
+              "place": 1
+            },
+            {
+              "name": "maus adelin",
+              "place": 2
+            },
+            {
+              "name": "roulling yannick",
+              "place": 3
+            },
+            {
+              "name": "thill jo",
+              "place": 3
+            }
+          ]
+        },
+        "Cadets": {
+          "participants": 12,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "goedert mattis",
+              "place": 1
+            },
+            {
+              "name": "colle chris",
+              "place": 2
+            },
+            {
+              "name": "weis mika",
+              "place": 3
+            },
+            {
+              "name": "teixeira leandro",
+              "place": 3
+            }
+          ]
+        },
+        "Juniors-U21": {
+          "participants": 14,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "ferber foos",
+              "place": 1
+            },
+            {
+              "name": "bodeving jean nicolas",
+              "place": 2
+            },
+            {
+              "name": "fonck kevin",
+              "place": 3
+            },
+            {
+              "name": "ferber nick",
+              "place": 3
+            }
+          ]
+        },
+        "Vétérans": {
+          "participants": 7,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "zimmer marc",
+              "place": 1
+            },
+            {
+              "name": "post robert",
+              "place": 2
+            },
+            {
+              "name": "mathieu jean paul",
+              "place": 3
+            }
+          ]
+        },
+        "Double Dames": {
+          "participants": 20,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "gales larissa breyer lis",
+              "place": 1
+            },
+            {
+              "name": "schuh jenny schuh nora",
+              "place": 2
+            },
+            {
+              "name": "wirth martine schmol sheila",
+              "place": 3
+            },
+            {
+              "name": "weiler dana fickinger cindy",
+              "place": 3
+            }
+          ]
+        },
+        "Double Messieurs": {
+          "participants": 44,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "singeorzan bogdan ferber foos",
+              "place": 1
+            },
+            {
+              "name": "koob jerry van der elst theo",
+              "place": 2
+            },
+            {
+              "name": "wantz mike fonck kevin",
+              "place": 3
+            },
+            {
+              "name": "ferber nick bodeving jean nicolas",
+              "place": 3
+            }
+          ]
+        },
+        "Double Mixte": {
+          "participants": 42,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "kieffer dominique dijou cedric",
+              "place": 1
+            },
+            {
+              "name": "koob jerry schuh jenny",
+              "place": 2
+            },
+            {
+              "name": "hendel sam gales larissa",
+              "place": 3
+            },
+            {
+              "name": "schmol steve schmol sheila",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "flick mathis",
+          "playerClass": "D2"
+        },
+        {
+          "name": "maus adelin",
+          "playerClass": "C3"
+        },
+        {
+          "name": "poirrier sam",
+          "playerClass": "D2"
+        },
+        {
+          "name": "van mierlo rafael",
+          "playerClass": "C3"
+        },
+        {
+          "name": "maus marine",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kons claude",
+          "playerClass": "C3"
+        },
+        {
+          "name": "schuh ben",
+          "playerClass": "D2"
+        },
+        {
+          "name": "victor felix",
+          "playerClass": "D1"
+        },
+        {
+          "name": "roulling andjiane",
+          "playerClass": "C1"
+        },
+        {
+          "name": "kanive watry pol",
+          "playerClass": "B3"
+        },
+        {
+          "name": "augst chris",
+          "playerClass": "C1"
+        },
+        {
+          "name": "teixeira leandro",
+          "playerClass": "B3"
+        },
+        {
+          "name": "dal zuffo guillaume",
+          "playerClass": "C2"
+        },
+        {
+          "name": "gomes matos marjolaine",
+          "playerClass": "B3"
+        },
+        {
+          "name": "goedert noe",
+          "playerClass": "C2"
+        },
+        {
+          "name": "van der elst theo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "ferber foos",
+          "playerClass": "A2"
+        },
+        {
+          "name": "singeorzan bogdan",
+          "playerClass": "A2"
+        },
+        {
+          "name": "koob jerry",
+          "playerClass": "A3"
+        },
+        {
+          "name": "ferber nick",
+          "playerClass": "A3"
+        },
+        {
+          "name": "dijou maxim",
+          "playerClass": "C3"
+        },
+        {
+          "name": "boonen louis",
+          "playerClass": "D1"
+        },
+        {
+          "name": "roulling yannick",
+          "playerClass": "C3"
+        },
+        {
+          "name": "gilis erwan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "thill jo",
+          "playerClass": "C2"
+        },
+        {
+          "name": "goedert mattis",
+          "playerClass": "A3"
+        },
+        {
+          "name": "colle chris",
+          "playerClass": "B3"
+        },
+        {
+          "name": "bodeving jean nicolas",
+          "playerClass": "A3"
+        },
+        {
+          "name": "weis mika",
+          "playerClass": "C1"
+        },
+        {
+          "name": "fonck kevin",
+          "playerClass": "A3"
+        },
+        {
+          "name": "zimmer marc",
+          "playerClass": "B1"
+        },
+        {
+          "name": "post robert",
+          "playerClass": "B3"
+        },
+        {
+          "name": "mathieu jean paul",
+          "playerClass": "B2"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-22",
+      "source": "2026-11-22-ch-reg-sud.pdf",
+      "categories": {
+        "D2-D3": {
+          "participants": 21,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "hellenbrand lynn",
+              "place": 1
+            },
+            {
+              "name": "bodry lars",
+              "place": 2
+            },
+            {
+              "name": "welter lex",
+              "place": 3
+            },
+            {
+              "name": "funck louis",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 23,
+          "classCounts": [14],
+          "placers": [
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 1
+            },
+            {
+              "name": "eschbour teo",
+              "place": 2
+            },
+            {
+              "name": "montillet casanova enrique",
+              "place": 3
+            },
+            {
+              "name": "marynychev lev",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 20,
+          "classCounts": [5],
+          "placers": [
+            {
+              "name": "jaeger emil",
+              "place": 1
+            },
+            {
+              "name": "fleig adam",
+              "place": 2
+            },
+            {
+              "name": "li lucas wanhao",
+              "place": 3
+            },
+            {
+              "name": "glod carlo",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 11,
+          "classCounts": [7],
+          "placers": [
+            {
+              "name": "cosnier eva",
+              "place": 1
+            },
+            {
+              "name": "ferreira alves michel",
+              "place": 2
+            },
+            {
+              "name": "legendre eric",
+              "place": 3
+            },
+            {
+              "name": "huss yannick",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 33,
+          "classCounts": [0, 1, 17],
+          "placers": [
+            {
+              "name": "weiten steve",
+              "place": 1
+            },
+            {
+              "name": "sarigiannidis spyros",
+              "place": 2
+            },
+            {
+              "name": "scholtes pit",
+              "place": 3
+            },
+            {
+              "name": "stephany noah",
+              "place": 3
+            }
+          ]
+        },
+        "Préminimes": {
+          "participants": 21,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "feliciano santos rodrigo",
+              "place": 1
+            },
+            {
+              "name": "laguerre alexandre",
+              "place": 2
+            },
+            {
+              "name": "montillet casanova enrique",
+              "place": 3
+            },
+            {
+              "name": "steinmetzer hugo",
+              "place": 3
+            }
+          ]
+        },
+        "Minimes": {
+          "participants": 8,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "jaeger emil",
+              "place": 1
+            },
+            {
+              "name": "marynychev lev",
+              "place": 2
+            },
+            {
+              "name": "fleig adam",
+              "place": 3
+            }
+          ]
+        },
+        "Cadets": {
+          "participants": 15,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "sarigiannidis spyros",
+              "place": 1
+            },
+            {
+              "name": "wonner julien",
+              "place": 2
+            },
+            {
+              "name": "cammarota daniel",
+              "place": 3
+            },
+            {
+              "name": "sarigiannidis anastasios",
+              "place": 3
+            }
+          ]
+        },
+        "Juniors-U21": {
+          "participants": 10,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "silvestre marcel",
+              "place": 1
+            },
+            {
+              "name": "santantoni tiago",
+              "place": 2
+            },
+            {
+              "name": "rasouli sadra",
+              "place": 3
+            },
+            {
+              "name": "wilmes brix",
+              "place": 3
+            }
+          ]
+        },
+        "Vétérans": {
+          "participants": 15,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "weiten steve",
+              "place": 1
+            },
+            {
+              "name": "wiltzius alain",
+              "place": 2
+            },
+            {
+              "name": "baer thomas",
+              "place": 3
+            },
+            {
+              "name": "polar ricardo",
+              "place": 3
+            }
+          ]
+        },
+        "Double Dames": {
+          "participants": 10,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "cattazzo nora hansen finja",
+              "place": 1
+            },
+            {
+              "name": "diederich fabienne singeorzan arina dora",
+              "place": 2
+            },
+            {
+              "name": "steinmetz lilly steinmetz nina",
+              "place": 3
+            },
+            {
+              "name": "rossignon elena li louise wanjia",
+              "place": 3
+            }
+          ]
+        },
+        "Double Messieurs": {
+          "participants": 60,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "scheuer jerome weiten steve",
+              "place": 1
+            },
+            {
+              "name": "neto cacao jay silvestre marcel",
+              "place": 2
+            },
+            {
+              "name": "cammarota daniel sarigiannidis anastasios",
+              "place": 3
+            },
+            {
+              "name": "stephany noah schmit max",
+              "place": 3
+            }
+          ]
+        },
+        "Double Mixte": {
+          "participants": 24,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "scholtes pit hansen finja",
+              "place": 1
+            },
+            {
+              "name": "damiani christopher singeorzan arina dora",
+              "place": 2
+            },
+            {
+              "name": "stephany noah moro fiona",
+              "place": 3
+            },
+            {
+              "name": "cattazzo nora tavares da cruz ricardo",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "hellenbrand lynn",
+          "playerClass": "D2"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C3"
+        },
+        {
+          "name": "bodry lars",
+          "playerClass": "D2"
+        },
+        {
+          "name": "eschbour teo",
+          "playerClass": "C3"
+        },
+        {
+          "name": "welter lex",
+          "playerClass": "D2"
+        },
+        {
+          "name": "montillet casanova enrique",
+          "playerClass": "C3"
+        },
+        {
+          "name": "funck louis",
+          "playerClass": "D2"
+        },
+        {
+          "name": "marynychev lev",
+          "playerClass": "C3"
+        },
+        {
+          "name": "jaeger emil",
+          "playerClass": "C1"
+        },
+        {
+          "name": "cosnier eva",
+          "playerClass": "B2"
+        },
+        {
+          "name": "fleig adam",
+          "playerClass": "C2"
+        },
+        {
+          "name": "ferreira alves michel",
+          "playerClass": "B2"
+        },
+        {
+          "name": "li lucas wanhao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "legendre eric",
+          "playerClass": "B2"
+        },
+        {
+          "name": "glod carlo",
+          "playerClass": "C2"
+        },
+        {
+          "name": "huss yannick",
+          "playerClass": "B2"
+        },
+        {
+          "name": "weiten steve",
+          "playerClass": "A3"
+        },
+        {
+          "name": "sarigiannidis spyros",
+          "playerClass": "A3"
+        },
+        {
+          "name": "scholtes pit",
+          "playerClass": "A2"
+        },
+        {
+          "name": "stephany noah",
+          "playerClass": "A3"
+        },
+        {
+          "name": "feliciano santos rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "laguerre alexandre",
+          "playerClass": "C2"
+        },
+        {
+          "name": "steinmetzer hugo",
+          "playerClass": "C1"
+        },
+        {
+          "name": "silvestre marcel",
+          "playerClass": "B1"
+        },
+        {
+          "name": "wonner julien",
+          "playerClass": "A3"
+        },
+        {
+          "name": "santantoni tiago",
+          "playerClass": "B1"
+        },
+        {
+          "name": "cammarota daniel",
+          "playerClass": "A3"
+        },
+        {
+          "name": "rasouli sadra",
+          "playerClass": "B2"
+        },
+        {
+          "name": "sarigiannidis anastasios",
+          "playerClass": "A3"
+        },
+        {
+          "name": "wilmes brix",
+          "playerClass": "A3"
+        },
+        {
+          "name": "wiltzius alain",
+          "playerClass": "B1"
+        },
+        {
+          "name": "baer thomas",
+          "playerClass": "A3"
+        },
+        {
+          "name": "polar ricardo",
+          "playerClass": "A3"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-11-29",
+      "source": "2026-11-29-ell.pdf",
+      "categories": {
+        "D3": {
+          "participants": 14,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "koch cedric",
+              "place": 1
+            },
+            {
+              "name": "schirtz max",
+              "place": 2
+            },
+            {
+              "name": "koval niko",
+              "place": 3
+            },
+            {
+              "name": "ravignat nora",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 25,
+          "classCounts": [13],
+          "placers": [
+            {
+              "name": "gilis cedric",
+              "place": 1
+            },
+            {
+              "name": "blanchy niria",
+              "place": 2
+            },
+            {
+              "name": "koch cedric",
+              "place": 3
+            },
+            {
+              "name": "schneider theo",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 23,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "kim deian",
+              "place": 1
+            },
+            {
+              "name": "stoltz kevin",
+              "place": 2
+            },
+            {
+              "name": "rozales egial",
+              "place": 3
+            },
+            {
+              "name": "achutegui unai",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 23,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "morgado leon",
+              "place": 1
+            },
+            {
+              "name": "wahl sven",
+              "place": 2
+            },
+            {
+              "name": "lu xingle",
+              "place": 3
+            },
+            {
+              "name": "korotich mikhail",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 23,
+          "classCounts": [12],
+          "placers": [
+            {
+              "name": "vintera artur",
+              "place": 1
+            },
+            {
+              "name": "peng miao",
+              "place": 2
+            },
+            {
+              "name": "bodson lex",
+              "place": 3
+            },
+            {
+              "name": "freulet jean",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 21,
+          "classCounts": [12],
+          "placers": [
+            {
+              "name": "ancora matteo",
+              "place": 1
+            },
+            {
+              "name": "hendriks lenny",
+              "place": 2
+            },
+            {
+              "name": "zhou eddie",
+              "place": 3
+            },
+            {
+              "name": "goedert noe",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 21,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "trindade araujo andre",
+              "place": 1
+            },
+            {
+              "name": "van der elst theo",
+              "place": 2
+            },
+            {
+              "name": "montalto marco",
+              "place": 3
+            },
+            {
+              "name": "zhou eddie",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 12,
+          "classCounts": [3],
+          "placers": [
+            {
+              "name": "sinner gast",
+              "place": 1
+            },
+            {
+              "name": "kertesz mark",
+              "place": 2
+            },
+            {
+              "name": "piocel vincent",
+              "place": 3
+            },
+            {
+              "name": "weis jean marie",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 12,
+          "classCounts": [9],
+          "placers": [
+            {
+              "name": "even alain",
+              "place": 1
+            },
+            {
+              "name": "kertesz mark",
+              "place": 2
+            },
+            {
+              "name": "van goidsenoven jeff",
+              "place": 3
+            },
+            {
+              "name": "rekawek radoslaw",
+              "place": 3
+            }
+          ]
+        },
+        "A3-B1": {
+          "participants": 12,
+          "classCounts": [3],
+          "placers": [
+            {
+              "name": "goedert mattis",
+              "place": 1
+            },
+            {
+              "name": "staudt yannick",
+              "place": 2
+            },
+            {
+              "name": "van goidsenoven jeff",
+              "place": 3
+            },
+            {
+              "name": "trusheim magnus",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "koch cedric",
+          "playerClass": "D3"
+        },
+        {
+          "name": "gilis cedric",
+          "playerClass": "D2"
+        },
+        {
+          "name": "schirtz max",
+          "playerClass": "D3"
+        },
+        {
+          "name": "blanchy niria",
+          "playerClass": "D2"
+        },
+        {
+          "name": "koval niko",
+          "playerClass": "D3"
+        },
+        {
+          "name": "ravignat nora",
+          "playerClass": "D3"
+        },
+        {
+          "name": "schneider theo",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kim deian",
+          "playerClass": "D1"
+        },
+        {
+          "name": "morgado leon",
+          "playerClass": "C2"
+        },
+        {
+          "name": "stoltz kevin",
+          "playerClass": "D1"
+        },
+        {
+          "name": "wahl sven",
+          "playerClass": "C3"
+        },
+        {
+          "name": "rozales egial",
+          "playerClass": "D2"
+        },
+        {
+          "name": "lu xingle",
+          "playerClass": "C3"
+        },
+        {
+          "name": "achutegui unai",
+          "playerClass": "D1"
+        },
+        {
+          "name": "korotich mikhail",
+          "playerClass": "C3"
+        },
+        {
+          "name": "vintera artur",
+          "playerClass": "C2"
+        },
+        {
+          "name": "ancora matteo",
+          "playerClass": "C1"
+        },
+        {
+          "name": "peng miao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "hendriks lenny",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bodson lex",
+          "playerClass": "C2"
+        },
+        {
+          "name": "zhou eddie",
+          "playerClass": "C1"
+        },
+        {
+          "name": "freulet jean",
+          "playerClass": "C2"
+        },
+        {
+          "name": "goedert noe",
+          "playerClass": "C1"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "sinner gast",
+          "playerClass": "B2"
+        },
+        {
+          "name": "van der elst theo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "kertesz mark",
+          "playerClass": "B2"
+        },
+        {
+          "name": "montalto marco",
+          "playerClass": "B3"
+        },
+        {
+          "name": "piocel vincent",
+          "playerClass": "B3"
+        },
+        {
+          "name": "weis jean marie",
+          "playerClass": "B3"
+        },
+        {
+          "name": "even alain",
+          "playerClass": "B1"
+        },
+        {
+          "name": "goedert mattis",
+          "playerClass": "A3"
+        },
+        {
+          "name": "staudt yannick",
+          "playerClass": "A3"
+        },
+        {
+          "name": "van goidsenoven jeff",
+          "playerClass": "B1"
+        },
+        {
+          "name": "rekawek radoslaw",
+          "playerClass": "B1"
+        },
+        {
+          "name": "trusheim magnus",
+          "playerClass": "B1"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-12-06",
+      "source": "2026-12-06-nidderkaerjeng.pdf",
+      "categories": {
+        "D3": {
+          "participants": 19,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "guenassia remy",
+              "place": 1
+            },
+            {
+              "name": "takacs alex",
+              "place": 2
+            },
+            {
+              "name": "gammon lemasson liam",
+              "place": 3
+            },
+            {
+              "name": "barbosa de castro arthur",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 35,
+          "classCounts": [17],
+          "placers": [
+            {
+              "name": "montillet thibaut",
+              "place": 1
+            },
+            {
+              "name": "chan ethan yan jie",
+              "place": 2
+            },
+            {
+              "name": "floch amaury",
+              "place": 3
+            },
+            {
+              "name": "schneider theo",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 31,
+          "classCounts": [14],
+          "placers": [
+            {
+              "name": "elanov arsalan",
+              "place": 1
+            },
+            {
+              "name": "gavini alessandro",
+              "place": 2
+            },
+            {
+              "name": "floch erwan",
+              "place": 3
+            },
+            {
+              "name": "wu yan",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 25,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "korotich mikhail",
+              "place": 1
+            },
+            {
+              "name": "rodrigues gabriel",
+              "place": 2
+            },
+            {
+              "name": "cirillo andrea",
+              "place": 3
+            },
+            {
+              "name": "vintera martin",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 30,
+          "classCounts": [18],
+          "placers": [
+            {
+              "name": "fleig adam",
+              "place": 1
+            },
+            {
+              "name": "cecalupo stefano",
+              "place": 2
+            },
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 3
+            },
+            {
+              "name": "laguerre alexandre",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 25,
+          "classCounts": [10],
+          "placers": [
+            {
+              "name": "trindade araujo andre",
+              "place": 1
+            },
+            {
+              "name": "laguerre alexandre",
+              "place": 2
+            },
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 3
+            },
+            {
+              "name": "cecalupo stefano",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 24,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "trindade araujo andre",
+              "place": 1
+            },
+            {
+              "name": "vintera ruben",
+              "place": 2
+            },
+            {
+              "name": "jacoby sam",
+              "place": 3
+            },
+            {
+              "name": "ries benoit",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 22,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "achutegui aitor",
+              "place": 1
+            },
+            {
+              "name": "feliciano santos rodrigo",
+              "place": 2
+            },
+            {
+              "name": "cosnier eva",
+              "place": 3
+            },
+            {
+              "name": "michel aurelien",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 32,
+          "classCounts": [19],
+          "placers": [
+            {
+              "name": "chen ange",
+              "place": 1
+            },
+            {
+              "name": "rekawek jan",
+              "place": 2
+            },
+            {
+              "name": "hein philippe",
+              "place": 3
+            },
+            {
+              "name": "thorn christian",
+              "place": 3
+            }
+          ]
+        },
+        "A-B1": {
+          "participants": 30,
+          "classCounts": [0, 2, 9],
+          "placers": [
+            {
+              "name": "hencz zoltan",
+              "place": 1
+            },
+            {
+              "name": "chen ange",
+              "place": 2
+            },
+            {
+              "name": "lanners raoul",
+              "place": 3
+            },
+            {
+              "name": "scuto matteo",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "guenassia remy",
+          "playerClass": "D3"
+        },
+        {
+          "name": "montillet thibaut",
+          "playerClass": "D2"
+        },
+        {
+          "name": "takacs alex",
+          "playerClass": "D3"
+        },
+        {
+          "name": "chan ethan yan jie",
+          "playerClass": "D2"
+        },
+        {
+          "name": "gammon lemasson liam",
+          "playerClass": "D3"
+        },
+        {
+          "name": "floch amaury",
+          "playerClass": "D2"
+        },
+        {
+          "name": "barbosa de castro arthur",
+          "playerClass": "D3"
+        },
+        {
+          "name": "schneider theo",
+          "playerClass": "D2"
+        },
+        {
+          "name": "elanov arsalan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "korotich mikhail",
+          "playerClass": "C3"
+        },
+        {
+          "name": "gavini alessandro",
+          "playerClass": "D1"
+        },
+        {
+          "name": "rodrigues gabriel",
+          "playerClass": "C3"
+        },
+        {
+          "name": "floch erwan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "cirillo andrea",
+          "playerClass": "C3"
+        },
+        {
+          "name": "wu yan",
+          "playerClass": "D1"
+        },
+        {
+          "name": "vintera martin",
+          "playerClass": "C3"
+        },
+        {
+          "name": "fleig adam",
+          "playerClass": "C2"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "C1"
+        },
+        {
+          "name": "cecalupo stefano",
+          "playerClass": "C2"
+        },
+        {
+          "name": "laguerre alexandre",
+          "playerClass": "C2"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "achutegui aitor",
+          "playerClass": "B2"
+        },
+        {
+          "name": "vintera ruben",
+          "playerClass": "B3"
+        },
+        {
+          "name": "feliciano santos rodrigo",
+          "playerClass": "B3"
+        },
+        {
+          "name": "jacoby sam",
+          "playerClass": "B3"
+        },
+        {
+          "name": "cosnier eva",
+          "playerClass": "B2"
+        },
+        {
+          "name": "ries benoit",
+          "playerClass": "C1"
+        },
+        {
+          "name": "michel aurelien",
+          "playerClass": "B2"
+        },
+        {
+          "name": "chen ange",
+          "playerClass": "B1"
+        },
+        {
+          "name": "hencz zoltan",
+          "playerClass": "A2"
+        },
+        {
+          "name": "rekawek jan",
+          "playerClass": "B1"
+        },
+        {
+          "name": "hein philippe",
+          "playerClass": "B1"
+        },
+        {
+          "name": "lanners raoul",
+          "playerClass": "A3"
+        },
+        {
+          "name": "thorn christian",
+          "playerClass": "B1"
+        },
+        {
+          "name": "scuto matteo",
+          "playerClass": "A3"
+        }
+      ]
+    },
+    {
+      "isoDate": "2026-12-13",
+      "source": "2026-12-13-mamer.pdf",
+      "categories": {
+        "D3": {
+          "participants": 33,
+          "classCounts": null,
+          "placers": [
+            {
+              "name": "koch cedric",
+              "place": 1
+            },
+            {
+              "name": "kurygin roman",
+              "place": 2
+            },
+            {
+              "name": "guenassia remy",
+              "place": 3
+            },
+            {
+              "name": "piettre jules",
+              "place": 3
+            }
+          ]
+        },
+        "D2-D3": {
+          "participants": 56,
+          "classCounts": [28],
+          "placers": [
+            {
+              "name": "teuwen maksim",
+              "place": 1
+            },
+            {
+              "name": "blanchy niria",
+              "place": 2
+            },
+            {
+              "name": "funck max",
+              "place": 3
+            },
+            {
+              "name": "bossio dylan",
+              "place": 3
+            }
+          ]
+        },
+        "D1-D2": {
+          "participants": 44,
+          "classCounts": [20],
+          "placers": [
+            {
+              "name": "kim deian",
+              "place": 1
+            },
+            {
+              "name": "ryzhey vyacheslav",
+              "place": 2
+            },
+            {
+              "name": "al bony ayman",
+              "place": 3
+            },
+            {
+              "name": "gavini alessandro",
+              "place": 3
+            }
+          ]
+        },
+        "C3-D1": {
+          "participants": 36,
+          "classCounts": [21],
+          "placers": [
+            {
+              "name": "wahl sven",
+              "place": 1
+            },
+            {
+              "name": "bausch lenny",
+              "place": 2
+            },
+            {
+              "name": "schmitz daniel",
+              "place": 3
+            },
+            {
+              "name": "vintera martin",
+              "place": 3
+            }
+          ]
+        },
+        "C2-C3": {
+          "participants": 36,
+          "classCounts": [19],
+          "placers": [
+            {
+              "name": "freulet jean",
+              "place": 1
+            },
+            {
+              "name": "cecalupo stefano",
+              "place": 2
+            },
+            {
+              "name": "bettencourt bernardes joao",
+              "place": 3
+            },
+            {
+              "name": "steinmetzer jeff",
+              "place": 3
+            }
+          ]
+        },
+        "C1-C2": {
+          "participants": 33,
+          "classCounts": [16],
+          "placers": [
+            {
+              "name": "laguerre alexandre",
+              "place": 1
+            },
+            {
+              "name": "reuter max",
+              "place": 2
+            },
+            {
+              "name": "karaer baris",
+              "place": 3
+            },
+            {
+              "name": "guedes sousa pedro",
+              "place": 3
+            }
+          ]
+        },
+        "B3-C1": {
+          "participants": 32,
+          "classCounts": [16],
+          "placers": [
+            {
+              "name": "vintera ruben",
+              "place": 1
+            },
+            {
+              "name": "trindade araujo andre",
+              "place": 2
+            },
+            {
+              "name": "bodson lex",
+              "place": 3
+            },
+            {
+              "name": "karaer baris",
+              "place": 3
+            }
+          ]
+        },
+        "B2-B3": {
+          "participants": 28,
+          "classCounts": [11],
+          "placers": [
+            {
+              "name": "achutegui aitor",
+              "place": 1
+            },
+            {
+              "name": "soldan matej",
+              "place": 2
+            },
+            {
+              "name": "wolter noah",
+              "place": 3
+            },
+            {
+              "name": "heirens romain",
+              "place": 3
+            }
+          ]
+        },
+        "B1-B2": {
+          "participants": 31,
+          "classCounts": [19],
+          "placers": [
+            {
+              "name": "hein philippe",
+              "place": 1
+            },
+            {
+              "name": "chen ange",
+              "place": 2
+            },
+            {
+              "name": "steinmetzer sam",
+              "place": 3
+            },
+            {
+              "name": "achutegui aitor",
+              "place": 3
+            }
+          ]
+        },
+        "A3-B1": {
+          "participants": 28,
+          "classCounts": [8],
+          "placers": [
+            {
+              "name": "scuto matteo",
+              "place": 1
+            },
+            {
+              "name": "bodeving jean nicolas",
+              "place": 2
+            },
+            {
+              "name": "lorang jim",
+              "place": 3
+            },
+            {
+              "name": "neto cacao jay",
+              "place": 3
+            }
+          ]
+        }
+      },
+      "placers": [
+        {
+          "name": "koch cedric",
+          "playerClass": "D3"
+        },
+        {
+          "name": "teuwen maksim",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kurygin roman",
+          "playerClass": "D3"
+        },
+        {
+          "name": "blanchy niria",
+          "playerClass": "D2"
+        },
+        {
+          "name": "guenassia remy",
+          "playerClass": "D3"
+        },
+        {
+          "name": "funck max",
+          "playerClass": "D2"
+        },
+        {
+          "name": "piettre jules",
+          "playerClass": "D3"
+        },
+        {
+          "name": "bossio dylan",
+          "playerClass": "D2"
+        },
+        {
+          "name": "kim deian",
+          "playerClass": "D1"
+        },
+        {
+          "name": "wahl sven",
+          "playerClass": "C3"
+        },
+        {
+          "name": "ryzhey vyacheslav",
+          "playerClass": "D1"
+        },
+        {
+          "name": "bausch lenny",
+          "playerClass": "C3"
+        },
+        {
+          "name": "al bony ayman",
+          "playerClass": "D1"
+        },
+        {
+          "name": "schmitz daniel",
+          "playerClass": "C3"
+        },
+        {
+          "name": "gavini alessandro",
+          "playerClass": "D1"
+        },
+        {
+          "name": "vintera martin",
+          "playerClass": "C3"
+        },
+        {
+          "name": "freulet jean",
+          "playerClass": "C2"
+        },
+        {
+          "name": "laguerre alexandre",
+          "playerClass": "C2"
+        },
+        {
+          "name": "cecalupo stefano",
+          "playerClass": "C2"
+        },
+        {
+          "name": "reuter max",
+          "playerClass": "C1"
+        },
+        {
+          "name": "bettencourt bernardes joao",
+          "playerClass": "C2"
+        },
+        {
+          "name": "karaer baris",
+          "playerClass": "C1"
+        },
+        {
+          "name": "steinmetzer jeff",
+          "playerClass": "C2"
+        },
+        {
+          "name": "guedes sousa pedro",
+          "playerClass": "C1"
+        },
+        {
+          "name": "vintera ruben",
+          "playerClass": "B3"
+        },
+        {
+          "name": "achutegui aitor",
+          "playerClass": "B2"
+        },
+        {
+          "name": "trindade araujo andre",
+          "playerClass": "B3"
+        },
+        {
+          "name": "soldan matej",
+          "playerClass": "B2"
+        },
+        {
+          "name": "bodson lex",
+          "playerClass": "C1"
+        },
+        {
+          "name": "wolter noah",
+          "playerClass": "B2"
+        },
+        {
+          "name": "heirens romain",
+          "playerClass": "B2"
+        },
+        {
+          "name": "hein philippe",
+          "playerClass": "B1"
+        },
+        {
+          "name": "scuto matteo",
+          "playerClass": "A3"
+        },
+        {
+          "name": "chen ange",
+          "playerClass": "B1"
+        },
+        {
+          "name": "bodeving jean nicolas",
+          "playerClass": "A3"
+        },
+        {
+          "name": "steinmetzer sam",
+          "playerClass": "B1"
+        },
+        {
+          "name": "lorang jim",
+          "playerClass": "A3"
+        },
+        {
+          "name": "neto cacao jay",
+          "playerClass": "A3"
         }
       ]
     }

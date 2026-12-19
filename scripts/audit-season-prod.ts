@@ -512,7 +512,9 @@ function diffAgainstComputed(computed: OutputMatchRow[], stored: StoredMatchRow[
       kIsReturningBonus: boolean | null;
       opponentTtr: number | null;
     }) =>
-      `${c.ttrDelta}|${c.newTtr}|${c.kFactor}|${c.kAgeBonus}|${c.kIsNewcomerBonus}|${c.kIsReturningBonus}|${c.opponentTtr}`;
+      // ttr_delta is a float (since 2026-12-17) and Postgres returns it with
+      // 15 significant digits vs JS's 17, so compare rounded to 9 decimals.
+      `${Number(c.ttrDelta.toFixed(9))}|${c.newTtr}|${c.kFactor}|${c.kAgeBonus}|${c.kIsNewcomerBonus}|${c.kIsReturningBonus}|${c.opponentTtr}`;
     const computedSigs = computedRows
       .map((c) =>
         signature({
