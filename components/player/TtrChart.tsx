@@ -95,7 +95,9 @@ function deltaClass(delta: number): string {
 }
 
 function formatDelta(delta: number): string {
-  return `(${delta >= 0 ? "+" : ""}${delta})`;
+  // ttr_delta is stored unrounded; show at most 2 decimals (12.4184… -> 12.42, 12 -> 12).
+  const rounded = Math.round(delta * 100) / 100 || 0;
+  return `(${rounded >= 0 ? "+" : ""}${rounded})`;
 }
 
 interface TooltipRenderProps {
