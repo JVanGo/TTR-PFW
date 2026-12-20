@@ -68,7 +68,8 @@ async function main() {
   const logLines: string[] = [];
   const dtr = await computeSeasonSimulation(supabase, (m) => logLines.push(m));
   delete process.env.SMALL_CATEGORY_RULE;
-  for (const l of logLines) if (/DTR BANDS|Small-category rule/.test(l)) console.log(l);
+  for (const l of logLines)
+    if (/DTR BANDS|Small-category rule|youth draw not rebuilt/.test(l)) console.log(l);
 
   const players = await fetchAllRows<{ id: string; name: string; club: string | null }>(
     supabase,

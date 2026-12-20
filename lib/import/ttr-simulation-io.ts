@@ -895,7 +895,8 @@ export async function computeSeasonSimulation(
       addEntrant(draw, opponentKey, m.rencontres?.opponentRanking, selfKey);
     }
   }
-  const dtrBandStats = { checked: 0, noDraw: 0, notJudgedByClass: 0 };
+  const dtrBandStats = { checked: 0, noDraw: 0, notJudgedByClass: 0, youthDrawMixed: 0 };
+  const youthDrawMixed: string[] = [];
   const buildDtrBandCheck = (
     doc: TournamentEntries,
     category: string,
@@ -924,8 +925,13 @@ export async function computeSeasonSimulation(
         )
         .map(([key]) => key);
     } else {
-      // Youth draws don't overlap: the placer's category is everyone their
-      // games connect them to that day.
+      // A youth placer's category is everyone their games connect them to
+      // that day — true when the day's youth categories don't overlap, which
+      // is the usual case. When they do (Kordall 2026-03-28: "PrM-CAD D2"
+      // takes every age, "POU-BJM D2-D3" only the youngest, so one child
+      // plays both), the group spills over into other categories. Trusted
+      // only when its size matches the PDF's participant count (+/-1 for a
+      // walkover); otherwise the FLTT-class decision stands.
       const seen = new Set([placerKey]);
       const stack = [placerKey];
       while (stack.length > 0) {
@@ -937,6 +943,14 @@ export async function computeSeasonSimulation(
         }
       }
       keys = [...seen];
+      const participants = doc.categories[category]?.participants ?? 0;
+      if (Math.abs(keys.length - participants) > 1) {
+        dtrBandStats.youthDrawMixed++;
+        youthDrawMixed.push(
+          `${isoDate} ${category}: ${keys.length} players linked by games, PDF says ${participants}`,
+        );
+        return undefined;
+      }
     }
     dtrBandStats.checked++;
     return {
@@ -1120,9 +1134,11 @@ export async function computeSeasonSimulation(
     log(
       `  Small-category rule judged by DTR BANDS (SMALL_CATEGORY_RULE=dtr-band): ` +
         `${dtrBandStats.checked} placements checked, ${dtrBandStats.notJudgedByClass} in ` +
-        `single-class categories (FLTT decision kept), ${dtrBandStats.noDraw} with no games ` +
+        `single-class categories (FLTT decision kept), ${dtrBandStats.youthDrawMixed} youth placements ` +
+        `whose draw couldn't be rebuilt (FLTT decision kept), ${dtrBandStats.noDraw} with no games ` +
         `found to rebuild the draw from (FLTT decision kept).`,
     );
+    for (const line of new Set(youthDrawMixed)) log(`    youth draw not rebuilt — ${line}`);
   }
   log(`Simulating season ${SEASON_LABEL}...`);
 
