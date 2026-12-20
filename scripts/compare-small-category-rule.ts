@@ -6,8 +6,8 @@
  * data and writes nothing to the database.
  *
  * Output: a summary on screen, plus two CSV files in TTR/ (gitignored):
- *   small-category-compare-placements.csv  every placement both rules judged
- *   small-category-compare-players.csv     every player whose DTR differs
+ *   small-category-compare-placements-<season>.csv every placement both rules judged
+ *   small-category-compare-players-<season>.csv every player whose DTR differs
  *
  * Usage (PowerShell):
  *   npx tsx scripts/compare-small-category-rule.ts
@@ -149,7 +149,7 @@ async function main() {
   // ---- CSVs
   const outDir = join(process.cwd(), "TTR");
   writeFileSync(
-    join(outDir, "small-category-compare-placements.csv"),
+    join(outDir, `small-category-compare-placements-${SEASON_LABEL}.csv`),
     csv([
       [
         "date",
@@ -182,7 +182,7 @@ async function main() {
     ]),
   );
   writeFileSync(
-    join(outDir, "small-category-compare-players.csv"),
+    join(outDir, `small-category-compare-players-${SEASON_LABEL}.csv`),
     csv([
       [
         "player",
@@ -208,7 +208,7 @@ async function main() {
     ]),
   );
   console.log(
-    "\nWrote TTR/small-category-compare-placements.csv and TTR/small-category-compare-players.csv",
+    `\nWrote TTR/small-category-compare-placements-${SEASON_LABEL}.csv and TTR/small-category-compare-players-${SEASON_LABEL}.csv`,
   );
 }
 
