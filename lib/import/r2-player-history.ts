@@ -344,7 +344,15 @@ export interface MappedSeasonMatch {
   score: string | null;
   won: boolean | null;
   hasPerformance: boolean;
-  rencontres?: { competition?: string; round?: string; matchLabel?: string; points?: string };
+  rencontres?: {
+    competition?: string;
+    round?: string;
+    matchLabel?: string;
+    points?: string;
+    /** FLTT class of the player / the opponent on the day ("C1"), as printed on the row. */
+    playerRanking?: string;
+    opponentRanking?: string;
+  };
   performance?: { opponentClub?: string | null } | null;
 }
 
@@ -590,6 +598,8 @@ export function mapPlayerHistoryToSeasonData(
             round: m.rencontres.round,
             matchLabel: m.rencontres.matchLabel,
             points: m.rencontres.points,
+            playerRanking: m.rencontres.playerRanking,
+            opponentRanking: m.rencontres.opponentRanking,
           }
         : undefined,
       performance: m.performance ? { opponentClub: m.performance.opponentClub ?? null } : null,

@@ -1,6 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
+import type { DtrBandSpec } from "@/lib/import/small-category-dtr";
+
 // Club-tournament entry counts, parsed from the result PDFs FLTT publishes per
 // tournament at /sport-national/competitions-individuelles/tournois-individuels
 // (synced by scripts/sync-tournament-entries.ts into tournament-entries.json).
@@ -271,6 +273,20 @@ export function decideSmallCategory(
   file: TournamentEntriesFile,
   placement: { isoDate: string; category: string; playerName: string },
 ): SmallCategoryDecision {
+  const found = findPlacementCategory(file, placement);
+  if ("kind" in found) return found;
+  return decideInCategory(found.doc, found.category, placement.playerName);
+}
+
+/** The PDF category an R2 placement belongs to, or why none was found. */
+export function findPlacementCategory(
+  file: TournamentEntriesFile,
+  placement: { isoDate: string; category: string; playerName: string },
+):
+  | { doc: TournamentEntries; category: string }
+  | { kind: "no-pdf" }
+  | { kind: "no-category" }
+  | { kind: "player-not-found"; source: string } {
   const adult = categoryClasses(placement.category) !== null;
 
   // Prefer a PDF dated exactly on the game day; only fall back to a day either
@@ -327,7 +343,64 @@ export function decideSmallCategory(
         return labelClasses.length > 0 && labelClasses.every((c) => cls.includes(c));
       }) ?? hit;
   }
-  return decideInCategory(hit.doc, hit.category, placement.playerName);
+  return { doc: hit.doc, category: hit.category };
+}
+
+// ---------------------------------------------------------------------------
+// Alternative: the same rule judged by DTR bands instead of FLTT classes
+// (Jeff, 2026-12-20). Opt-in via SMALL_CATEGORY_RULE=dtr-band; the FLTT-class
+// rule above stays the default. Who entered a category still follows FLTT's
+// classes (that's how the draw is made), but who counts as the category's
+// "higher" group — the placer and the entrants counted — goes by each
+// player's DTR band (lib/klassierung.ts) as it stood before the tournament.
+// The PDFs only list placers, so the entrants are rebuilt from that day's
+// tournament games:
+//  - adult categories: every player who played that tournament with an FLTT
+//    class the category is open to (checked 2026-12-20: within +/-2 of the
+//    PDF's participant count for 89% of categories);
+//  - youth categories: the players the placer's games connect to that day
+//    (youth draws don't overlap, so each is its own connected group).
+// Single-class categories (and youth ones without a "(13)" count) count every
+// entrant whatever their class, so nothing changes there: they keep the
+// FLTT-class decision.
+
+export type SmallCategoryRule = "fltt-class" | "dtr-band";
+
+export function smallCategoryRule(): SmallCategoryRule {
+  return process.env.SMALL_CATEGORY_RULE === "dtr-band" ? "dtr-band" : "fltt-class";
+}
+
+/** How to judge this category by DTR bands; null when the class-free FLTT decision stands. */
+export function dtrBandSpec(doc: TournamentEntries, category: string): DtrBandSpec | null {
+  const entry = doc.categories[category];
+  if (!entry) return null;
+  const adult = categoryClasses(category);
+  if (adult) {
+    if (adult.length === 1) return null;
+    const higher = adult.slice(0, adult.length - 1);
+    return {
+      source: doc.source,
+      category,
+      drawClasses: adult,
+      thresholdBand: higher[higher.length - 1],
+      perBand: (entry.classCounts?.length ?? 0) > 1,
+    };
+  }
+  const classes = youthCategoryClasses(category);
+  const counts = entry.classCounts;
+  if (classes.length === 0 || !counts) return null;
+  const higher = counts.length === 1 ? [classes[0]] : classes.slice(0, counts.length);
+  return {
+    source: doc.source,
+    category,
+    drawClasses: null,
+    thresholdBand: higher[higher.length - 1],
+    perBand: false,
+  };
+}
+
+export function isClassLabel(value: string | null | undefined): value is ClassLabel {
+  return value != null && (CLASS_ORDER as readonly string[]).includes(value);
 }
 
 /** Does this R2 placement row describe the given PDF category? */

@@ -1,4 +1,6 @@
 import type { AgeCategory } from "@/lib/import/age-categories";
+import { decideByDtrBand, type DtrBandCheck } from "@/lib/import/small-category-dtr";
+import { klassierungForDtr, type Klassierung } from "@/lib/klassierung";
 import { nameKey } from "@/lib/name-key";
 import {
   CAREER_MATCH_THRESHOLD,
@@ -222,6 +224,26 @@ export interface RawSeasonPlacement {
   place: 1 | 2 | 3;
   /** Small-category rule applies: REDUCED_PLACEMENT_TTR_BONUS instead of the normal one. */
   reduced?: boolean;
+  /** Set only under SMALL_CATEGORY_RULE=dtr-band: decide `reduced` from DTR bands as they stand before the tournament. */
+  dtrBand?: DtrBandCheck;
+}
+
+/** One placement judged by the DTR-band rule, next to what the FLTT-class rule said. */
+export interface SmallCategoryDtrOutcome {
+  playerNameKey: string;
+  isoDate: string;
+  competition: string;
+  source: string;
+  category: string;
+  place: 1 | 2 | 3;
+  placerBand: Klassierung;
+  /** Entrants counted toward the higher group (or the placer's own band in A-B1 / A1-A3). */
+  count: number;
+  entrants: number;
+  /** Entrants with no DTR at all, judged by their FLTT class instead. */
+  entrantsWithoutDtr: number;
+  flttClassReduced: boolean;
+  dtrBandReduced: boolean;
 }
 
 export interface SimulationInput {
@@ -280,6 +302,8 @@ export interface SimulationSummary {
   inactivityDeductionsApplied: number;
   droppedNoOpponentRating: number;
   unresolvedPlayers: number;
+  /** Only under SMALL_CATEGORY_RULE=dtr-band. */
+  smallCategoryDtr?: SmallCategoryDtrOutcome[];
 }
 
 export interface SimulationResult {
@@ -827,15 +851,48 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
             summary.unresolvedPlayers++;
             continue;
           }
-          const bonus = (
-            event.placement.reduced ? REDUCED_PLACEMENT_TTR_BONUS : PLACEMENT_TTR_BONUS
-          )[event.placement.place];
+          let reduced = event.placement.reduced ?? false;
+          const check = event.placement.dtrBand;
+          if (check) {
+            // Ratings are only settled when a competition ends, so every
+            // state here still holds its rating from before this tournament.
+            let withoutDtr = 0;
+            const bands: Klassierung[] = [];
+            for (const e of check.entrants) {
+              const rating = states.get(e.key)?.ttr ?? input.staticTtrByNameKey.get(e.key) ?? null;
+              if (rating != null) bands.push(klassierungForDtr(rating));
+              else if (e.flttClass) {
+                withoutDtr++;
+                bands.push(e.flttClass);
+              }
+            }
+            const placerBand = klassierungForDtr(state.ttr);
+            const decided = decideByDtrBand(check.spec, placerBand, bands);
+            reduced = decided.reduced;
+            (summary.smallCategoryDtr ??= []).push({
+              playerNameKey: event.placement.playerNameKey,
+              isoDate: event.placement.isoDate,
+              competition: event.placement.competition,
+              source: check.spec.source,
+              category: check.spec.category,
+              place: event.placement.place,
+              placerBand,
+              count: decided.count,
+              entrants: check.entrants.length,
+              entrantsWithoutDtr: withoutDtr,
+              flttClassReduced: check.flttClassReduced,
+              dtrBandReduced: reduced,
+            });
+          }
+          const bonus = (reduced ? REDUCED_PLACEMENT_TTR_BONUS : PLACEMENT_TTR_BONUS)[
+            event.placement.place
+          ];
           dayRows.push({
             settleKey: event.placement.playerNameKey,
             playerId: state.id,
             matchDate: event.placement.isoDate,
             competition: event.placement.competition,
-            opponentName: `Tournament — ${event.placement.place === 1 ? "1st" : event.placement.place === 2 ? "2nd" : "3rd"} place${event.placement.reduced ? REDUCED_PLACEMENT_LABEL_SUFFIX : ""}`,
+            opponentName: `Tournament — ${event.placement.place === 1 ? "1st" : event.placement.place === 2 ? "2nd" : "3rd"} place${reduced ? REDUCED_PLACEMENT_LABEL_SUFFIX : ""}`,
             opponentPlayerId: null,
             opponentTtr: null,
             score: null,

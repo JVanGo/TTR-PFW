@@ -40,11 +40,18 @@ import { resolveClubAlias } from "@/lib/import/club-aliases";
 import { PLAYER_NAME_ALIASES } from "@/lib/import/player-name-aliases";
 import {
   decideSmallCategory,
+  dtrBandSpec,
+  findPlacementCategory,
+  isClassLabel,
   loadTournamentEntries,
   pdfNameMatches,
   pdfPlacements,
   r2LabelMatchesPdfCategory,
+  smallCategoryRule,
+  type TournamentEntries,
 } from "@/lib/import/tournament-entries";
+import type { DtrBandCheck } from "@/lib/import/small-category-dtr";
+import type { Klassierung } from "@/lib/klassierung";
 import {
   simulateSeason,
   isTournamentCompetition,
@@ -130,7 +137,17 @@ interface SeasonMatchRow {
   // source cell that's usually blank but sometimes carries a JSON blob with
   // FLTT's own private "forfeit":true marker — see hasForfeitMarker below.
   // Otherwise unused by the rest of the pipeline.
-  rencontres?: { competition?: string; round?: string; matchLabel?: string; points?: string };
+  // playerRanking/opponentRanking: each side's FLTT class on the day — only
+  // read by the DTR-band small-category rule, to rebuild who entered which
+  // tournament category.
+  rencontres?: {
+    competition?: string;
+    round?: string;
+    matchLabel?: string;
+    points?: string;
+    playerRanking?: string;
+    opponentRanking?: string;
+  };
   // Opponent's club at match time, when a Performance-table row was joined —
   // used to disambiguate two different players who share a name (see
   // playersByNameKey below). Not present on every row.
@@ -832,6 +849,102 @@ export async function computeSeasonSimulation(
   let skippedNoPlace = 0;
   // Small-category rule (see lib/import/tournament-entries.ts).
   const tournamentEntries = loadTournamentEntries();
+
+  // SMALL_CATEGORY_RULE=dtr-band only: each tournament's entrants, rebuilt
+  // from its games (the PDFs list only the placers). Keyed like the
+  // simulation keys players, so it can look up their ratings on the day.
+  const rule = smallCategoryRule();
+  type DrawEntrant = { flttClass: Klassierung | null; opponents: Set<string> };
+  const tournamentDraws = new Map<string, Map<string, DrawEntrant>>(); // "date|competition"
+  if (rule === "dtr-band") {
+    const addEntrant = (
+      draw: Map<string, DrawEntrant>,
+      key: string,
+      cls: string | undefined,
+      opponent: string,
+    ) => {
+      const entrant = draw.get(key) ?? { flttClass: null, opponents: new Set<string>() };
+      const c = cls?.trim().toUpperCase();
+      if (!entrant.flttClass && isClassLabel(c)) entrant.flttClass = c;
+      entrant.opponents.add(opponent);
+      draw.set(key, entrant);
+    };
+    for (const m of seasonMatches) {
+      const competition = resolveCompetition(m);
+      if (!isTournamentCompetition(competition)) continue;
+      const selfInfo = catalogByFlttId.get(m.flttPlayerId);
+      const self = resolvePlayer(
+        playersByNameKey,
+        selfInfo?.nameKey ?? nameKey(m.playerName),
+        selfInfo?.club ?? null,
+      );
+      const selfKey = self ? identityKey(self.name_key, self.club) : nameKey(m.playerName);
+      const opponentNameKey = nameKey(m.opponentName);
+      const opponent = resolvePlayer(
+        playersByNameKey,
+        opponentNameKey,
+        m.performance?.opponentClub ?? null,
+      );
+      const opponentKey = opponent
+        ? identityKey(opponent.name_key, opponent.club)
+        : opponentNameKey;
+      const drawKey = `${m.isoDate}|${competition}`;
+      const draw = tournamentDraws.get(drawKey) ?? new Map<string, DrawEntrant>();
+      tournamentDraws.set(drawKey, draw);
+      addEntrant(draw, selfKey, m.rencontres?.playerRanking, opponentKey);
+      addEntrant(draw, opponentKey, m.rencontres?.opponentRanking, selfKey);
+    }
+  }
+  const dtrBandStats = { checked: 0, noDraw: 0, notJudgedByClass: 0 };
+  const buildDtrBandCheck = (
+    doc: TournamentEntries,
+    category: string,
+    isoDate: string,
+    competition: string,
+    placerKey: string,
+    flttClassReduced: boolean,
+  ): DtrBandCheck | undefined => {
+    if (rule !== "dtr-band") return undefined;
+    const spec = dtrBandSpec(doc, category);
+    if (!spec) {
+      dtrBandStats.notJudgedByClass++;
+      return undefined;
+    }
+    const draw = tournamentDraws.get(`${isoDate}|${competition}`);
+    if (!draw || !draw.has(placerKey)) {
+      dtrBandStats.noDraw++;
+      return undefined;
+    }
+    let keys: string[];
+    if (spec.drawClasses) {
+      const open = spec.drawClasses;
+      keys = [...draw.entries()]
+        .filter(
+          ([key, e]) => key === placerKey || (e.flttClass != null && open.includes(e.flttClass)),
+        )
+        .map(([key]) => key);
+    } else {
+      // Youth draws don't overlap: the placer's category is everyone their
+      // games connect them to that day.
+      const seen = new Set([placerKey]);
+      const stack = [placerKey];
+      while (stack.length > 0) {
+        for (const o of draw.get(stack.pop()!)?.opponents ?? []) {
+          if (!seen.has(o)) {
+            seen.add(o);
+            stack.push(o);
+          }
+        }
+      }
+      keys = [...seen];
+    }
+    dtrBandStats.checked++;
+    return {
+      spec,
+      entrants: keys.map((key) => ({ key, flttClass: draw.get(key)?.flttClass ?? null })),
+      flttClassReduced,
+    };
+  };
   const smallCategoryCounts: Record<string, number> = {};
   const smallCategoryUnchecked: string[] = [];
   for (const p of placements) {
@@ -867,13 +980,33 @@ export async function computeSeasonSimulation(
         );
       }
     }
+    const placerKey = identityKey(selfPlayer.name_key, selfPlayer.club);
+    let dtrBand: DtrBandCheck | undefined;
+    if (rule === "dtr-band" && decision) {
+      const found = findPlacementCategory(tournamentEntries, {
+        isoDate: p.isoDate,
+        category: p.category,
+        playerName: selfInfo?.name ?? selfPlayer.name,
+      });
+      if (!("kind" in found)) {
+        dtrBand = buildDtrBandCheck(
+          found.doc,
+          found.category,
+          p.isoDate,
+          p.competition,
+          placerKey,
+          decision.kind === "reduced",
+        );
+      }
+    }
     rawPlacements.push({
       sortKey: `${p.flttPlayerId}-${p.isoDate}-${p.competition}`,
       isoDate: p.isoDate,
       competition: p.competition,
-      playerNameKey: identityKey(selfPlayer.name_key, selfPlayer.club),
+      playerNameKey: placerKey,
       place,
       reduced: decision?.kind === "reduced",
+      dtrBand,
     });
   }
 
@@ -949,13 +1082,18 @@ export async function computeSeasonSimulation(
       pdfUnmatched.push(`${pp.isoDate} ${pp.category} ${pp.name} (not in our player list)`);
       continue;
     }
+    const pdfPlacerKey = identityKey(selfPlayer.name_key, selfPlayer.club);
+    const pdfDoc = tournamentEntries.tournaments.find((t) => t.source === pp.source);
     rawPlacements.push({
       sortKey: `${flttId}-${isoDate}-${competition}-pdf-${pp.category}`,
       isoDate,
       competition,
-      playerNameKey: identityKey(selfPlayer.name_key, selfPlayer.club),
+      playerNameKey: pdfPlacerKey,
       place: pp.place,
       reduced: pp.reduced,
+      dtrBand: pdfDoc
+        ? buildDtrBandCheck(pdfDoc, pp.category, isoDate, competition, pdfPlacerKey, pp.reduced)
+        : undefined,
     });
     addedFromPdf.push(
       `${isoDate} ${competition} ${pp.category} P${pp.place}${pp.reduced ? " (small category)" : ""} ${selfInfo?.name ?? pp.name}`,
@@ -978,6 +1116,14 @@ export async function computeSeasonSimulation(
   );
   for (const line of smallCategoryUnchecked.slice(0, 20))
     log(`    full bonus, unchecked — ${line}`);
+  if (rule === "dtr-band") {
+    log(
+      `  Small-category rule judged by DTR BANDS (SMALL_CATEGORY_RULE=dtr-band): ` +
+        `${dtrBandStats.checked} placements checked, ${dtrBandStats.notJudgedByClass} in ` +
+        `single-class categories (FLTT decision kept), ${dtrBandStats.noDraw} with no games ` +
+        `found to rebuild the draw from (FLTT decision kept).`,
+    );
+  }
   log(`Simulating season ${SEASON_LABEL}...`);
 
   const { matchRows, summary, playerLastMatchDates } = simulateSeason({
