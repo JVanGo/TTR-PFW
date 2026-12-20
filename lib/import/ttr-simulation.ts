@@ -1,5 +1,11 @@
 import type { AgeCategory } from "@/lib/import/age-categories";
-import { decideByDtrBand, type DtrBandCheck } from "@/lib/import/small-category-dtr";
+import {
+  decideByDtrBand,
+  decideByRatingWindow,
+  ratingForClass,
+  type SmallCategoryAlternative,
+  type SmallCategoryCheck,
+} from "@/lib/import/small-category-dtr";
 import { klassierungForDtr, type Klassierung } from "@/lib/klassierung";
 import { nameKey } from "@/lib/name-key";
 import {
@@ -224,26 +230,28 @@ export interface RawSeasonPlacement {
   place: 1 | 2 | 3;
   /** Small-category rule applies: REDUCED_PLACEMENT_TTR_BONUS instead of the normal one. */
   reduced?: boolean;
-  /** Set only under SMALL_CATEGORY_RULE=dtr-band: decide `reduced` from DTR bands as they stand before the tournament. */
-  dtrBand?: DtrBandCheck;
+  /** Set only under SMALL_CATEGORY_RULE=dtr-band / rating-window: decide `reduced` from DTRs as they stand before the tournament. */
+  smallCategoryCheck?: SmallCategoryCheck;
 }
 
-/** One placement judged by the DTR-band rule, next to what the FLTT-class rule said. */
-export interface SmallCategoryDtrOutcome {
+/** One placement judged by an alternative small-category rule, next to what the FLTT-class rule said. */
+export interface SmallCategoryAlternativeOutcome {
+  rule: SmallCategoryAlternative;
   playerNameKey: string;
   isoDate: string;
   competition: string;
   source: string;
   category: string;
   place: 1 | 2 | 3;
+  placerRating: number;
   placerBand: Klassierung;
-  /** Entrants counted toward the higher group (or the placer's own band in A-B1 / A1-A3). */
+  /** dtr-band: entrants in the higher group (own band in A-B1 / A1-A3). rating-window: entrants at most RATING_WINDOW below the placer, or above. */
   count: number;
   entrants: number;
   /** Entrants with no DTR at all, judged by their FLTT class instead. */
   entrantsWithoutDtr: number;
   flttClassReduced: boolean;
-  dtrBandReduced: boolean;
+  alternativeReduced: boolean;
 }
 
 export interface SimulationInput {
@@ -302,8 +310,8 @@ export interface SimulationSummary {
   inactivityDeductionsApplied: number;
   droppedNoOpponentRating: number;
   unresolvedPlayers: number;
-  /** Only under SMALL_CATEGORY_RULE=dtr-band. */
-  smallCategoryDtr?: SmallCategoryDtrOutcome[];
+  /** Only under SMALL_CATEGORY_RULE=dtr-band / rating-window. */
+  smallCategoryAlternative?: SmallCategoryAlternativeOutcome[];
 }
 
 export interface SimulationResult {
@@ -852,36 +860,46 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
             continue;
           }
           let reduced = event.placement.reduced ?? false;
-          const check = event.placement.dtrBand;
+          const check = event.placement.smallCategoryCheck;
           if (check) {
             // Ratings are only settled when a competition ends, so every
             // state here still holds its rating from before this tournament.
+            // An entrant with no DTR at all stands in with their FLTT class.
             let withoutDtr = 0;
+            const ratings: number[] = [];
             const bands: Klassierung[] = [];
             for (const e of check.entrants) {
               const rating = states.get(e.key)?.ttr ?? input.staticTtrByNameKey.get(e.key) ?? null;
-              if (rating != null) bands.push(klassierungForDtr(rating));
-              else if (e.flttClass) {
+              if (rating != null) {
+                ratings.push(rating);
+                bands.push(klassierungForDtr(rating));
+              } else if (e.flttClass) {
                 withoutDtr++;
+                ratings.push(ratingForClass(e.flttClass));
                 bands.push(e.flttClass);
               }
             }
             const placerBand = klassierungForDtr(state.ttr);
-            const decided = decideByDtrBand(check.spec, placerBand, bands);
+            const decided =
+              check.rule === "dtr-band"
+                ? decideByDtrBand(check.spec, placerBand, bands)
+                : decideByRatingWindow(state.ttr, ratings);
             reduced = decided.reduced;
-            (summary.smallCategoryDtr ??= []).push({
+            (summary.smallCategoryAlternative ??= []).push({
+              rule: check.rule,
               playerNameKey: event.placement.playerNameKey,
               isoDate: event.placement.isoDate,
               competition: event.placement.competition,
               source: check.spec.source,
               category: check.spec.category,
               place: event.placement.place,
+              placerRating: state.ttr,
               placerBand,
               count: decided.count,
               entrants: check.entrants.length,
               entrantsWithoutDtr: withoutDtr,
               flttClassReduced: check.flttClassReduced,
-              dtrBandReduced: reduced,
+              alternativeReduced: reduced,
             });
           }
           const bonus = (reduced ? REDUCED_PLACEMENT_TTR_BONUS : PLACEMENT_TTR_BONUS)[

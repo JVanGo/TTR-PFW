@@ -1,6 +1,35 @@
 import { describe, expect, it } from "vitest";
 
-import { decideByDtrBand, type DtrBandSpec } from "./small-category-dtr";
+import {
+  decideByDtrBand,
+  decideByRatingWindow,
+  ratingForClass,
+  type DtrBandSpec,
+} from "./small-category-dtr";
+
+describe("decideByRatingWindow", () => {
+  // The example from docs/small-category-rule.md.
+  const field = [1745, 1700, 1660, 1650, 1610, 1590, 1560, 1550, 1530, 1520, 1400, 1300];
+
+  it("reduces a winner with fewer than 6 entrants at most 100 below them (themselves included)", () => {
+    expect(decideByRatingWindow(1745, field)).toEqual({ reduced: true, count: 4 });
+  });
+
+  it("gives the full bonus to a placer with 6 or more such entrants", () => {
+    expect(decideByRatingWindow(1610, field)).toEqual({ reduced: false, count: 10 });
+  });
+
+  it("counts an entrant exactly 100 below as an equal", () => {
+    expect(decideByRatingWindow(1700, [1700, 1600, 1600, 1600, 1600, 1600]).reduced).toBe(false);
+  });
+});
+
+describe("ratingForClass", () => {
+  it("stands in with the middle of the class's DTR band", () => {
+    expect(ratingForClass("C1")).toBe(1450);
+    expect(ratingForClass("A1")).toBe(2400);
+  });
+});
 
 const b1b2: DtrBandSpec = {
   source: "x.pdf",

@@ -1,7 +1,11 @@
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-import type { DtrBandSpec } from "@/lib/import/small-category-dtr";
+import type {
+  DrawSpec,
+  DtrBandSpec,
+  SmallCategoryAlternative,
+} from "@/lib/import/small-category-dtr";
 
 // Club-tournament entry counts, parsed from the result PDFs FLTT publishes per
 // tournament at /sport-national/competitions-individuelles/tournois-individuels
@@ -364,10 +368,26 @@ export function findPlacementCategory(
 // entrant whatever their class, so nothing changes there: they keep the
 // FLTT-class decision.
 
-export type SmallCategoryRule = "fltt-class" | "dtr-band";
+export type SmallCategoryRule = "fltt-class" | SmallCategoryAlternative;
 
+/** Which small-category rule to apply: SMALL_CATEGORY_RULE=dtr-band / rating-window, else the live FLTT-class rule. */
 export function smallCategoryRule(): SmallCategoryRule {
-  return process.env.SMALL_CATEGORY_RULE === "dtr-band" ? "dtr-band" : "fltt-class";
+  const v = process.env.SMALL_CATEGORY_RULE;
+  return v === "dtr-band" || v === "rating-window" ? v : "fltt-class";
+}
+
+/**
+ * Who could enter this category, for the rating-window rule — which judges
+ * every category, single-class ones included, since it looks at ratings
+ * only. Adult: the FLTT classes it's open to; youth: null (the placer's
+ * connected group). null when a youth category's name names no class.
+ */
+export function drawSpec(doc: TournamentEntries, category: string): DrawSpec | null {
+  if (!doc.categories[category]) return null;
+  const adult = categoryClasses(category);
+  if (adult) return { source: doc.source, category, drawClasses: adult };
+  if (youthCategoryClasses(category).length === 0) return null;
+  return { source: doc.source, category, drawClasses: null };
 }
 
 /** How to judge this category by DTR bands; null when the class-free FLTT decision stands. */

@@ -40,6 +40,7 @@ import { resolveClubAlias } from "@/lib/import/club-aliases";
 import { PLAYER_NAME_ALIASES } from "@/lib/import/player-name-aliases";
 import {
   decideSmallCategory,
+  drawSpec,
   dtrBandSpec,
   findPlacementCategory,
   isClassLabel,
@@ -50,7 +51,7 @@ import {
   smallCategoryRule,
   type TournamentEntries,
 } from "@/lib/import/tournament-entries";
-import type { DtrBandCheck } from "@/lib/import/small-category-dtr";
+import type { DtrBandSpec, SmallCategoryCheck } from "@/lib/import/small-category-dtr";
 import type { Klassierung } from "@/lib/klassierung";
 import {
   simulateSeason,
@@ -850,13 +851,13 @@ export async function computeSeasonSimulation(
   // Small-category rule (see lib/import/tournament-entries.ts).
   const tournamentEntries = loadTournamentEntries();
 
-  // SMALL_CATEGORY_RULE=dtr-band only: each tournament's entrants, rebuilt
+  // SMALL_CATEGORY_RULE=dtr-band / rating-window only: each tournament's entrants, rebuilt
   // from its games (the PDFs list only the placers). Keyed like the
   // simulation keys players, so it can look up their ratings on the day.
   const rule = smallCategoryRule();
   type DrawEntrant = { flttClass: Klassierung | null; opponents: Set<string> };
   const tournamentDraws = new Map<string, Map<string, DrawEntrant>>(); // "date|competition"
-  if (rule === "dtr-band") {
+  if (rule !== "fltt-class") {
     const addEntrant = (
       draw: Map<string, DrawEntrant>,
       key: string,
@@ -895,25 +896,27 @@ export async function computeSeasonSimulation(
       addEntrant(draw, opponentKey, m.rencontres?.opponentRanking, selfKey);
     }
   }
-  const dtrBandStats = { checked: 0, noDraw: 0, notJudgedByClass: 0, youthDrawMixed: 0 };
+  const altStats = { checked: 0, noDraw: 0, notJudgedByClass: 0, youthDrawMixed: 0 };
   const youthDrawMixed: string[] = [];
-  const buildDtrBandCheck = (
+  const buildSmallCategoryCheck = (
     doc: TournamentEntries,
     category: string,
     isoDate: string,
     competition: string,
     placerKey: string,
     flttClassReduced: boolean,
-  ): DtrBandCheck | undefined => {
-    if (rule !== "dtr-band") return undefined;
-    const spec = dtrBandSpec(doc, category);
+  ): SmallCategoryCheck | undefined => {
+    if (rule === "fltt-class") return undefined;
+    // dtr-band leaves single-class categories to the FLTT decision (everyone
+    // counts there anyway); rating-window judges every category.
+    const spec = rule === "dtr-band" ? dtrBandSpec(doc, category) : drawSpec(doc, category);
     if (!spec) {
-      dtrBandStats.notJudgedByClass++;
+      altStats.notJudgedByClass++;
       return undefined;
     }
     const draw = tournamentDraws.get(`${isoDate}|${competition}`);
     if (!draw || !draw.has(placerKey)) {
-      dtrBandStats.noDraw++;
+      altStats.noDraw++;
       return undefined;
     }
     let keys: string[];
@@ -945,19 +948,18 @@ export async function computeSeasonSimulation(
       keys = [...seen];
       const participants = doc.categories[category]?.participants ?? 0;
       if (Math.abs(keys.length - participants) > 1) {
-        dtrBandStats.youthDrawMixed++;
+        altStats.youthDrawMixed++;
         youthDrawMixed.push(
           `${isoDate} ${category}: ${keys.length} players linked by games, PDF says ${participants}`,
         );
         return undefined;
       }
     }
-    dtrBandStats.checked++;
-    return {
-      spec,
-      entrants: keys.map((key) => ({ key, flttClass: draw.get(key)?.flttClass ?? null })),
-      flttClassReduced,
-    };
+    altStats.checked++;
+    const entrants = keys.map((key) => ({ key, flttClass: draw.get(key)?.flttClass ?? null }));
+    return rule === "dtr-band"
+      ? { rule, spec: spec as DtrBandSpec, entrants, flttClassReduced }
+      : { rule, spec, entrants, flttClassReduced };
   };
   const smallCategoryCounts: Record<string, number> = {};
   const smallCategoryUnchecked: string[] = [];
@@ -995,15 +997,15 @@ export async function computeSeasonSimulation(
       }
     }
     const placerKey = identityKey(selfPlayer.name_key, selfPlayer.club);
-    let dtrBand: DtrBandCheck | undefined;
-    if (rule === "dtr-band" && decision) {
+    let smallCategoryCheck: SmallCategoryCheck | undefined;
+    if (rule !== "fltt-class" && decision) {
       const found = findPlacementCategory(tournamentEntries, {
         isoDate: p.isoDate,
         category: p.category,
         playerName: selfInfo?.name ?? selfPlayer.name,
       });
       if (!("kind" in found)) {
-        dtrBand = buildDtrBandCheck(
+        smallCategoryCheck = buildSmallCategoryCheck(
           found.doc,
           found.category,
           p.isoDate,
@@ -1020,7 +1022,7 @@ export async function computeSeasonSimulation(
       playerNameKey: placerKey,
       place,
       reduced: decision?.kind === "reduced",
-      dtrBand,
+      smallCategoryCheck,
     });
   }
 
@@ -1105,8 +1107,15 @@ export async function computeSeasonSimulation(
       playerNameKey: pdfPlacerKey,
       place: pp.place,
       reduced: pp.reduced,
-      dtrBand: pdfDoc
-        ? buildDtrBandCheck(pdfDoc, pp.category, isoDate, competition, pdfPlacerKey, pp.reduced)
+      smallCategoryCheck: pdfDoc
+        ? buildSmallCategoryCheck(
+            pdfDoc,
+            pp.category,
+            isoDate,
+            competition,
+            pdfPlacerKey,
+            pp.reduced,
+          )
         : undefined,
     });
     addedFromPdf.push(
@@ -1130,12 +1139,13 @@ export async function computeSeasonSimulation(
   );
   for (const line of smallCategoryUnchecked.slice(0, 20))
     log(`    full bonus, unchecked — ${line}`);
-  if (rule === "dtr-band") {
+  if (rule !== "fltt-class") {
     log(
-      `  Small-category rule judged by DTR BANDS (SMALL_CATEGORY_RULE=dtr-band): ` +
-        `${dtrBandStats.checked} placements checked, ${dtrBandStats.notJudgedByClass} in ` +
-        `single-class categories (FLTT decision kept), ${dtrBandStats.youthDrawMixed} youth placements ` +
-        `whose draw couldn't be rebuilt (FLTT decision kept), ${dtrBandStats.noDraw} with no games ` +
+      `  Small-category rule judged by ${rule === "dtr-band" ? "DTR BANDS" : "RATING WINDOW"} ` +
+        `(SMALL_CATEGORY_RULE=${rule}): ` +
+        `${altStats.checked} placements checked, ${altStats.notJudgedByClass} in ` +
+        `${rule === "dtr-band" ? "single-class categories" : "categories naming no class"} (FLTT decision kept), ${altStats.youthDrawMixed} youth placements ` +
+        `whose draw couldn't be rebuilt (FLTT decision kept), ${altStats.noDraw} with no games ` +
         `found to rebuild the draw from (FLTT decision kept).`,
     );
     for (const line of new Set(youthDrawMixed)) log(`    youth draw not rebuilt — ${line}`);

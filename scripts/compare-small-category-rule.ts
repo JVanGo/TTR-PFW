@@ -1,16 +1,17 @@
 /**
- * Read-only comparison of the two small-category rules for club tournaments:
- * the live one (judged by FLTT classes) and the DTR-band alternative
- * (SMALL_CATEGORY_RULE=dtr-band, see lib/import/small-category-dtr.ts).
+ * Read-only comparison of the live small-category rule for club tournaments
+ * (judged by FLTT classes) with one of its alternatives — "dtr-band" (the
+ * default) or "rating-window" — see lib/import/small-category-dtr.ts.
  * Runs the current season's simulation twice in memory against PRODUCTION
  * data and writes nothing to the database.
  *
  * Output: a summary on screen, plus two CSV files in TTR/ (gitignored):
- *   small-category-compare-placements-<season>.csv every placement both rules judged
- *   small-category-compare-players-<season>.csv every player whose DTR differs
+ *   small-category-compare-placements-<rule>-<season>.csv every placement both rules judged
+ *   small-category-compare-players-<rule>-<season>.csv     every player whose DTR differs
  *
  * Usage (PowerShell):
- *   npx tsx scripts/compare-small-category-rule.ts
+ *   npx tsx scripts/compare-small-category-rule.ts                 # dtr-band
+ *   npx tsx scripts/compare-small-category-rule.ts rating-window
  */
 
 import { createClient } from "@supabase/supabase-js";
@@ -20,7 +21,8 @@ import { join } from "node:path";
 import process from "node:process";
 
 import { computeSeasonSimulation, SEASON_LABEL } from "../lib/import/ttr-simulation-io";
-import type { OutputMatchRow, SmallCategoryDtrOutcome } from "../lib/import/ttr-simulation";
+import type { OutputMatchRow, SmallCategoryAlternativeOutcome } from "../lib/import/ttr-simulation";
+import type { SmallCategoryAlternative } from "../lib/import/small-category-dtr";
 import { fetchAllRows } from "../lib/supabase/fetchAll";
 import { klassierungForDtr } from "../lib/klassierung";
 
@@ -38,6 +40,13 @@ if (!SUPABASE_URL || !SERVICE_ROLE || !/\.supabase\.co/.test(SUPABASE_URL)) {
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
+
+const RULE = (process.argv[2] ?? "dtr-band") as SmallCategoryAlternative;
+if (RULE !== "dtr-band" && RULE !== "rating-window") {
+  console.error(`Unknown rule "${RULE}" — use dtr-band or rating-window.`);
+  process.exit(1);
+}
+const RULE_NAME = RULE === "dtr-band" ? "DTR-band rule" : "rating-window rule";
 
 const BONUS = { full: { 1: 12, 2: 8, 3: 4 }, reduced: { 1: 8, 2: 4, 3: 2 } } as const;
 
@@ -63,13 +72,14 @@ async function main() {
   );
   delete process.env.SMALL_CATEGORY_RULE;
   const current = await computeSeasonSimulation(supabase, quiet);
-  console.log("Running it again with the DTR-band rule...");
-  process.env.SMALL_CATEGORY_RULE = "dtr-band";
+  console.log(`Running it again with the ${RULE_NAME}...`);
+  process.env.SMALL_CATEGORY_RULE = RULE;
   const logLines: string[] = [];
   const dtr = await computeSeasonSimulation(supabase, (m) => logLines.push(m));
   delete process.env.SMALL_CATEGORY_RULE;
   for (const l of logLines)
-    if (/DTR BANDS|Small-category rule|youth draw not rebuilt/.test(l)) console.log(l);
+    if (/DTR BANDS|RATING WINDOW|Small-category rule|youth draw not rebuilt/.test(l))
+      console.log(l);
 
   const players = await fetchAllRows<{ id: string; name: string; club: string | null }>(
     supabase,
@@ -79,34 +89,34 @@ async function main() {
   const byId = new Map(players.map((p) => [p.id, p]));
 
   // ---- Placements
-  const outcomes: SmallCategoryDtrOutcome[] = dtr.summary.smallCategoryDtr ?? [];
+  const outcomes: SmallCategoryAlternativeOutcome[] = dtr.summary.smallCategoryAlternative ?? [];
   const tally = { bothFull: 0, bothReduced: 0, nowReduced: 0, nowFull: 0 };
   for (const o of outcomes) {
-    if (o.flttClassReduced && o.dtrBandReduced) tally.bothReduced++;
-    else if (!o.flttClassReduced && !o.dtrBandReduced) tally.bothFull++;
-    else if (o.dtrBandReduced) tally.nowReduced++;
+    if (o.flttClassReduced && o.alternativeReduced) tally.bothReduced++;
+    else if (!o.flttClassReduced && !o.alternativeReduced) tally.bothFull++;
+    else if (o.alternativeReduced) tally.nowReduced++;
     else tally.nowFull++;
   }
   const pointsShift = outcomes.reduce((sum, o) => {
     const before = (o.flttClassReduced ? BONUS.reduced : BONUS.full)[o.place];
-    const after = (o.dtrBandReduced ? BONUS.reduced : BONUS.full)[o.place];
+    const after = (o.alternativeReduced ? BONUS.reduced : BONUS.full)[o.place];
     return sum + (after - before);
   }, 0);
 
   console.log(`\nPlacements judged by both rules: ${outcomes.length}`);
   console.log(`  full under both:            ${tally.bothFull}`);
   console.log(`  reduced under both:         ${tally.bothReduced}`);
-  console.log(`  full -> REDUCED with bands: ${tally.nowReduced}`);
-  console.log(`  reduced -> FULL with bands: ${tally.nowFull}`);
+  console.log(`  full -> REDUCED with the alternative: ${tally.nowReduced}`);
+  console.log(`  reduced -> FULL with the alternative: ${tally.nowFull}`);
   console.log(
     `  bonus points handed out, net change: ${pointsShift >= 0 ? "+" : ""}${pointsShift}`,
   );
 
-  const switched = outcomes.filter((o) => o.flttClassReduced !== o.dtrBandReduced);
+  const switched = outcomes.filter((o) => o.flttClassReduced !== o.alternativeReduced);
   const byCategory = new Map<string, { up: number; down: number }>();
   for (const o of switched) {
     const c = byCategory.get(o.category) ?? { up: 0, down: 0 };
-    if (o.dtrBandReduced) c.down++;
+    if (o.alternativeReduced) c.down++;
     else c.up++;
     byCategory.set(o.category, c);
   }
@@ -150,7 +160,7 @@ async function main() {
   // ---- CSVs
   const outDir = join(process.cwd(), "TTR");
   writeFileSync(
-    join(outDir, `small-category-compare-placements-${SEASON_LABEL}.csv`),
+    join(outDir, `small-category-compare-placements-${RULE}-${SEASON_LABEL}.csv`),
     csv([
       [
         "date",
@@ -158,12 +168,13 @@ async function main() {
         "category",
         "player",
         "place",
+        "placer DTR",
         "placer DTR band",
         "counted",
         "entrants",
         "entrants without DTR",
         "FLTT-class rule",
-        "DTR-band rule",
+        RULE_NAME,
         "changed",
       ],
       ...outcomes.map((o) => [
@@ -172,27 +183,28 @@ async function main() {
         o.category,
         o.playerNameKey,
         o.place,
+        o.placerRating.toFixed(1),
         o.placerBand,
         o.count,
         o.entrants,
         o.entrantsWithoutDtr,
         o.flttClassReduced ? "reduced" : "full",
-        o.dtrBandReduced ? "reduced" : "full",
-        o.flttClassReduced !== o.dtrBandReduced ? "YES" : "",
+        o.alternativeReduced ? "reduced" : "full",
+        o.flttClassReduced !== o.alternativeReduced ? "YES" : "",
       ]),
     ]),
   );
   writeFileSync(
-    join(outDir, `small-category-compare-players-${SEASON_LABEL}.csv`),
+    join(outDir, `small-category-compare-players-${RULE}-${SEASON_LABEL}.csv`),
     csv([
       [
         "player",
         "club",
         "DTR now (FLTT-class rule)",
-        "DTR with DTR-band rule",
+        `DTR with ${RULE_NAME}`,
         "difference",
         "band now",
-        "band with DTR-band rule",
+        `band with ${RULE_NAME}`,
       ],
       ...diffs.map((d) => {
         const p = byId.get(d.id);
@@ -209,7 +221,7 @@ async function main() {
     ]),
   );
   console.log(
-    `\nWrote TTR/small-category-compare-placements-${SEASON_LABEL}.csv and TTR/small-category-compare-players-${SEASON_LABEL}.csv`,
+    `\nWrote TTR/small-category-compare-placements-${RULE}-${SEASON_LABEL}.csv and TTR/small-category-compare-players-${RULE}-${SEASON_LABEL}.csv`,
   );
 }
 
