@@ -19,8 +19,7 @@ const COLUMNS = {
  * as of 2026-10-25). Anything else falls back to its unaccented letter, or
  * "?", rather than failing the whole download.
  */
-function printable(text: string, font: PDFFont): string {
-  const supported = new Set(font.getCharacterSet());
+function printable(text: string, supported: Set<number>): string {
   return Array.from(text, (c) => {
     if (supported.has(c.codePointAt(0)!)) return c;
     const base = c.normalize("NFD")[0];
@@ -58,6 +57,7 @@ export async function buildVerbandsranglistePdf(
   doc.setTitle(`Verbandsrangliste ${season} – Teilrunde ${teilrunde}`);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const supported = new Set(font.getCharacterSet());
   const grey = rgb(0.4, 0.4, 0.4);
 
   const rowsPerPage = Math.floor(
@@ -67,6 +67,9 @@ export async function buildVerbandsranglistePdf(
 
   for (let pageIndex = 0; pageIndex < pageCount; pageIndex++) {
     const page = doc.addPage([PAGE.width, PAGE.height]);
+    // Set once per page: passing `font` to drawText registers the font again
+    // on every call, which made the file slower to build and bigger.
+    page.setFont(font);
     let y = PAGE.height - MARGIN - 14;
     page.drawText(`Verbandsrangliste ${season} – Teilrunde ${teilrunde}`, {
       x: MARGIN,
@@ -103,14 +106,17 @@ export async function buildVerbandsranglistePdf(
     const start = pageIndex * rowsPerPage;
     rows.slice(start, start + rowsPerPage).forEach((row, i) => {
       y -= ROW_HEIGHT;
-      const text = { y, size: FONT_SIZE, font };
+      const text = { y, size: FONT_SIZE };
       page.drawText(String(start + i + 1), { x: COLUMNS.rank, ...text });
-      page.drawText(fitWidth(printable(row.name, font), font, COLUMNS.club - COLUMNS.name - 8), {
-        x: COLUMNS.name,
-        ...text,
-      });
       page.drawText(
-        fitWidth(printable(row.club ?? "", font), font, COLUMNS.dtrRight - 40 - COLUMNS.club),
+        fitWidth(printable(row.name, supported), font, COLUMNS.club - COLUMNS.name - 8),
+        {
+          x: COLUMNS.name,
+          ...text,
+        },
+      );
+      page.drawText(
+        fitWidth(printable(row.club ?? "", supported), font, COLUMNS.dtrRight - 40 - COLUMNS.club),
         { x: COLUMNS.club, ...text },
       );
       const dtr = String(row.dtr);
