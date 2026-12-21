@@ -167,6 +167,9 @@ In the middle of the table this works out to about 2 points per class step, wher
 > Die Vorgabe beträgt höchstens 9 Punkte. Im Entscheidungssatz werden die Seiten gewechselt, sobald der Spieler,
 > der die Vorgabe aufholen muss, 5 Punkte erzielt hat.
 >
+> In der Coupe Félix Felten sind nur Spieler spielberechtigt, deren DTR am 1. August unter 1800 Punkten liegt
+> und die am Spieltag mindestens 16 Jahre alt sind.
+>
 > _Hintergrund:_ Die Tabelle beruht auf über 1.600 Spielen der Coupe Félix Felten aus den Saisons 2025-26 und
 > 2026-27. Ein Punkt Vorgabe gleicht im Schnitt etwa 55 DTR-Punkte Unterschied aus. Bis zu einem Unterschied von
 > rund 470 Punkten haben damit beide Spieler annähernd die gleiche Siegchance. Bei größeren Unterschieden bleibt
