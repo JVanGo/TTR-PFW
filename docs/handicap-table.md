@@ -90,7 +90,7 @@ point win chances and assumed every point is independent. Compared with the real
 
 Up to a 300 DTR gap the calculation is close. Above that, strong players win far more often than it predicts.
 It suggested smaller head starts for big gaps, but the real results call for bigger ones, so that calculation
-was dropped.
+is no longer the main proposal. Its tables are kept below as an alternative.
 
 ## The proposal: a head start from the real results
 
@@ -139,6 +139,47 @@ applied, with a maximum of 9.
 
 The bands are wide (D3 is everything under 1000, A2 spans 350 points), so the rule by DTR difference is fairer.
 In the middle of the table this works out to about 2 points per class step, where the FLTT table gives about 1.
+
+## Alternative: the first calculated tables (from DTR win chances alone)
+
+These were the first tables, worked out before the check against real games. Each band is represented by the
+median DTR of its active players (see above). The DTR win chance, `1 / (1 + 10^(−difference / 150))`, is turned
+into a chance of winning a single point, assuming every point is independent and matches are best of 5 sets to 11.
+For each pair, the head start is the whole number of points that brings the stronger player closest to 50%.
+
+The real Coupe Felten results (Result 2) agree with these tables up to a gap of about 300 DTR. For bigger gaps
+the head starts here are too small: with them the stronger player would still win most games.
+
+### By band
+
+| weaker ↓ / stronger → | A1  | A2  | A3  | B1  | B2  | B3  | C1  | C2  | C3  | D1  | D2  |
+| --------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A2**                | 5   |     |     |     |     |     |     |     |     |     |     |
+| **A3**                | 7   | 4   |     |     |     |     |     |     |     |     |     |
+| **B1**                | 7   | 5   | 2   |     |     |     |     |     |     |     |     |
+| **B2**                | 7   | 6   | 4   | 2   |     |     |     |     |     |     |     |
+| **B3**                | 8   | 6   | 5   | 3   | 2   |     |     |     |     |     |     |
+| **C1**                | 8   | 7   | 5   | 4   | 3   | 2   |     |     |     |     |     |
+| **C2**                | 8   | 7   | 6   | 5   | 4   | 3   | 2   |     |     |     |     |
+| **C3**                | 8   | 7   | 6   | 6   | 5   | 5   | 4   | 2   |     |     |     |
+| **D1**                | 8   | 8   | 7   | 6   | 6   | 5   | 5   | 4   | 2   |     |     |
+| **D2**                | 9   | 8   | 7   | 7   | 6   | 6   | 5   | 5   | 4   | 2   |     |
+| **D3**                | 9   | 8   | 7   | 7   | 7   | 6   | 6   | 6   | 5   | 4   | 2   |
+
+### By DTR difference
+
+| DTR difference | Head start |
+| -------------- | ---------- |
+| under 40       | 0          |
+| 40–89          | 1          |
+| 90–149         | 2          |
+| 150–219        | 3          |
+| 220–319        | 4          |
+| 320–439        | 5          |
+| 440–639        | 6          |
+| 640–949        | 7          |
+| 950–1499       | 8          |
+| 1500 and more  | 9          |
 
 ## German text for the DëschtennisRating doc
 
