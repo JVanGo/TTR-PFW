@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { dateLocale } from "@/i18n/routing";
 import { getRankingRows, CURRENT_SEASON, type RankingRow } from "@/lib/ranking";
 import { getCompetitions, type Competition } from "@/lib/competitions";
@@ -52,6 +53,14 @@ export default async function RankingPage({ searchParams }: PageProps) {
                 }),
               })}
             </a>
+          )}
+          {initialClub && (
+            <Link
+              href={`/clubs?club=${encodeURIComponent(initialClub)}`}
+              className="self-start text-sm font-medium underline underline-offset-4"
+            >
+              {t("clubStatistics")}
+            </Link>
           )}
         </div>
 

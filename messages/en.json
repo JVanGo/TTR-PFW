@@ -78,7 +78,23 @@
   "RankingPage": {
     "title": "FLTT DTR Ranking",
     "subtitle": "Every player, ranked by current DTR — highest to lowest.",
-    "downloadSnapshot": "Download the Verbandsrangliste of {date} (PDF)"
+    "downloadSnapshot": "Download the Verbandsrangliste of {date} (PDF)",
+    "clubStatistics": "Club statistics →"
+  },
+  "ClubsPage": {
+    "backToRanking": "← Back to ranking",
+    "playerListLink": "Player list and Lineup Builder →",
+    "players": "Players",
+    "youth": "Youth",
+    "medianDtr": "Median DTR",
+    "activeThisSeason": "Played this season",
+    "ofPlayers": "of {count, plural, one {# player} other {# players}}",
+    "distribution": "DTR spread",
+    "topPlayers": "Top players",
+    "topGains": "Biggest gains this season",
+    "noGains": "No gains to show yet.",
+    "gainsNote": "DTR change from matches and bonuses, for players with at least {count} rated matches this season.",
+    "note": "Counts all active players in the ranking with their current DTR. The median is the middle player: half are above it, half below."
   },
   "LevelPills": {
     "all": "All"

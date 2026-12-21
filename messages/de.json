@@ -78,7 +78,23 @@
   "RankingPage": {
     "title": "FLTT DTR-Rangliste",
     "subtitle": "Alle Spieler, sortiert nach aktuellem DTR — vom höchsten zum niedrigsten.",
-    "downloadSnapshot": "Verbandsrangliste vom {date} herunterladen (PDF)"
+    "downloadSnapshot": "Verbandsrangliste vom {date} herunterladen (PDF)",
+    "clubStatistics": "Vereinsstatistik →"
+  },
+  "ClubsPage": {
+    "backToRanking": "← Zurück zur Rangliste",
+    "playerListLink": "Spielerliste und Mannschaftsaufstellung →",
+    "players": "Spieler",
+    "youth": "Jugend",
+    "medianDtr": "Median-DTR",
+    "activeThisSeason": "Diese Saison gespielt",
+    "ofPlayers": "von {count, plural, one {# Spieler} other {# Spielern}}",
+    "distribution": "DTR-Verteilung",
+    "topPlayers": "Beste Spieler",
+    "topGains": "Größte Zugewinne der Saison",
+    "noGains": "Noch keine Zugewinne.",
+    "gainsNote": "DTR-Änderung aus Partien und Boni, für Spieler mit mindestens {count} gewerteten Partien in dieser Saison.",
+    "note": "Gezählt werden alle aktiven Spieler der Rangliste mit ihrem aktuellen DTR. Der Median ist der mittlere Spieler: Die Hälfte liegt darüber, die Hälfte darunter."
   },
   "LevelPills": {
     "all": "Alle"
