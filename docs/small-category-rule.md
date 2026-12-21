@@ -64,7 +64,18 @@ Text for the "Vereinsturniere" section of the DëschtennisRating document:
 >
 > _Beispiel:_ In einer Kategorie treten 21 Spieler an. Der Sieger hat vor dem Turnier einen DTR-Wert von 1745. Neben ihm haben nur 3 weitere Teilnehmer einen DTR-Wert von 1645 oder mehr. Mit dem Sieger selbst sind das 4 Spieler, also weniger als 6. Er erhält deshalb 8 statt 12 DTR-Punkte. Der Finalist hat einen DTR-Wert von 1610. Für ihn zählen alle Teilnehmer ab 1510, und davon gibt es 9. Er erhält deshalb die vollen 8 DTR-Punkte.
 
-First comparison with the live rule (26/27, 2026-12-20, margin 100): 661 placements judged, 35 full become reduced, 16 reduced become full, net −72 bonus points, 81 players with a different end-of-season DTR (at most −8).
+Comparison with the live rule (2026-12-20, margin 100):
+
+|                                            | 25/26                        | 26/27 |
+| ------------------------------------------ | ---------------------------- | ----- |
+| Placements judged by both rules            | 1,636                        | 661   |
+| Full becomes reduced                       | 103                          | 35    |
+| Reduced becomes full                       | 35                           | 16    |
+| Bonus points handed out, net               | −246                         | −72   |
+| Players with a different end-of-season DTR | 207                          | 81    |
+| Biggest difference                         | SCHEUER Jérôme −33 (A2 → A3) | −8    |
+
+What drives it: a player far above their field loses out (SCHEUER Jérôme, DTR 1941–1996, had only 1–5 entrants within 100 points in most A3-B1 / A-B1 categories, so 15 of his 17 placements in 25/26 are reduced). D3 placers with a DTR above 1000 among much weaker players are reduced too (26 in 25/26), which the live rule never does since it counts every D3 entrant. Weaker placers in a strong field get the full bonus instead (20 in C1-C2 in 25/26). 35 youth placements in 25/26 kept the live decision because their draw couldn't be rebuilt (Kordall 2026-03-28, Diddeleng 2026-05-30).
 
 Open questions for later:
 
