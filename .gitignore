@@ -50,6 +50,8 @@ next-env.d.ts
 /initial-ttr-estimates.pdf
 /Export-Members*.xlsx
 /Forfaits.xlsx
+/TTR-PFW-Befunde-und-Empfehlungen.pdf
+/TTR-PFW-Modellerklaerung.pdf
 
 # Claude Code local-only settings (per-user permissions, not shared)
 .claude/settings.local.json
