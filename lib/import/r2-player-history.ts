@@ -4,6 +4,7 @@ import { GetObjectCommand, ListObjectsV2Command, S3Client } from "@aws-sdk/clien
 import { estimateTtr, isPlayerClass, type PlayerClass } from "@/lib/conversions";
 import { nameKey } from "@/lib/name-key";
 import { resolveClubAlias } from "./club-aliases";
+import { formerNamesOf } from "./renamed-players";
 import { parseFlttMatchSnapshot } from "./fltt-match-snapshot";
 
 // Player-history backup, one JSON file per player, exported from the same
@@ -419,6 +420,9 @@ export interface R2CatalogPlayerDoc {
    * new-player candidate (see r2-catalog-sync.ts) rather than someone from
    * a decade-old, no-longer-relevant record. */
   lastMatchIsoDate: string | null;
+  /** Other names this player's own games are listed under: FLTT renamed them
+   * (see renamed-players.ts). Empty for almost everyone. */
+  formerNames: string[];
 }
 
 // The season currently being played, as opposed to MONGO_SEASON/SEASON_LABEL
@@ -559,6 +563,10 @@ export async function fetchCatalogFromR2(
       hasRealPerformanceScore,
       classementPoints,
       lastMatchIsoDate,
+      formerNames: formerNamesOf(
+        history.player.name,
+        history.unifiedMatches.map((m) => m.playerName),
+      ),
     };
     return doc;
   });

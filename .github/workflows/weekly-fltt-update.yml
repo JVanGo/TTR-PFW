@@ -18,6 +18,9 @@ jobs:
     name: Sync player list + recalculate season ratings
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      issues: write # for the renamed-players note below
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -41,6 +44,28 @@ jobs:
       # player list. Safe to re-run — see the script's own doc comment.
       - name: Sync player catalog
         run: npx tsx scripts/import-fltt-catalog-r2-prod.ts
+        env:
+          RENAMED_PLAYERS_REPORT: renamed-players.md
+
+      # FLTT sometimes renames a player under the same licence, which used to
+      # create a second player here. Opens a note for the repo owner (GitHub
+      # emails them), or adds a reminder to the one still open. Never stops
+      # the rest of the update.
+      - name: Warn about renamed players
+        if: hashFiles('renamed-players.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Players renamed by FLTT need merging
+        run: |
+          open=$(gh issue list --state open --limit 100 --json number,title \
+            --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file renamed-players.md
+          else
+            gh issue create --title "$TITLE" --body-file renamed-players.md \
+              --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
 
       # Reads FLTT's per-tournament result PDFs for the entry counts behind the
       # small-category placement rule (8/4/2 instead of 12/8/4 when fewer than

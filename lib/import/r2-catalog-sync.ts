@@ -6,6 +6,7 @@ import { isMatchInactive } from "@/lib/import/ttr-simulation";
 import { resolveClubAlias } from "./club-aliases";
 import { readSeasonStartExportFile, SEASON_START_EXPORT_PATH } from "./season-start-export";
 import { fetchCatalogFromR2, type R2CatalogPlayerDoc } from "./r2-player-history";
+import { findRenamedPlayers, type RenamedPlayer } from "./renamed-players";
 
 // Only C1-D3 estimates use classement points at all (see lib/conversions.ts)
 // — mirrors the same constant the old Mongo-based classement-points.ts used.
@@ -54,6 +55,8 @@ export interface CatalogSyncSummary {
   insertedPlayers: NewPlayerInsert[];
   skippedNotRecentEnough: number;
   classementPointsUpdated: number;
+  /** Players FLTT renamed; never inserted as new, someone has to merge them. */
+  renamedPlayers: RenamedPlayer[];
 }
 
 /**
@@ -286,11 +289,17 @@ export async function syncR2CatalogToSupabase(
   const existingNameKeys = new Set(existing.map((p) => p.name_key));
   const today = new Date().toISOString().slice(0, 10);
   const insertedPlayers: NewPlayerInsert[] = [];
+  const renamedPlayers = findRenamedPlayers(catalog, existing);
+  const renamedIds = new Set(renamedPlayers.map((r) => r.flttPlayerId));
+  for (const r of renamedPlayers) {
+    log(`  [renamed by FLTT] ${r.oldName} -> ${r.newName} (licence ${r.flttPlayerId})`);
+  }
   let skippedNotRecentEnough = 0;
 
   for (const [key, candidates] of r2ByNameKey) {
     if (existingNameKeys.has(key)) continue;
     for (const c of candidates) {
+      if (renamedIds.has(c.flttPlayerId)) continue;
       if (!isPlayerClass(c.ranking)) continue;
       const isRecentlyActive =
         c.lastMatchIsoDate != null && !isMatchInactive(c.lastMatchIsoDate, today);
@@ -361,5 +370,6 @@ export async function syncR2CatalogToSupabase(
     insertedPlayers,
     skippedNotRecentEnough,
     classementPointsUpdated,
+    renamedPlayers,
   };
 }

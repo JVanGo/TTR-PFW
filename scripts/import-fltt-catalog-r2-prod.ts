@@ -29,9 +29,11 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { config } from "dotenv";
+import { writeFileSync } from "node:fs";
 import process from "node:process";
 
 import { syncR2CatalogToSupabase } from "../lib/import/r2-catalog-sync";
+import { renamedPlayersReport } from "../lib/import/renamed-players";
 
 config({ path: ".env.prod-seed" });
 
@@ -81,8 +83,13 @@ async function main() {
       `clubUpdated=${s.clubUpdated} classementPointsUpdated=${s.classementPointsUpdated} ` +
       `skippedNoMatch=${s.skippedNoMatch} skippedAmbiguous=${s.skippedAmbiguous} ` +
       `skippedNoSnapshot=${s.skippedNoSnapshot} inserted=${s.inserted} ` +
-      `skippedNotRecentEnough=${s.skippedNotRecentEnough}`,
+      `skippedNotRecentEnough=${s.skippedNotRecentEnough} renamed=${s.renamedPlayers.length}`,
   );
+  // Picked up by the weekly update, which turns it into a GitHub note.
+  const reportPath = process.env.RENAMED_PLAYERS_REPORT;
+  if (reportPath && s.renamedPlayers.length > 0) {
+    writeFileSync(reportPath, renamedPlayersReport(s.renamedPlayers), "utf-8");
+  }
 }
 
 main().catch((err) => {
