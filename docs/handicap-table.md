@@ -12,8 +12,9 @@ Source: Annuaire FLTT 2026-2027, section "XQ. Handicap-Spielsystem", page 213
   players' current Klassement and comes from the table below. Sets are played to 11 points.
 - In the deciding set, the players change ends once the player who is catching up on the head start reaches 5 points.
 - FLTT Reglemente (version 2025-09-16, https://www.fltt.lu/media/c6b299f6-1745-4555-92c3-3431fea8ab90/fltt-reglemente-v-2025-09-16.pdf):
-  - Art. 5.3.207, page 110: only players classed **B1 or lower on 1 August** who are **at least 16** on the match
-    day may play in the Coupe Felten. Every singles game is played with handicap, using the Klassement valid on the match day.
+  - Art. 5.3.207, page 110: only players with a **DTR below 1800 on 1 August** who are **at least 16** on the match
+    day may play in the Coupe Felten. (The FLTT text says "classed B1 or lower"; B1 is the DTR band 1700–1799.)
+    Every singles game is played with handicap, using the Klassement valid on the match day.
   - Art. 5.2.407, page 99: handicap tournaments may set their own handicap table in their tournament rules.
     Otherwise the annuaire table applies.
 - There is no French version of these rules, and no 33-point format: the Coupe Felten results are all set scores
