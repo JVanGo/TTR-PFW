@@ -1,6 +1,14 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { winPercent, type PlayerStats as Stats, type WinLoss } from "@/lib/player-stats";
+import {
+  SIMILAR_DTR_MARGIN,
+  winPercent,
+  type OpponentLevel,
+  type PlayerStats as Stats,
+  type WinLoss,
+} from "@/lib/player-stats";
+
+const LEVELS: OpponentLevel[] = ["higher", "similar", "lower"];
 
 interface Props {
   stats: Stats;
@@ -9,7 +17,8 @@ interface Props {
 
 export function PlayerStats({ stats, formatDate }: Props) {
   const t = useTranslations("PlayerStats");
-  const { overall, vsHigherRated, bestWin, byOpponentDtr, bySets } = stats;
+  const { overall, bestWin, byOpponentLevel, bySets } = stats;
+  const vsHigherRated = byOpponentLevel.higher;
   const hasHigherRated = vsHigherRated.wins + vsHigherRated.losses > 0;
   const hasSets = bySets.some((s) => s.wins + s.losses > 0);
 
@@ -62,16 +71,14 @@ export function PlayerStats({ stats, formatDate }: Props) {
       </div>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {byOpponentDtr.length > 0 && (
-          <div className="rounded-md border p-4">
-            <h3 className="mb-3 text-sm font-medium">{t("byOpponentDtr")}</h3>
-            <ul className="space-y-3">
-              {byOpponentDtr.map((r) => (
-                <WinBar key={r.start} label={`${r.start}–${r.end}`} record={r} />
-              ))}
-            </ul>
-          </div>
-        )}
+        <div className="rounded-md border p-4">
+          <h3 className="mb-3 text-sm font-medium">{t("byOpponentLevel")}</h3>
+          <ul className="space-y-3">
+            {LEVELS.map((level) => (
+              <WinBar key={level} label={t(`level.${level}`)} record={byOpponentLevel[level]} />
+            ))}
+          </ul>
+        </div>
         {hasSets && (
           <div className="rounded-md border p-4">
             <h3 className="mb-3 text-sm font-medium">{t("bySets")}</h3>
@@ -84,7 +91,9 @@ export function PlayerStats({ stats, formatDate }: Props) {
         )}
       </div>
 
-      <p className="text-muted-foreground mt-3 text-xs">{t("note")}</p>
+      <p className="text-muted-foreground mt-3 text-xs">
+        {t("note", { margin: SIMILAR_DTR_MARGIN })}
+      </p>
     </section>
   );
 }

@@ -187,11 +187,16 @@
     "noHigherRated": "Aucun match contre des joueurs mieux classés",
     "bestWin": "Meilleure victoire",
     "dtrValue": "DTR {value}",
-    "byOpponentDtr": "Selon le DTR de l’adversaire",
+    "byOpponentLevel": "Selon le niveau de l’adversaire",
+    "level": {
+      "higher": "Mieux classés",
+      "similar": "Niveau similaire",
+      "lower": "Moins bien classés"
+    },
     "bySets": "Selon le nombre de sets",
     "sets": "{count} sets",
     "noGames": "Aucun match",
-    "note": "Matchs classés de la saison choisie. Les forfaits, les matchs de tournois de club et la Coupe Félix Felten ne sont pas inclus. Le DTR indiqué est celui d’avant chaque match."
+    "note": "Matchs classés de la saison choisie. Les forfaits, les matchs de tournois de club et la Coupe Félix Felten ne sont pas inclus. « Niveau similaire » signifie au plus {margin} points de DTR d’écart avant le match."
   },
   "TtrChart": {
     "vs": "contre",

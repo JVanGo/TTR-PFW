@@ -53,12 +53,13 @@ describe("computePlayerStats", () => {
   });
 
   it("compares against the DTR before the matchday, not after it", () => {
-    // Started at 1200 and settled at 1230: 1210 was higher-rated at the time.
+    // Started at 1200 and settled at 1230, so 1260 was more than 50 above.
     const stats = computePlayerStats([
-      game({ opponent_ttr: 1210, ttr_delta: 15, new_ttr: 1230 }),
+      game({ opponent_ttr: 1260, ttr_delta: 15, new_ttr: 1230 }),
       game({ opponent_ttr: 1200, ttr_delta: 15, new_ttr: 1230 }),
     ]);
-    expect(stats?.vsHigherRated).toEqual({ wins: 1, losses: 0 });
+    expect(stats?.byOpponentLevel.higher).toEqual({ wins: 1, losses: 0 });
+    expect(stats?.byOpponentLevel.similar).toEqual({ wins: 1, losses: 0 });
   });
 
   it("finds the best win and ignores losses to stronger players", () => {
@@ -74,16 +75,15 @@ describe("computePlayerStats", () => {
     expect(computePlayerStats([game({ result: "L", score: "1-3" })])?.bestWin).toBeNull();
   });
 
-  it("groups by the opponent's DTR, strongest first", () => {
-    const stats = computePlayerStats([
-      game({ opponent_ttr: 1199 }),
-      game({ opponent_ttr: 1200 }),
-      game({ opponent_ttr: 1299, result: "L", score: "2-3" }),
-    ]);
-    expect(stats?.byOpponentDtr).toEqual([
-      { start: 1200, end: 1299, wins: 1, losses: 1 },
-      { start: 1100, end: 1199, wins: 1, losses: 0 },
-    ]);
+  it("counts opponents up to 50 points away as similar", () => {
+    const at = (opponent_ttr: number, result = "W") =>
+      game({ opponent_ttr, result, ttr_delta: 0, new_ttr: 1200 });
+    const stats = computePlayerStats([at(1251), at(1250, "L"), at(1150), at(1149), at(1000, "L")]);
+    expect(stats?.byOpponentLevel).toEqual({
+      higher: { wins: 1, losses: 0 },
+      similar: { wins: 1, losses: 1 },
+      lower: { wins: 1, losses: 1 },
+    });
   });
 
   it("counts best-of-7 games overall but not by number of sets", () => {

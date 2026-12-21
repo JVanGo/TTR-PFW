@@ -187,11 +187,16 @@
     "noHigherRated": "No games against higher-rated players",
     "bestWin": "Best win",
     "dtrValue": "DTR {value}",
-    "byOpponentDtr": "By opponent’s DTR",
+    "byOpponentLevel": "By opponent’s strength",
+    "level": {
+      "higher": "Higher-rated",
+      "similar": "Similarly rated",
+      "lower": "Lower-rated"
+    },
     "bySets": "By match length",
     "sets": "{count} sets",
     "noGames": "No games",
-    "note": "Rated games of the selected season. Forfeits, club tournament games and the Coupe Félix Felten are not included. DTR values are those before each game."
+    "note": "Rated games of the selected season. Forfeits, club tournament games and the Coupe Félix Felten are not included. “Similarly rated” means at most {margin} DTR points apart before the game."
   },
   "TtrChart": {
     "vs": "vs",

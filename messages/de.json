@@ -181,17 +181,22 @@
     "winRate": "Siegquote",
     "percent": "{value} %",
     "record": "{wins, plural, one {# Sieg} other {# Siege}}, {losses, plural, one {# Niederlage} other {# Niederlagen}}",
-    "vsHigherRated": "Gegen Spieler mit höherem DTR",
+    "vsHigherRated": "Gegen höher eingestufte Spieler",
     "wins": "{count, plural, one {# Sieg} other {# Siege}}",
     "outOfGames": "aus {count, plural, one {# Partie} other {# Partien}}",
-    "noHigherRated": "Keine Partien gegen Spieler mit höherem DTR",
+    "noHigherRated": "Keine Partien gegen höher eingestufte Spieler",
     "bestWin": "Bester Sieg",
     "dtrValue": "DTR {value}",
-    "byOpponentDtr": "Nach Gegner-DTR",
+    "byOpponentLevel": "Nach Stärke des Gegners",
+    "level": {
+      "higher": "Höher eingestuft",
+      "similar": "Ähnlich eingestuft",
+      "lower": "Niedriger eingestuft"
+    },
     "bySets": "Nach Anzahl der Sätze",
     "sets": "{count} Sätze",
     "noGames": "Keine Partien",
-    "note": "Gewertete Partien der gewählten Saison. Forfaits, Partien bei Vereinsturnieren und die Coupe Félix Felten sind nicht enthalten. Es gilt jeweils der DTR vor der Partie."
+    "note": "Gewertete Partien der gewählten Saison. Forfaits, Partien bei Vereinsturnieren und die Coupe Félix Felten sind nicht enthalten. „Ähnlich eingestuft“ heißt: höchstens {margin} DTR-Punkte Unterschied vor der Partie."
   },
   "TtrChart": {
     "vs": "gegen",

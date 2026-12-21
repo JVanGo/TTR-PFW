@@ -23,18 +23,23 @@ export interface BestWin {
   opponentDtr: number;
 }
 
+/** How an opponent's DTR compared with the player's own before the game. */
+export type OpponentLevel = "higher" | "similar" | "lower";
+
 export interface PlayerStats {
   overall: WinLoss;
-  /** Games against an opponent whose DTR was higher at the time. */
-  vsHigherRated: WinLoss;
   bestWin: BestWin | null;
-  /** By the opponent's DTR in 100-point ranges, strongest first; ranges without games are left out. */
-  byOpponentDtr: (WinLoss & { start: number; end: number })[];
+  byOpponentLevel: Record<OpponentLevel, WinLoss>;
   /** Best-of-5 games by number of sets played; always 3, 4 and 5. */
   bySets: (WinLoss & { sets: number })[];
 }
 
-const RANGE_WIDTH = 100;
+/**
+ * Opponents within this many DTR points count as similarly rated. At 50, the
+ * 2025-2026 games split into almost exact thirds: higher, similar, lower.
+ */
+export const SIMILAR_DTR_MARGIN = 50;
+
 const SETS_TO_WIN = 3;
 
 /**
@@ -72,6 +77,12 @@ export function winPercent({ wins, losses }: WinLoss): number {
   return games === 0 ? 0 : Math.round((100 * wins) / games);
 }
 
+function opponentLevel(ownDtr: number, opponentDtr: number): OpponentLevel {
+  const difference = opponentDtr - ownDtr;
+  if (Math.abs(difference) <= SIMILAR_DTR_MARGIN) return "similar";
+  return difference > 0 ? "higher" : "lower";
+}
+
 function setsPlayed(score: string | null): number | null {
   const parsed = score?.match(/^(\d+)\s*-\s*(\d+)$/);
   if (!parsed) return null;
@@ -86,8 +97,11 @@ function setsPlayed(score: string | null): number | null {
  */
 export function computePlayerStats(matches: MatchForStats[]): PlayerStats | null {
   const overall: WinLoss = { wins: 0, losses: 0 };
-  const vsHigherRated: WinLoss = { wins: 0, losses: 0 };
-  const ranges = new Map<number, WinLoss>();
+  const byOpponentLevel: Record<OpponentLevel, WinLoss> = {
+    higher: { wins: 0, losses: 0 },
+    similar: { wins: 0, losses: 0 },
+    lower: { wins: 0, losses: 0 },
+  };
   const sets = new Map<number, WinLoss>([3, 4, 5].map((n) => [n, { wins: 0, losses: 0 }]));
   let bestWin: BestWin | null = null;
 
@@ -102,12 +116,7 @@ export function computePlayerStats(matches: MatchForStats[]): PlayerStats | null
     if (length) length[outcome]++;
 
     if (m.opponent_ttr == null) return;
-    if (m.opponent_ttr > ownDtr[i]) vsHigherRated[outcome]++;
-
-    const start = Math.floor(m.opponent_ttr / RANGE_WIDTH) * RANGE_WIDTH;
-    const range = ranges.get(start) ?? { wins: 0, losses: 0 };
-    range[outcome]++;
-    ranges.set(start, range);
+    byOpponentLevel[opponentLevel(ownDtr[i], m.opponent_ttr)][outcome]++;
 
     if (m.result === "W" && (bestWin === null || m.opponent_ttr > bestWin.opponentDtr)) {
       bestWin = {
@@ -123,11 +132,8 @@ export function computePlayerStats(matches: MatchForStats[]): PlayerStats | null
 
   return {
     overall,
-    vsHigherRated,
     bestWin,
-    byOpponentDtr: [...ranges.entries()]
-      .sort(([a], [b]) => b - a)
-      .map(([start, record]) => ({ start, end: start + RANGE_WIDTH - 1, ...record })),
+    byOpponentLevel,
     bySets: [...sets.entries()].map(([n, record]) => ({ sets: n, ...record })),
   };
 }
