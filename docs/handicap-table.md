@@ -11,6 +11,13 @@ Source: Annuaire FLTT 2026-2027, section "XQ. Handicap-Spielsystem", page 213
 - In each set, the higher-classed player gives the lower-classed player a head start. The size depends on both
   players' current Klassement and comes from the table below. Sets are played to 11 points.
 - In the deciding set, the players change ends once the player who is catching up on the head start reaches 5 points.
+- FLTT Reglemente (version 2025-09-16, https://www.fltt.lu/media/c6b299f6-1745-4555-92c3-3431fea8ab90/fltt-reglemente-v-2025-09-16.pdf):
+  - Art. 5.3.207, page 110: only players classed **B1 or lower on 1 August** who are **at least 16** on the match
+    day may play in the Coupe Felten. Every singles game is played with handicap, using the Klassement valid on the match day.
+  - Art. 5.2.407, page 99: handicap tournaments may set their own handicap table in their tournament rules.
+    Otherwise the annuaire table applies.
+- There is no French version of these rules, and no 33-point format: the Coupe Felten results are all set scores
+  (3:0 to 3:2, best of 5 sets to 11).
 
 FLTT handicap table (points the stronger player gives):
 
@@ -131,6 +138,38 @@ applied, with a maximum of 9.
 
 The bands are wide (D3 is everything under 1000, A2 spans 350 points), so the rule by DTR difference is fairer.
 In the middle of the table this works out to about 2 points per class step, where the FLTT table gives about 1.
+
+## German text for the DëschtennisRating doc
+
+> **Handicap-System**
+>
+> Bei Spielen nach dem Handicap-System gibt der Spieler mit der höheren DTR seinem Gegner in jedem Satz eine
+> Punktvorgabe. Ein Satz beginnt also nicht bei 0:0, sondern zum Beispiel bei 0:4. Er wird wie gewohnt bis
+> 11 Punkte mit 2 Punkten Abstand gespielt.
+>
+> Die Höhe der Vorgabe hängt nur vom Unterschied zwischen den beiden DTR-Werten ab. Maßgebend ist die DTR, die am
+> Spieltag gilt.
+>
+> | DTR-Unterschied | Punktvorgabe |
+> | --------------- | ------------ |
+> | unter 30        | 0            |
+> | 30–79           | 1            |
+> | 80–139          | 2            |
+> | 140–189         | 3            |
+> | 190–249         | 4            |
+> | 250–299         | 5            |
+> | 300–349         | 6            |
+> | 350–409         | 7            |
+> | 410–464         | 8            |
+> | ab 465          | 9            |
+>
+> Die Vorgabe beträgt höchstens 9 Punkte. Im Entscheidungssatz werden die Seiten gewechselt, sobald der Spieler,
+> der die Vorgabe aufholen muss, 5 Punkte erzielt hat.
+>
+> _Hintergrund:_ Die Tabelle beruht auf über 1.600 Spielen der Coupe Félix Felten aus den Saisons 2025-26 und
+> 2026-27. Ein Punkt Vorgabe gleicht im Schnitt etwa 55 DTR-Punkte Unterschied aus. Bis zu einem Unterschied von
+> rund 470 Punkten haben damit beide Spieler annähernd die gleiche Siegchance. Bei größeren Unterschieden bleibt
+> der Spieler mit der höheren DTR trotz der Höchstvorgabe von 9 Punkten Favorit.
 
 ## Limits and open questions
 
