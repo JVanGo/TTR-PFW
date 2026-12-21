@@ -18,32 +18,19 @@ interface Props {
 export function PlayerStats({ stats, formatDate }: Props) {
   const t = useTranslations("PlayerStats");
   const { overall, bestWin, byOpponentLevel, bySets } = stats;
-  const vsHigherRated = byOpponentLevel.higher;
-  const hasHigherRated = vsHigherRated.wins + vsHigherRated.losses > 0;
   const hasSets = bySets.some((s) => s.wins + s.losses > 0);
 
   return (
     <section className="mt-8">
       <h2 className="mb-3 text-lg font-semibold">{t("title")}</h2>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-md border p-4">
           <p className="text-muted-foreground text-xs uppercase">{t("winRate")}</p>
           <p className="mt-1 text-xl font-semibold tabular-nums">
             {t("percent", { value: winPercent(overall) })}
           </p>
           <p className="text-muted-foreground text-sm">{t("record", { ...overall })}</p>
-        </div>
-        <div className="rounded-md border p-4">
-          <p className="text-muted-foreground text-xs uppercase">{t("vsHigherRated")}</p>
-          <p className="mt-1 text-xl font-semibold tabular-nums">
-            {hasHigherRated ? t("wins", { count: vsHigherRated.wins }) : "—"}
-          </p>
-          <p className="text-muted-foreground text-sm">
-            {hasHigherRated
-              ? t("outOfGames", { count: vsHigherRated.wins + vsHigherRated.losses })
-              : t("noHigherRated")}
-          </p>
         </div>
         <div className="rounded-md border p-4">
           <p className="text-muted-foreground text-xs uppercase">{t("bestWin")}</p>
