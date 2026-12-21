@@ -181,6 +181,57 @@ the head starts here are too small: with them the stronger player would still wi
 | 950–1499       | 8          |
 | 1500 and more  | 9          |
 
+## All versions in DTR differences
+
+### The FLTT table today, converted to DTR differences
+
+Each class is represented by the median DTR of its active players (see above). Below the A classes (the
+Coupe Felten only allows players under 1800 anyway), the FLTT table converts very evenly: about 1 point per
+100 DTR, but at least 2 once the classes differ.
+
+| DTR difference | Head start |
+| -------------- | ---------- |
+| under 50       | 0          |
+| 50–149         | 2          |
+| 150–249        | 3          |
+| 250–349        | 4          |
+| 350–449        | 5          |
+| 450–549        | 6          |
+| 550–649        | 7          |
+| 650–749        | 8          |
+| 750 and more   | 9          |
+
+Limits of this conversion:
+
+- It is approximate. Two players 50 DTR apart can be in the same class (0 points) or in neighbouring
+  classes (2 points).
+- It does not work for the A classes. The FLTT table gives A1, A2 and A3 the same head starts even though
+  their median DTR is about 660 points apart.
+
+### Side by side
+
+Head start at a given DTR difference:
+
+| DTR difference | FLTT today (converted) | First calculation | From real results |
+| -------------- | ---------------------- | ----------------- | ----------------- |
+| 50             | 2                      | 1                 | 1                 |
+| 100            | 2                      | 2                 | 2                 |
+| 150            | 3                      | 3                 | 3                 |
+| 200            | 3                      | 3                 | 4                 |
+| 250            | 4                      | 4                 | 5                 |
+| 300            | 4                      | 4                 | 6                 |
+| 350            | 5                      | 5                 | 7                 |
+| 400            | 5                      | 5                 | 7                 |
+| 450            | 6                      | 6                 | 8                 |
+| 500            | 6                      | 6                 | 9                 |
+| 600            | 7                      | 6                 | 9                 |
+| 700            | 8                      | 7                 | 9                 |
+| 800            | 9                      | 7                 | 9                 |
+| 1000           | 9                      | 8                 | 9                 |
+
+Up to about 150 DTR, all three versions agree. Beyond that, the real results call for clearly more head start
+than the FLTT table gives: at 300 DTR, 6 points instead of 4.
+
 ## German text for the DëschtennisRating doc
 
 > **Handicap-System**
