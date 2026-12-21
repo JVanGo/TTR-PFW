@@ -1,0 +1,142 @@
+# Handicap head starts: FLTT table vs. real Coupe Felten results
+
+Worked out on 2026-12-21. This is a proposal to keep in mind; nothing in the code uses it.
+
+## The FLTT handicap system today
+
+Source: Annuaire FLTT 2026-2027, section "XQ. Handicap-Spielsystem", page 213
+(https://www.fltt.lu/media/7c22b6e9-446f-4857-988a-837b5e7fab12/annuaire-fltt-2026-2027.pdf).
+
+- Of the official FLTT competitions, only the **Coupe Félix FELTEN** is played with handicap.
+- In each set, the higher-classed player gives the lower-classed player a head start. The size depends on both
+  players' current Klassement and comes from the table below. Sets are played to 11 points.
+- In the deciding set, the players change ends once the player who is catching up on the head start reaches 5 points.
+
+FLTT handicap table (points the stronger player gives):
+
+| weaker ↓ / stronger → | A1  | A2  | A3  | B1  | B2  | B3  | C1  | C2  | C3  | D1  | D2  |
+| --------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A2**                | 1   |     |     |     |     |     |     |     |     |     |     |
+| **A3**                | 2   | 2   |     |     |     |     |     |     |     |     |     |
+| **B1**                | 2   | 2   | 2   |     |     |     |     |     |     |     |     |
+| **B2**                | 3   | 3   | 3   | 2   |     |     |     |     |     |     |     |
+| **B3**                | 4   | 4   | 4   | 3   | 2   |     |     |     |     |     |     |
+| **C1**                | 5   | 5   | 5   | 4   | 3   | 2   |     |     |     |     |     |
+| **C2**                | 6   | 6   | 6   | 5   | 4   | 3   | 2   |     |     |     |     |
+| **C3**                | 7   | 7   | 7   | 6   | 5   | 4   | 3   | 2   |     |     |     |
+| **D1**                | 8   | 8   | 8   | 7   | 6   | 5   | 4   | 3   | 2   |     |     |
+| **D2**                | 9   | 9   | 9   | 8   | 7   | 6   | 5   | 4   | 3   | 2   |     |
+| **D3**                | 9   | 9   | 9   | 9   | 8   | 7   | 6   | 5   | 4   | 3   | 2   |
+
+## The data
+
+- All "COU FELTEN" games (Q, QL, TF rounds) from the saved FLTT player histories (`TTR/r2-cache`).
+- Each game appears in both players' histories, so duplicates were removed. Forfeits were skipped.
+- That leaves **5,413 games from 2019-20 to 26-27** (until 2026-12-13). Each record has the date, both players'
+  FLTT class and the set score. The points within a set are not stored.
+- For the games since 25/26, both players' DTR before the game day was looked up in the live season results.
+  This worked for **1,640 games**; the rest had no unique name match.
+
+## Result 1: the FLTT head starts are too small
+
+How often the stronger player (by FLTT class) won with the head start. A fair head start would give 50%.
+
+| Class gap | Games | Stronger player won |
+| --------- | ----- | ------------------- |
+| 1         | 1,635 | 55%                 |
+| 2         | 1,145 | 63%                 |
+| 3         | 816   | 74%                 |
+| 4         | 511   | 74%                 |
+| 5         | 241   | 81%                 |
+| 6         | 116   | 79%                 |
+| 7+        | 37    | 76%                 |
+
+By season (class gap 1 / 2 / 3 / 4+):
+
+| Season | 1   | 2   | 3   | 4+  |
+| ------ | --- | --- | --- | --- |
+| 20-21  | 52% | 70% | 84% | 84% |
+| 21-22  | 58% | 61% | 79% | 82% |
+| 22-23  | 55% | 65% | 81% | 84% |
+| 23-24  | 56% | 68% | 72% | 78% |
+| 24-25  | 59% | 65% | 72% | 75% |
+| 25-26  | 52% | 63% | 76% | 67% |
+| 26-27  | 51% | 53% | 61% | 74% |
+
+The stronger player came out ahead in every season. 26/27 is the closest to fair so far.
+
+## Result 2: a calculation from DTR alone was wrong for big gaps
+
+A first attempt calculated the head starts from DTR alone, without real results. It turned DTR win chances into
+point win chances and assumed every point is independent. Compared with the real games since 25/26, by DTR gap
+(stronger player's win rate with the current head starts):
+
+| DTR gap | Games | Real result | Calculated |
+| ------- | ----- | ----------- | ---------- |
+| 0–100   | 551   | 53%         | 49%        |
+| 100–200 | 379   | 58%         | 55%        |
+| 200–300 | 282   | 65%         | 61%        |
+| 300–400 | 217   | 68%         | 58%        |
+| 400–600 | 186   | 76%         | 45%        |
+| 600+    | 25    | 88%         | 19%        |
+
+Up to a 300 DTR gap the calculation is close. Above that, strong players win far more often than it predicts.
+It suggested smaller head starts for big gaps, but the real results call for bigger ones, so that calculation
+was dropped.
+
+## The proposal: a head start from the real results
+
+A logistic regression on the 1,640 games with DTR, with the DTR gap and the head start as inputs, gives:
+
+- each 100 DTR of gap raises the stronger player's odds by about as much as **1.8 points of head start** lowers them;
+- so **one point of head start is worth about 55 DTR**, fairly evenly across the whole range.
+
+### By DTR difference (recommended)
+
+| DTR difference | Head start  |
+| -------------- | ----------- |
+| under 30       | 0           |
+| 30–79          | 1           |
+| 80–139         | 2           |
+| 140–189        | 3           |
+| 190–249        | 4           |
+| 250–299        | 5           |
+| 300–349        | 6           |
+| 350–409        | 7           |
+| 410–464        | 8           |
+| 465 and more   | 9 (maximum) |
+
+The maximum stays at 9, as in the FLTT table. The results would call for more on big gaps, but a head start of
+10 or more is hardly playable in a set to 11. So above about 470 DTR the stronger player stays the favourite.
+
+### By band (if the head start has to stay class-based)
+
+This uses the median DTR of the active players in each band on 2026-12-21: A1 2527, A2 2119, A3 1864, B1 1741,
+B2 1645, B3 1551, C1 1453, C2 1355, C3 1242, D1 1141, D2 1025, D3 909. The same 55-DTR-per-point rule is
+applied, with a maximum of 9.
+
+| weaker ↓ / stronger → | A1  | A2  | A3  | B1  | B2  | B3  | C1  | C2  | C3  | D1  | D2  |
+| --------------------- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **A2**                | 7   |     |     |     |     |     |     |     |     |     |     |
+| **A3**                | 9   | 5   |     |     |     |     |     |     |     |     |     |
+| **B1**                | 9   | 7   | 2   |     |     |     |     |     |     |     |     |
+| **B2**                | 9   | 9   | 4   | 2   |     |     |     |     |     |     |     |
+| **B3**                | 9   | 9   | 6   | 3   | 2   |     |     |     |     |     |     |
+| **C1**                | 9   | 9   | 8   | 5   | 4   | 2   |     |     |     |     |     |
+| **C2**                | 9   | 9   | 9   | 7   | 5   | 4   | 2   |     |     |     |     |
+| **C3**                | 9   | 9   | 9   | 9   | 7   | 6   | 4   | 2   |     |     |     |
+| **D1**                | 9   | 9   | 9   | 9   | 9   | 7   | 6   | 4   | 2   |     |     |
+| **D2**                | 9   | 9   | 9   | 9   | 9   | 9   | 8   | 6   | 4   | 2   |     |
+| **D3**                | 9   | 9   | 9   | 9   | 9   | 9   | 9   | 8   | 6   | 4   | 2   |
+
+The bands are wide (D3 is everything under 1000, A2 spans 350 points), so the rule by DTR difference is fairer.
+In the middle of the table this works out to about 2 points per class step, where the FLTT table gives about 1.
+
+## Limits and open questions
+
+- Only 211 of the games with DTR had a gap above 400, and in those the head start was at most 9. How a larger
+  head start would play out is not known.
+- DTR at the start of 25/26 was a first estimate from FLTT classes, so the early 25/26 games are less precise.
+- The rule is based on the current DTR win-chance formula. If that formula changes, the 55 DTR per point
+  should be checked again.
+- The rule could be checked again at the end of 26/27 with a full season of games.
