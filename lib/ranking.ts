@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { unstable_cache } from "next/cache";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
@@ -198,8 +199,11 @@ export async function computeRankingRows(
  * ever recurs (a shape change to RankingRow that a live check doesn't
  * reflect within a few minutes).
  */
-export const getRankingRows = unstable_cache(
+const getCachedRankingRows = unstable_cache(
   async (): Promise<RankingRow[]> => computeRankingRows(createPublicClient()),
   ["ranking-rows-v8"],
   { revalidate: 300, tags: [RANKING_CACHE_TAG] },
 );
+
+/** The cached ranking, read only once per request (a page's title and body both use it). */
+export const getRankingRows = cache(getCachedRankingRows);

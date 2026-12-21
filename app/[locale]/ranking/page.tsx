@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { dateLocale } from "@/i18n/routing";
 import { getRankingRows, CURRENT_SEASON, type RankingRow } from "@/lib/ranking";
 import { getCompetitions, type Competition } from "@/lib/competitions";
 import { getCompetitionTeamCounts, type ClubTeamCount } from "@/lib/competitionTeamCounts";
+import { nameMatcher } from "@/lib/name-search";
 import { createPublicClient } from "@/lib/supabase/public";
 import { fetchLatestSnapshotTeilrunde, snapshotDateFor } from "@/lib/verbandsrangliste";
 import { ClubRankingView } from "@/components/ranking/ClubRankingView";
@@ -13,6 +15,13 @@ import { SiteFooter } from "@/components/SiteFooter";
 
 interface PageProps {
   searchParams: Promise<{ club?: string; search?: string; page?: string }>;
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const t = await getTranslations("RankingPage");
+  const { club } = await searchParams;
+  const known = club && (await getRankingRows()).some((p) => p.club === club);
+  return { title: known ? t("clubPageTitle", { club }) : t("pageTitle") };
 }
 
 export default async function RankingPage({ searchParams }: PageProps) {
@@ -134,8 +143,8 @@ function RankingBrowserSection({
   search: string;
   pageParam: string | undefined;
 }) {
-  const needle = search.trim().toLowerCase();
-  const searched = needle ? all.filter((p) => p.name.toLowerCase().includes(needle)) : all;
+  const matches = nameMatcher(search);
+  const searched = search.trim() ? all.filter((p) => matches(p.name)) : all;
 
   const pageCount = Math.max(1, Math.ceil(searched.length / PAGE_SIZE));
   const requestedPage = Number(pageParam);

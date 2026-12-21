@@ -1,5 +1,6 @@
 {
   "Metadata": {
+    "siteName": "FLTT Ranking",
     "title": "FLTT DTR Ranking",
     "description": "The Luxembourg table tennis federation ranking, with a DTR rating calculated from real season match results for every player."
   },
@@ -76,12 +77,15 @@
     "noResults": "No players found."
   },
   "RankingPage": {
+    "pageTitle": "DTR ranking",
+    "clubPageTitle": "{club} – players",
     "title": "FLTT DTR Ranking",
     "subtitle": "Every player, ranked by current DTR — highest to lowest.",
     "downloadSnapshot": "Download the Verbandsrangliste of {date} (PDF)",
     "clubStatistics": "Club statistics →"
   },
   "ClubsPage": {
+    "pageTitle": "{club} – club statistics",
     "backToRanking": "← Back to ranking",
     "playerListLink": "Player list and Lineup Builder →",
     "players": "Players",
@@ -143,6 +147,7 @@
     "snapshotLabel": "VRL {dtr}"
   },
   "PlayerPage": {
+    "pageTitle": "{name} – DTR {dtr}",
     "backToRanking": "← Back to ranking",
     "matchInactiveBadge": "no matches in 24+ months",
     "howItWorks": "How DTR works →",

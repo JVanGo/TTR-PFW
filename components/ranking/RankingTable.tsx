@@ -7,6 +7,7 @@ import {
   RankingTableRows,
   type RankingTableRow,
 } from "@/components/ranking/RankingTableRows";
+import { nameMatcher } from "@/lib/name-search";
 import { WEEK_CHANGE_DAYS } from "@/lib/season";
 
 export type { RankingTableRow };
@@ -26,11 +27,10 @@ export function RankingTable({ rows, clubs, club, onClubChange }: Props) {
   const deferredSearch = useDeferredValue(search);
 
   const filtered = useMemo(() => {
-    const needle = deferredSearch.trim().toLowerCase();
+    const matches = nameMatcher(deferredSearch);
     return rows.filter((row) => {
       if (club && row.club !== club) return false;
-      if (needle && !row.name.toLowerCase().includes(needle)) return false;
-      return true;
+      return matches(row.name);
     });
   }, [rows, deferredSearch, club]);
 

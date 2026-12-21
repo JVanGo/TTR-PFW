@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { getCalculatorPlayers } from "@/lib/calculator-players";
 import { DtrCalculator } from "@/components/calculator/DtrCalculator";
@@ -7,6 +8,11 @@ import { SiteFooter } from "@/components/SiteFooter";
 // See app/[locale]/page.tsx for why: rendered per request rather than
 // prerendered at build time; getCalculatorPlayers() is cached, so it's cheap.
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Calculator");
+  return { title: t("title") };
+}
 
 export default async function CalculatorPage() {
   const t = await getTranslations("Calculator");

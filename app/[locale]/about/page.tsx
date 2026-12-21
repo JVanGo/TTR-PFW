@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getRankingRows } from "@/lib/ranking";
@@ -16,6 +17,11 @@ function formatRange(min: number, max: number | null): string {
   if (max === null) return "≥ " + min;
   if (min === 0) return "< 1000";
   return `${min}–${max}`;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("AboutPage");
+  return { title: t("title") };
 }
 
 export default async function AboutPage() {

@@ -1,5 +1,6 @@
 {
   "Metadata": {
+    "siteName": "FLTT Ranking",
     "title": "FLTT DTR-Rangliste",
     "description": "Die Rangliste des luxemburgischen Tischtennisverbands mit einer DTR-Bewertung, berechnet aus echten Saison-Spielergebnissen für jeden Spieler."
   },
@@ -76,12 +77,15 @@
     "noResults": "Keine Spieler gefunden."
   },
   "RankingPage": {
+    "pageTitle": "DTR-Rangliste",
+    "clubPageTitle": "{club} – Spieler",
     "title": "FLTT DTR-Rangliste",
     "subtitle": "Alle Spieler, sortiert nach aktuellem DTR — vom höchsten zum niedrigsten.",
     "downloadSnapshot": "Verbandsrangliste vom {date} herunterladen (PDF)",
     "clubStatistics": "Vereinsstatistik →"
   },
   "ClubsPage": {
+    "pageTitle": "{club} – Vereinsstatistik",
     "backToRanking": "← Zurück zur Rangliste",
     "playerListLink": "Spielerliste und Mannschaftsaufstellung →",
     "players": "Spieler",
@@ -143,6 +147,7 @@
     "snapshotLabel": "VRL {dtr}"
   },
   "PlayerPage": {
+    "pageTitle": "{name} – DTR {dtr}",
     "backToRanking": "← Zurück zur Rangliste",
     "matchInactiveBadge": "seit 24+ Monaten inaktiv",
     "howItWorks": "Wie DTR funktioniert →",

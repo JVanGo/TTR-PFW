@@ -14,7 +14,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("title"), description: t("description") };
+  // Pages fill in the "%s"; those without a title of their own use the default.
+  return {
+    title: { default: t("title"), template: `%s | ${t("siteName")}` },
+    description: t("description"),
+  };
 }
 
 // Deliberately no generateStaticParams here: two pages under this layout

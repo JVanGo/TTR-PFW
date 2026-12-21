@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -19,6 +20,17 @@ import { computePlayerStats } from "@/lib/player-stats";
 interface PageProps {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ season?: string }>;
+}
+
+/** Player ids are UUIDs; the database rejects anything else with an error. */
+const PLAYER_ID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const t = await getTranslations("PlayerPage");
+  const { id } = await params;
+  const player = (await getRankingRows()).find((p) => p.id === id);
+  if (!player) return {};
+  return { title: t("pageTitle", { name: player.name, dtr: String(player.dtr) }) };
 }
 
 /** One calendar day before an ISO date — used to place the synthetic
@@ -43,6 +55,7 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   const locale = await getLocale();
   const { id } = await params;
   const { season: requestedSeason } = await searchParams;
+  if (!PLAYER_ID.test(id)) notFound();
   const supabase = await createClient();
 
   const { data: player, error } = await supabase

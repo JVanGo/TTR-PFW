@@ -1,5 +1,6 @@
 {
   "Metadata": {
+    "siteName": "Classement FLTT",
     "title": "Classement DTR FLTT",
     "description": "Le classement de la Fédération luxembourgeoise de tennis de table, avec un DTR calculé pour chaque joueur à partir des vrais résultats de la saison."
   },
@@ -76,12 +77,15 @@
     "noResults": "Aucun joueur trouvé."
   },
   "RankingPage": {
+    "pageTitle": "Classement DTR",
+    "clubPageTitle": "{club} – joueurs",
     "title": "Classement DTR FLTT",
     "subtitle": "Tous les joueurs, classés par DTR actuel — du plus haut au plus bas.",
     "downloadSnapshot": "Télécharger le classement fédéral du {date} (PDF)",
     "clubStatistics": "Statistiques du club →"
   },
   "ClubsPage": {
+    "pageTitle": "{club} – statistiques du club",
     "backToRanking": "← Retour au classement",
     "playerListLink": "Liste des joueurs et composition d’équipe →",
     "players": "Joueurs",
@@ -143,6 +147,7 @@
     "snapshotLabel": "Cl. féd. {dtr}"
   },
   "PlayerPage": {
+    "pageTitle": "{name} – DTR {dtr}",
     "backToRanking": "← Retour au classement",
     "matchInactiveBadge": "aucun match depuis 24+ mois",
     "howItWorks": "Comment fonctionne le DTR →",

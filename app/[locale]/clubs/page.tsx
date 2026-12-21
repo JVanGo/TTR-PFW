@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ClubDetails } from "@/components/clubs/ClubDetails";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -7,6 +9,13 @@ import { createPublicClient } from "@/lib/supabase/public";
 
 interface PageProps {
   searchParams: Promise<{ club?: string | string[] }>;
+}
+
+export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
+  const t = await getTranslations("ClubsPage");
+  const { club } = await searchParams;
+  const known = typeof club === "string" && (await getRankingRows()).some((p) => p.club === club);
+  return known ? { title: t("pageTitle", { club }) } : {};
 }
 
 /** One club's statistics, picked with `?club=` like the ranking's club view. */
