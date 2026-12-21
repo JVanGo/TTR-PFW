@@ -45,7 +45,7 @@ export default async function RankingPage({ searchParams }: PageProps) {
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{t("title")}</h1>
           <p className="text-muted-foreground text-sm">{t("subtitle")}</p>
-          {snapshotDate && (
+          {!initialClub && snapshotDate && (
             // A plain link, not next-intl's Link: the PDF lives outside the localized routes.
             <a
               href="/verbandsrangliste.pdf"
