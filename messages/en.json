@@ -160,6 +160,23 @@
     "kBreakdownReturning": "Returning after 12+ months away",
     "kBreakdownTotal": "Total K"
   },
+  "PlayerStats": {
+    "title": "Statistics",
+    "winRate": "Win rate",
+    "percent": "{value}%",
+    "record": "{wins, plural, one {# win} other {# wins}}, {losses, plural, one {# loss} other {# losses}}",
+    "vsHigherRated": "Against higher-rated players",
+    "wins": "{count, plural, one {# win} other {# wins}}",
+    "outOfGames": "out of {count, plural, one {# game} other {# games}}",
+    "noHigherRated": "No games against higher-rated players",
+    "bestWin": "Best win",
+    "dtrValue": "DTR {value}",
+    "byOpponentDtr": "By opponent’s DTR",
+    "bySets": "By match length",
+    "sets": "{count} sets",
+    "noGames": "No games",
+    "note": "Rated games of the selected season. Forfeits, club tournament games and the Coupe Félix Felten are not included. DTR values are those before each game."
+  },
   "TtrChart": {
     "vs": "vs",
     "dtrLabel": "DTR:"

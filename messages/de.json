@@ -160,6 +160,23 @@
     "kBreakdownReturning": "Rückkehrer nach 12+ Monaten Pause",
     "kBreakdownTotal": "K gesamt"
   },
+  "PlayerStats": {
+    "title": "Statistik",
+    "winRate": "Siegquote",
+    "percent": "{value} %",
+    "record": "{wins, plural, one {# Sieg} other {# Siege}}, {losses, plural, one {# Niederlage} other {# Niederlagen}}",
+    "vsHigherRated": "Gegen Spieler mit höherem DTR",
+    "wins": "{count, plural, one {# Sieg} other {# Siege}}",
+    "outOfGames": "aus {count, plural, one {# Partie} other {# Partien}}",
+    "noHigherRated": "Keine Partien gegen Spieler mit höherem DTR",
+    "bestWin": "Bester Sieg",
+    "dtrValue": "DTR {value}",
+    "byOpponentDtr": "Nach Gegner-DTR",
+    "bySets": "Nach Anzahl der Sätze",
+    "sets": "{count} Sätze",
+    "noGames": "Keine Partien",
+    "note": "Gewertete Partien der gewählten Saison. Forfaits, Partien bei Vereinsturnieren und die Coupe Félix Felten sind nicht enthalten. Es gilt jeweils der DTR vor der Partie."
+  },
   "TtrChart": {
     "vs": "gegen",
     "dtrLabel": "DTR:"

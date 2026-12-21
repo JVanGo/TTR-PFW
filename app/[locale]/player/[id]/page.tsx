@@ -11,8 +11,10 @@ import {
 import { type TtrPoint } from "@/components/player/TtrChart";
 import { TtrChartPanel } from "@/components/player/TtrChartPanel";
 import { KFactorBadge } from "@/components/player/KFactorBadge";
+import { PlayerStats } from "@/components/player/PlayerStats";
 import { SiteFooter } from "@/components/SiteFooter";
 import { computeStartingDtr } from "@/lib/starting-dtr";
+import { computePlayerStats } from "@/lib/player-stats";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -164,6 +166,8 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
     allTimeStartingDtr,
   );
 
+  const stats = computePlayerStats(matches);
+
   const reverseMatches = [...matches].reverse();
   // The most recent graded match across EVERY season (skipping placement/
   // growth/floor/forfeit rows, which carry no K-factor) reflects the
@@ -285,6 +289,8 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
               allTimePoints={allTimeChartPoints}
               showToggle={seasons.length > 1}
             />
+
+            {stats && <PlayerStats stats={stats} formatDate={(iso) => formatDate(iso, locale)} />}
 
             <section className="mt-8">
               <h2 className="mb-3 text-lg font-semibold">{t("matchHistory")}</h2>

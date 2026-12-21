@@ -160,6 +160,23 @@
     "kBreakdownReturning": "Retour après 12+ mois d’absence",
     "kBreakdownTotal": "K total"
   },
+  "PlayerStats": {
+    "title": "Statistiques",
+    "winRate": "Taux de victoires",
+    "percent": "{value} %",
+    "record": "{wins, plural, one {# victoire} other {# victoires}}, {losses, plural, one {# défaite} other {# défaites}}",
+    "vsHigherRated": "Contre des joueurs mieux classés",
+    "wins": "{count, plural, one {# victoire} other {# victoires}}",
+    "outOfGames": "sur {count, plural, one {# match} other {# matchs}}",
+    "noHigherRated": "Aucun match contre des joueurs mieux classés",
+    "bestWin": "Meilleure victoire",
+    "dtrValue": "DTR {value}",
+    "byOpponentDtr": "Selon le DTR de l’adversaire",
+    "bySets": "Selon le nombre de sets",
+    "sets": "{count} sets",
+    "noGames": "Aucun match",
+    "note": "Matchs classés de la saison choisie. Les forfaits, les matchs de tournois de club et la Coupe Félix Felten ne sont pas inclus. Le DTR indiqué est celui d’avant chaque match."
+  },
   "TtrChart": {
     "vs": "contre",
     "dtrLabel": "DTR :"
