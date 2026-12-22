@@ -7,6 +7,7 @@ import {
   fetchLatestTtrAndChangeByPlayer,
   fetchTtrAsOfByPlayer,
 } from "@/lib/supabase/latestTtr";
+import { fetchDataVersion, type RankingStamp } from "@/lib/ranking-freshness";
 import { fetchLatestSnapshot } from "@/lib/verbandsrangliste";
 import { createPublicClient } from "@/lib/supabase/public";
 import { estimateTtr, isPlayerClass, type PlayerClass } from "@/lib/conversions";
@@ -178,30 +179,47 @@ export async function computeRankingRows(
   return withDtr.map((p, i) => ({ ...p, rank: i + 1 }));
 }
 
-/**
- * Scanning every player and every match to build the ranking is expensive
- * (~2,200 players, ~80k match rows) and was previously redone from scratch
- * on every visit to the Home, Ranking, and Player pages — the main cause of
- * the site feeling slow. The data barely changes (an admin edit, an import,
- * or an out-of-band season re-simulation), so it's cached for 5 minutes and
- * invalidated immediately on admin writes via `RANKING_CACHE_TAG`.
- *
- * Cache key has a "-v6" suffix (bumped 2026-11-26 when the weekly-arrow window
- * moved to the latest game date; "-v5" came 2026-11-18 when Klassierung bands were
- * renamed to FLTT classes; "-v4" came when `weekChange` was
- * added, 2026-11-01; "-v3" came with `snapshotDtr`): the "-v1" entry was found (2026-09-12)
- * serving `ageCategory`-less rows on production many hours after that field
- * was added to this function — Vercel's Data Cache persists across
- * deployments by design, and its 5-minute `revalidate` evidently never
- * actually re-ran for this key in practice. Bump this suffix again if this
- * ever recurs (a shape change to RankingRow that a live check doesn't
- * reflect within a few minutes).
- */
-const getCachedRankingRows = unstable_cache(
-  async (): Promise<RankingRow[]> => computeRankingRows(createPublicClient()),
-  ["ranking-rows-v8"],
-  { revalidate: 300, tags: [RANKING_CACHE_TAG] },
-);
+interface StoredRanking {
+  rows: RankingRow[];
+  /** ISO time of the calculation. */
+  calculatedAt: string;
+  stamp: RankingStamp;
+}
 
-/** The cached ranking, read only once per request (a page's title and body both use it). */
-export const getRankingRows = cache(getCachedRankingRows);
+/**
+ * Building the ranking reads every player and every match of the season
+ * (several seconds), so the result is stored and shared by all visitors. It
+ * is recalculated when the data changed or a new day began: admin edits do
+ * so at once (`RANKING_CACHE_TAG`), everything else is noticed within
+ * minutes by app/api/refresh-ranking. The 1-day `revalidate` is a safety net
+ * in case that check ever stops running.
+ *
+ * Bump the "-v9" suffix whenever RankingRow changes shape: Vercel keeps
+ * stored entries across deploys (a "-v1" entry was served for hours without
+ * a newly added field, 2026-09-12).
+ */
+async function calculateRanking(): Promise<StoredRanking> {
+  const supabase = createPublicClient();
+  const calculatedAt = new Date().toISOString();
+  // Read before the data: a write during the calculation then shows up as
+  // a newer version, and the next check recalculates.
+  const version = await fetchDataVersion(supabase);
+  const rows = await computeRankingRows(supabase);
+  return { rows, calculatedAt, stamp: { version, day: calculatedAt.slice(0, 10) } };
+}
+// unstable_cache makes the function's compiled source text part of the key.
+// That text differs between the pages and app/api/refresh-ranking, which
+// left each with its own copy (found 2026-12-22), so pin it.
+calculateRanking.toString = () => "calculateRanking";
+
+const getCachedRanking = unstable_cache(calculateRanking, ["ranking-rows-v9", CURRENT_SEASON], {
+  revalidate: 86400,
+  tags: [RANKING_CACHE_TAG],
+});
+
+/** The stored ranking, read only once per request (a page's title and body both use it). */
+export const getStoredRanking = cache(getCachedRanking);
+
+export async function getRankingRows(): Promise<RankingRow[]> {
+  return (await getStoredRanking()).rows;
+}
