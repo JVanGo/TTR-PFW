@@ -17,6 +17,7 @@ import { HoverPrefetchLink } from "@/components/HoverPrefetchLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { computeStartingDtr } from "@/lib/starting-dtr";
 import { computePlayerStats } from "@/lib/player-stats";
+import { nameWithClubCode, shortCompetition } from "@/lib/club-codes";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -47,7 +48,7 @@ function formatDate(iso: string, locale: string): string {
   return new Date(iso).toLocaleDateString(dateLocale(locale), {
     day: "2-digit",
     month: "short",
-    year: "numeric",
+    year: "2-digit",
   });
 }
 
@@ -79,7 +80,7 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
     supabase
       .from("matches")
       .select(
-        "id, match_date, competition, opponent_name, opponent_player_id, opponent_ttr, score, result, ttr_delta, new_ttr, k_factor, k_age_bonus, k_is_newcomer_bonus, k_is_returning_bonus, season, created_at",
+        "id, match_date, competition, opponent_name, opponent_player_id, opponent_ttr, score, result, ttr_delta, new_ttr, k_factor, k_age_bonus, k_is_newcomer_bonus, k_is_returning_bonus, season, created_at, opponent:players!opponent_player_id(club)",
       )
       .eq("player_id", id)
       .order("match_date", { ascending: true })
@@ -115,7 +116,13 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   const isCurrentSeason = selectedSeason === CURRENT_SEASON;
   const summary = seasonSummaries?.find((s) => s.season === selectedSeason) ?? null;
 
-  const allMatches = allMatchesData ?? [];
+  // Opponents are shown with their current club's code everywhere on this page
+  // (match history, best win, graph): "HANSEN Finja (DL)".
+  const allMatches = (allMatchesData ?? []).map(({ opponent, ...m }) => {
+    // One player per match in practice, but typed as a list without generated types.
+    const linked = opponent as unknown as { club: string | null } | null;
+    return { ...m, opponent_name: nameWithClubCode(m.opponent_name, linked?.club) };
+  });
   const matches = allMatches.filter((m) => m.season === selectedSeason);
   // The live ranking (rank/klassierung) only ever reflects the current
   // season — for a past season, the summary's own settled DTR is the only
@@ -318,7 +325,12 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
                         <td className="px-3 py-2 whitespace-nowrap">
                           {formatDate(m.match_date, locale)}
                         </td>
-                        <td className="text-muted-foreground px-3 py-2">{m.competition}</td>
+                        <td
+                          className="text-muted-foreground px-3 py-2 whitespace-nowrap"
+                          title={m.competition}
+                        >
+                          {shortCompetition(m.competition)}
+                        </td>
                         <td className="px-3 py-2">
                           {m.opponent_player_id ? (
                             <HoverPrefetchLink
