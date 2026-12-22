@@ -1,4 +1,4 @@
-import { Link } from "@/i18n/navigation";
+import { HoverPrefetchLink } from "@/components/HoverPrefetchLink";
 
 export const PAGE_SIZE = 50;
 
@@ -27,12 +27,12 @@ interface Labels {
 function ClubLink({ club, className }: { club: string | null; className: string }) {
   if (!club) return <span className={className}>—</span>;
   return (
-    <Link
+    <HoverPrefetchLink
       href={`/ranking?club=${encodeURIComponent(club)}`}
       className={`${className} hover:text-foreground hover:underline`}
     >
       {club}
-    </Link>
+    </HoverPrefetchLink>
   );
 }
 
@@ -92,9 +92,12 @@ export function RankingTableRows({ rows, formatNumber, labels }: Props) {
                   {formatNumber(row.rank)}
                 </td>
                 <td className="px-3 py-2">
-                  <Link href={`/player/${row.id}`} className="font-medium hover:underline">
+                  <HoverPrefetchLink
+                    href={`/player/${row.id}`}
+                    className="font-medium hover:underline"
+                  >
                     {row.name}
-                  </Link>
+                  </HoverPrefetchLink>
                   {row.isMatchInactive && (
                     <span className="bg-muted text-muted-foreground ml-2 inline-flex rounded-full px-2 py-0.5 text-xs">
                       {labels.inactiveBadge}

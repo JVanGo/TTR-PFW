@@ -13,6 +13,7 @@ import { type TtrPoint } from "@/components/player/TtrChart";
 import { TtrChartPanel } from "@/components/player/TtrChartPanel";
 import { KFactorBadge } from "@/components/player/KFactorBadge";
 import { PlayerStats } from "@/components/player/PlayerStats";
+import { HoverPrefetchLink } from "@/components/HoverPrefetchLink";
 import { SiteFooter } from "@/components/SiteFooter";
 import { computeStartingDtr } from "@/lib/starting-dtr";
 import { computePlayerStats } from "@/lib/player-stats";
@@ -58,11 +59,33 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   if (!PLAYER_ID.test(id)) notFound();
   const supabase = await createClient();
 
-  const { data: player, error } = await supabase
-    .from("players")
-    .select("id, name, club, is_active, age_category, last_match_date, inactivity_exempt")
-    .eq("id", id)
-    .maybeSingle();
+  // All at once rather than one after another: each only needs the id.
+  const [
+    { data: player, error },
+    { data: seasonSummaries, error: summariesError },
+    { data: allMatchesData, error: allMatchesError },
+    rankingRows,
+  ] = await Promise.all([
+    supabase
+      .from("players")
+      .select("id, name, club, is_active, age_category, last_match_date, inactivity_exempt")
+      .eq("id", id)
+      .maybeSingle(),
+    supabase
+      .from("player_season_summary")
+      .select("season, matches_played, ttr_change_hironn, ttr_change_reckronn, latest_ttr")
+      .eq("player_id", id)
+      .order("season", { ascending: false }),
+    supabase
+      .from("matches")
+      .select(
+        "id, match_date, competition, opponent_name, opponent_player_id, opponent_ttr, score, result, ttr_delta, new_ttr, k_factor, k_age_bonus, k_is_newcomer_bonus, k_is_returning_bonus, season, created_at",
+      )
+      .eq("player_id", id)
+      .order("match_date", { ascending: true })
+      .order("created_at", { ascending: true }),
+    getRankingRows(),
+  ]);
 
   if (error) throw new Error(`Failed to load player: ${error.message}`);
   if (!player) notFound();
@@ -72,13 +95,8 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   // match history.
   if (!player.is_active) notFound();
 
-  const { data: seasonSummaries, error: summariesError } = await supabase
-    .from("player_season_summary")
-    .select("season, matches_played, ttr_change_hironn, ttr_change_reckronn, latest_ttr")
-    .eq("player_id", player.id)
-    .order("season", { ascending: false });
-
   if (summariesError) throw new Error(summariesError.message);
+  if (allMatchesError) throw new Error(allMatchesError.message);
 
   // Seasons this player has any data for, newest first, plus the current
   // season even if they haven't played a match in it yet — otherwise a
@@ -97,36 +115,8 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
   const isCurrentSeason = selectedSeason === CURRENT_SEASON;
   const summary = seasonSummaries?.find((s) => s.season === selectedSeason) ?? null;
 
-  const [
-    { data: matchesData, error: matchesError },
-    { data: allMatchesData, error: allMatchesError },
-    rankingRows,
-  ] = await Promise.all([
-    supabase
-      .from("matches")
-      .select(
-        "id, match_date, competition, opponent_name, opponent_player_id, opponent_ttr, score, result, ttr_delta, new_ttr, k_factor, k_age_bonus, k_is_newcomer_bonus, k_is_returning_bonus, season, created_at",
-      )
-      .eq("player_id", player.id)
-      .eq("season", selectedSeason)
-      .order("match_date", { ascending: true })
-      .order("created_at", { ascending: true }),
-    supabase
-      .from("matches")
-      .select(
-        "id, match_date, competition, opponent_name, opponent_player_id, opponent_ttr, score, result, ttr_delta, new_ttr, k_factor, k_age_bonus, k_is_newcomer_bonus, k_is_returning_bonus, season, created_at",
-      )
-      .eq("player_id", player.id)
-      .order("match_date", { ascending: true })
-      .order("created_at", { ascending: true }),
-    getRankingRows(),
-  ]);
-
-  if (matchesError) throw new Error(matchesError.message);
-  if (allMatchesError) throw new Error(allMatchesError.message);
-
-  const matches = matchesData ?? [];
   const allMatches = allMatchesData ?? [];
+  const matches = allMatches.filter((m) => m.season === selectedSeason);
   // The live ranking (rank/klassierung) only ever reflects the current
   // season — for a past season, the summary's own settled DTR is the only
   // number that still means anything.
@@ -331,12 +321,12 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
                         <td className="text-muted-foreground px-3 py-2">{m.competition}</td>
                         <td className="px-3 py-2">
                           {m.opponent_player_id ? (
-                            <Link
+                            <HoverPrefetchLink
                               href={`/player/${m.opponent_player_id}`}
                               className="hover:underline"
                             >
                               {m.opponent_name}
-                            </Link>
+                            </HoverPrefetchLink>
                           ) : (
                             <span>{m.opponent_name}</span>
                           )}

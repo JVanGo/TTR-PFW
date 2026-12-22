@@ -3,8 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { unstable_cache } from "next/cache";
 import { fetchAllRows } from "@/lib/supabase/fetchAll";
 import {
+  fetchFinalTtrByPlayer,
   fetchLatestTtrAndChangeByPlayer,
-  fetchLatestTtrByPlayer,
   fetchTtrAsOfByPlayer,
 } from "@/lib/supabase/latestTtr";
 import { fetchLatestSnapshot } from "@/lib/verbandsrangliste";
@@ -102,12 +102,10 @@ export async function computeRankingRows(
         ),
     asOfIso ? null : fetchLatestSnapshot(supabase, CURRENT_SEASON),
   ]);
-  // Run sequentially, not alongside the two fetches above — each side of
-  // fetchLatestTtrByPlayer already fans out its own capped-concurrency page
-  // fetches, and running two of those full-table scans at once (this one
-  // over a whole prior, closed season is much bigger than the current
-  // season's) was enough to blow past Postgres's statement timeout.
-  const priorSeasonTtrByPlayer = await fetchLatestTtrByPlayer(
+  // Last season is finished, so only its final ratings are needed.
+  // Downloading all of its ~82,000 rows here (until 2026-12-22) slowed the
+  // whole site down for several seconds on every recalculation.
+  const priorSeasonTtrByPlayer = await fetchFinalTtrByPlayer(
     supabase,
     previousSeasonLabel(CURRENT_SEASON),
   );

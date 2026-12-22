@@ -73,6 +73,20 @@ export async function fetchLatestTtrByPlayer(
 }
 
 /**
+ * The same ratings as fetchLatestTtrByPlayer in a single request: the
+ * database picks out each player's last day itself instead of sending the
+ * whole season. For the ranking, which the public pages wait on.
+ */
+export async function fetchFinalTtrByPlayer(
+  supabase: SupabaseClient,
+  season: string,
+): Promise<Map<string, number>> {
+  const { data, error } = await supabase.rpc("season_last_day_rows", { p_season: season });
+  if (error) throw new Error(`fetchFinalTtrByPlayer: ${error.message}`);
+  return pickLatestTtr((data ?? []) as LatestTtrRow[]);
+}
+
+/**
  * Each player's rating as it stood at the end of `asOfIso`, for the
  * Verbandsrangliste snapshot: their latest rating from rows on or before
  * that day (so the youth adjustments dated on the day itself count), or, if

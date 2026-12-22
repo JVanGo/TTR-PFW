@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { CURRENT_SEASON, getRankingRows } from "@/lib/ranking";
+import { HoverPrefetchLink } from "@/components/HoverPrefetchLink";
 import { PlayerSearch } from "@/components/home/PlayerSearch";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -56,14 +57,14 @@ export default async function HomePage() {
           </p>
           <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {clubs.map(([club, count]) => (
-              <Link
+              <HoverPrefetchLink
                 key={club}
                 href={`/ranking?club=${encodeURIComponent(club)}`}
                 className="hover:bg-accent hover:text-accent-foreground flex items-center justify-between rounded-md border px-3 py-2 text-sm"
               >
                 <span>{club}</span>
                 <span className="text-muted-foreground tabular-nums">{count}</span>
-              </Link>
+              </HoverPrefetchLink>
             ))}
           </div>
         </section>
