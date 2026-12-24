@@ -86,3 +86,24 @@ jobs:
       # recalculated above. Does nothing once that Teilrunde's snapshot exists.
       - name: Take Verbandsrangliste snapshot
         run: npx tsx scripts/take-verbandsrangliste-snapshot-prod.ts
+
+      # Two weeks after each round ends (1 January / 1 August), posts one
+      # report on rating drift, frequent tournament placers and the youth
+      # bonus as a note for the repo owner (GitHub emails them). Only reads
+      # data. Skipped once that round's note exists, open or closed. The repo
+      # is public: the report holds totals only, no player names.
+      - name: Rating check after each round
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RATING_CHECK_OUT: rating-check-out
+        run: |
+          npx tsx scripts/rating-check.ts --title-only
+          export TITLE="$(cat rating-check-out/title.txt)"
+          count=$(gh issue list --state all --limit 1000 --json title \
+            --jq '[.[] | select(.title == env.TITLE)] | length')
+          if [ "$count" -eq 0 ]; then
+            npx tsx scripts/rating-check.ts
+            gh issue create --title "$TITLE" --body-file rating-check-out/report.md \
+              --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
