@@ -101,6 +101,7 @@
     "note": "Counts all active players in the ranking with their current DTR. The median is the middle player: half are above it, half below."
   },
   "DtrRangePills": {
+    "allDropdown": "All DTR ranges",
     "ariaLabel": "Filter by DTR",
     "all": "All"
   },

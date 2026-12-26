@@ -101,6 +101,7 @@
     "note": "Tous les joueurs actifs du classement sont comptés avec leur DTR actuel. La médiane correspond au joueur du milieu : la moitié est au-dessus, l’autre moitié en dessous."
   },
   "DtrRangePills": {
+    "allDropdown": "Toutes les plages DTR",
     "ariaLabel": "Filtrer par DTR",
     "all": "Tous"
   },
