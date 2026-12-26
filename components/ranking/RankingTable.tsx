@@ -16,10 +16,12 @@ interface Props {
   rows: RankingTableRow[];
   clubs: string[];
   club: string;
+  /** The picked DTR range, e.g. "1400–1499" (`rows` is already narrowed to it). */
+  rangeLabel: string | null;
   onClubChange: (club: string) => void;
 }
 
-export function RankingTable({ rows, clubs, club, onClubChange }: Props) {
+export function RankingTable({ rows, clubs, club, rangeLabel, onClubChange }: Props) {
   const t = useTranslations("RankingTable");
   const format = useFormatter();
   const [search, setSearch] = useState("");
@@ -36,7 +38,7 @@ export function RankingTable({ rows, clubs, club, onClubChange }: Props) {
 
   // Reset to page 1 whenever the filters change (React's render-time state
   // adjustment pattern — avoids a setState-in-effect cascade).
-  const filterKey = `${deferredSearch}|${club}`;
+  const filterKey = `${deferredSearch}|${club}|${rangeLabel}`;
   const [prevFilterKey, setPrevFilterKey] = useState(filterKey);
   if (filterKey !== prevFilterKey) {
     setPrevFilterKey(filterKey);
@@ -78,6 +80,7 @@ export function RankingTable({ rows, clubs, club, onClubChange }: Props) {
 
       <p className="text-muted-foreground text-sm">
         {t("showing", { count: filtered.length })}
+        {rangeLabel && t("inRange", { range: rangeLabel })}
         {club && t("atClub", { club })}.
       </p>
 

@@ -5,11 +5,14 @@ import { useRouter } from "@/i18n/navigation";
 import type { RankingRow } from "@/lib/ranking";
 import type { Competition } from "@/lib/competitions";
 import type { ClubTeamCount } from "@/lib/competitionTeamCounts";
+import { isInDtrRange, rankingHref, type DtrRange } from "@/lib/dtr-ranges";
 import { RankingTable } from "@/components/ranking/RankingTable";
 import { LineupBuilder } from "@/components/ranking/LineupBuilder";
 
 interface Props {
   rows: RankingRow[];
+  /** Narrows the table only — the Lineup Builder always gets the whole club. */
+  dtrRange: DtrRange | null;
   clubs: string[];
   initialClub: string;
   competitions: Competition[];
@@ -25,6 +28,7 @@ interface Props {
  */
 export function ClubRankingView({
   rows,
+  dtrRange,
   clubs,
   initialClub,
   competitions,
@@ -36,14 +40,13 @@ export function ClubRankingView({
   const [isPending, startTransition] = useTransition();
 
   const changeClub = (next: string) => {
-    startTransition(() =>
-      router.push(next ? `/ranking?club=${encodeURIComponent(next)}` : "/ranking"),
-    );
+    startTransition(() => router.push(rankingHref({ dtr: dtrRange, club: next })));
   };
 
   // `rows` only ever contains roster-active players — lib/ranking.ts
   // excludes anyone dropped from FLTT's official list before this point.
   const roster = club ? rows.filter((r) => r.club === club) : [];
+  const tableRows = dtrRange ? rows.filter((r) => isInDtrRange(r.dtr, dtrRange)) : rows;
 
   return (
     <div
@@ -53,7 +56,13 @@ export function ClubRankingView({
       }
       aria-busy={isPending}
     >
-      <RankingTable rows={rows} clubs={clubs} club={club} onClubChange={changeClub} />
+      <RankingTable
+        rows={tableRows}
+        clubs={clubs}
+        club={club}
+        rangeLabel={dtrRange?.label ?? null}
+        onClubChange={changeClub}
+      />
       {club && roster.length > 0 && (
         <LineupBuilder
           club={club}

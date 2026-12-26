@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
+import { rankingHref, type DtrRange } from "@/lib/dtr-ranges";
 
 interface Props {
   clubs: string[];
   initialSearch: string;
+  dtrRange: DtrRange | null;
   searchPlaceholder: string;
   searchAriaLabel: string;
   clubFilterAriaLabel: string;
@@ -13,7 +15,7 @@ interface Props {
 }
 
 /**
- * The bare (no level, no club) ranking view is server-paginated — unlike
+ * The ranking view without a club is server-paginated — unlike
  * RankingTable, there's no full row list in the browser to filter locally,
  * so search and club selection navigate to a fresh server render instead of
  * updating in place. Picking a club hands off to ClubRankingView, which
@@ -22,6 +24,7 @@ interface Props {
 export function RankingBrowserControls({
   clubs,
   initialSearch,
+  dtrRange,
   searchPlaceholder,
   searchAriaLabel,
   clubFilterAriaLabel,
@@ -35,8 +38,7 @@ export function RankingBrowserControls({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          const value = search.trim();
-          router.push(value ? `/ranking?search=${encodeURIComponent(value)}` : "/ranking");
+          router.push(rankingHref({ dtr: dtrRange, search: search.trim() }));
         }}
       >
         <input
@@ -52,8 +54,7 @@ export function RankingBrowserControls({
       <select
         defaultValue=""
         onChange={(e) => {
-          const value = e.target.value;
-          router.push(value ? `/ranking?club=${encodeURIComponent(value)}` : "/ranking");
+          router.push(rankingHref({ dtr: dtrRange, club: e.target.value }));
         }}
         className="border-input bg-background focus:ring-ring rounded-md border px-3 py-2 text-sm shadow-sm focus:ring-2 focus:outline-none"
         aria-label={clubFilterAriaLabel}

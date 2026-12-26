@@ -124,7 +124,7 @@ export default async function PlayerPage({ params, searchParams }: PageProps) {
     return { ...m, opponent_name: nameWithClubCode(m.opponent_name, linked?.club) };
   });
   const matches = allMatches.filter((m) => m.season === selectedSeason);
-  // The live ranking (rank/klassierung) only ever reflects the current
+  // The live ranking (rank) only ever reflects the current
   // season — for a past season, the summary's own settled DTR is the only
   // number that still means anything.
   const ranking = isCurrentSeason ? rankingRows.find((r) => r.id === player.id) : undefined;

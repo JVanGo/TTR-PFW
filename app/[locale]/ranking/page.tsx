@@ -5,16 +5,18 @@ import { dateLocale } from "@/i18n/routing";
 import { getRankingRows, CURRENT_SEASON, type RankingRow } from "@/lib/ranking";
 import { getCompetitions, type Competition } from "@/lib/competitions";
 import { getCompetitionTeamCounts, type ClubTeamCount } from "@/lib/competitionTeamCounts";
+import { dtrRangeFromParam, isInDtrRange, type DtrRange } from "@/lib/dtr-ranges";
 import { nameMatcher } from "@/lib/name-search";
 import { createPublicClient } from "@/lib/supabase/public";
 import { fetchLatestSnapshotTeilrunde, snapshotDateFor } from "@/lib/verbandsrangliste";
+import { DtrRangePills } from "@/components/ranking/DtrRangePills";
 import { ClubRankingView } from "@/components/ranking/ClubRankingView";
 import { RankingBrowser } from "@/components/ranking/RankingBrowser";
 import { PAGE_SIZE } from "@/components/ranking/RankingTableRows";
 import { SiteFooter } from "@/components/SiteFooter";
 
 interface PageProps {
-  searchParams: Promise<{ club?: string; search?: string; page?: string }>;
+  searchParams: Promise<{ dtr?: string; club?: string; search?: string; page?: string }>;
 }
 
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
@@ -29,6 +31,8 @@ export default async function RankingPage({ searchParams }: PageProps) {
   const locale = await getLocale();
   const sp = await searchParams;
   const initialClub = sp.club ?? "";
+  const search = initialClub ? "" : (sp.search ?? "");
+  const dtrRange = dtrRangeFromParam(sp.dtr);
 
   const [all, competitions, teamCountsByCompetition, snapshotTeilrunde] = await Promise.all([
     getRankingRows(),
@@ -38,6 +42,13 @@ export default async function RankingPage({ searchParams }: PageProps) {
   ]);
   const snapshotDate =
     snapshotTeilrunde != null ? snapshotDateFor(CURRENT_SEASON, snapshotTeilrunde) : null;
+
+  const matches = nameMatcher(search);
+  const listed = initialClub
+    ? all.filter((p) => p.club === initialClub)
+    : search.trim()
+      ? all.filter((p) => matches(p.name))
+      : all;
 
   return (
     <>
@@ -74,16 +85,30 @@ export default async function RankingPage({ searchParams }: PageProps) {
         </div>
 
         <div className="mt-5 flex flex-col gap-4">
+          <DtrRangePills
+            selected={dtrRange}
+            dtrs={listed.map((p) => p.dtr)}
+            club={initialClub}
+            search={search}
+          />
           {initialClub ? (
             <RankingFiltered
               all={all}
+              rows={listed}
+              dtrRange={dtrRange}
               initialClub={initialClub}
               competitions={competitions}
               teamCountsByCompetition={teamCountsByCompetition}
               snapshotDate={snapshotDate}
             />
           ) : (
-            <RankingBrowserSection all={all} search={sp.search ?? ""} pageParam={sp.page} />
+            <RankingBrowserSection
+              all={all}
+              listed={listed}
+              dtrRange={dtrRange}
+              search={search}
+              pageParam={sp.page}
+            />
           )}
         </div>
       </div>
@@ -92,19 +117,22 @@ export default async function RankingPage({ searchParams }: PageProps) {
   );
 }
 
-/** A level or club is already narrowing things down, so the matching set
- * ships in full, with instant client-side search/pagination and a working
- * Lineup Builder. With a club picked, only that club's players ship (the
- * whole ranking was ~1.1 MB); picking another club in the dropdown loads
- * that club's page instead of filtering locally. */
+/** One club's players, with instant client-side search/pagination and the
+ * Lineup Builder. Only that club's players ship (the whole ranking was
+ * ~1.1 MB); picking another club in the dropdown loads that club's page
+ * instead of filtering locally. */
 function RankingFiltered({
   all,
+  rows,
+  dtrRange,
   initialClub,
   competitions,
   teamCountsByCompetition,
   snapshotDate,
 }: {
   all: RankingRow[];
+  rows: RankingRow[];
+  dtrRange: DtrRange | null;
   initialClub: string;
   competitions: Competition[];
   teamCountsByCompetition: Record<string, Record<string, ClubTeamCount>>;
@@ -115,7 +143,6 @@ function RankingFiltered({
     if (p.club) clubSet.add(p.club);
   }
   const clubs = Array.from(clubSet).sort((a, b) => a.localeCompare(b));
-  const rows = initialClub ? all.filter((p) => p.club === initialClub) : all;
 
   return (
     // Keyed by club so following a club link from inside this view (e.g. a
@@ -123,6 +150,7 @@ function RankingFiltered({
     <ClubRankingView
       key={initialClub}
       rows={rows}
+      dtrRange={dtrRange}
       clubs={clubs}
       initialClub={initialClub}
       competitions={competitions}
@@ -132,24 +160,28 @@ function RankingFiltered({
   );
 }
 
-/** The bare landing state (no level, no club): server-paginated instead of
- * shipping every player, since nothing has narrowed the list down yet. */
+/** The landing state (no club): server-paginated instead of shipping every
+ * player. The DTR range is applied here, on the server, too. */
 function RankingBrowserSection({
   all,
+  listed,
+  dtrRange,
   search,
   pageParam,
 }: {
   all: RankingRow[];
+  /** The players matching the search, before the DTR range. */
+  listed: RankingRow[];
+  dtrRange: DtrRange | null;
   search: string;
   pageParam: string | undefined;
 }) {
-  const matches = nameMatcher(search);
-  const searched = search.trim() ? all.filter((p) => matches(p.name)) : all;
+  const found = dtrRange ? listed.filter((p) => isInDtrRange(p.dtr, dtrRange)) : listed;
 
-  const pageCount = Math.max(1, Math.ceil(searched.length / PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
   const requestedPage = Number(pageParam);
   const page = Math.min(pageCount, Math.max(1, Number.isFinite(requestedPage) ? requestedPage : 1));
-  const rows = searched.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rows = found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
   const clubSet = new Set<string>();
   for (const p of all) {
@@ -160,11 +192,12 @@ function RankingBrowserSection({
   return (
     <RankingBrowser
       rows={rows}
-      totalCount={searched.length}
+      totalCount={found.length}
       page={page}
       pageCount={pageCount}
       clubs={clubs}
       search={search}
+      dtrRange={dtrRange}
     />
   );
 }

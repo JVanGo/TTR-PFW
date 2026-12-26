@@ -10,9 +10,7 @@ import type { Competition } from "@/lib/competitions";
 import type { ClubTeamCount } from "@/lib/competitionTeamCounts";
 import { Button } from "@/components/ui/button";
 
-export interface LineupRosterPlayer extends LineupPlayer {
-  klassierung: string;
-}
+export type LineupRosterPlayer = LineupPlayer;
 
 interface Props {
   club: string;

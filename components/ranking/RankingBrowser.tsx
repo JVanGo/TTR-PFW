@@ -2,6 +2,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { RankingTableRows, type RankingTableRow } from "@/components/ranking/RankingTableRows";
 import { RankingBrowserControls } from "@/components/ranking/RankingBrowserControls";
+import { rankingHref, type DtrRange } from "@/lib/dtr-ranges";
 import { WEEK_CHANGE_DAYS } from "@/lib/season";
 
 interface Props {
@@ -11,34 +12,46 @@ interface Props {
   pageCount: number;
   clubs: string[];
   search: string;
+  dtrRange: DtrRange | null;
 }
 
 /**
- * The bare "All players, no level, no club" landing view — unlike
+ * The "All players, no club" landing view — unlike
  * ClubRankingView/RankingTable, this never receives the full ~3,823-row
  * list. `page.tsx` sends just the current page (search-filtered) plus the
  * club names, and pagination/search here trigger a fresh server render
  * (via RankingBrowserControls / plain Links) instead of local filtering.
  */
-export async function RankingBrowser({ rows, totalCount, page, pageCount, clubs, search }: Props) {
+export async function RankingBrowser({
+  rows,
+  totalCount,
+  page,
+  pageCount,
+  clubs,
+  search,
+  dtrRange,
+}: Props) {
   const t = await getTranslations("RankingTable");
   const format = await getFormatter();
 
-  const pageHref = (p: number) =>
-    `/ranking?${search ? `search=${encodeURIComponent(search)}&` : ""}page=${p}`;
+  const pageHref = (p: number) => rankingHref({ dtr: dtrRange, search, page: p });
 
   return (
     <div className="flex flex-col gap-4">
       <RankingBrowserControls
         clubs={clubs}
         initialSearch={search}
+        dtrRange={dtrRange}
         searchPlaceholder={t("searchPlaceholder")}
         searchAriaLabel={t("searchAriaLabel")}
         clubFilterAriaLabel={t("clubFilterAriaLabel")}
         allClubsLabel={t("allClubs")}
       />
 
-      <p className="text-muted-foreground text-sm">{t("showing", { count: totalCount })}.</p>
+      <p className="text-muted-foreground text-sm">
+        {t("showing", { count: totalCount })}
+        {dtrRange && t("inRange", { range: dtrRange.label })}.
+      </p>
 
       <RankingTableRows
         rows={rows}

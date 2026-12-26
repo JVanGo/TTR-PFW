@@ -11,7 +11,6 @@ import { fetchDataVersion, type RankingStamp } from "@/lib/ranking-freshness";
 import { fetchLatestSnapshot } from "@/lib/verbandsrangliste";
 import { createPublicClient } from "@/lib/supabase/public";
 import { estimateTtr, isPlayerClass, type PlayerClass } from "@/lib/conversions";
-import { klassierungForDtr, type Klassierung } from "@/lib/klassierung";
 import { AGE_CATEGORIES, type AgeCategory } from "@/lib/age-categories";
 import {
   ersteinstufungFor,
@@ -39,7 +38,6 @@ export interface RankingRow {
   /** No rated match in 24+ months (see DëschTennisRating.pdf's Inaktivitätsabzug) — always false for youth players, who are exempt. */
   isMatchInactive: boolean;
   dtr: number;
-  klassierung: Klassierung;
   /** Non-null age_category (youth per the PDF's Ersteinstufung categories) — used by the Lineup Builder. */
   isYouth: boolean;
   isKader: boolean;
@@ -162,7 +160,6 @@ export async function computeRankingRows(
         !p.inactivity_exempt &&
         computeIsMatchInactive(p.last_match_date, todayIso),
       dtr,
-      klassierung: klassierungForDtr(dtr),
       isYouth: ageCategory != null,
       isKader: p.is_kader,
       ageCategory,

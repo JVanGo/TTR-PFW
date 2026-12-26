@@ -8,7 +8,6 @@ export interface RankingTableRow {
   name: string;
   club: string | null;
   dtr: number;
-  klassierung: string;
   isMatchInactive: boolean;
   weekChange: number | null;
 }
@@ -68,8 +67,8 @@ export function RankingTableRows({ rows, formatNumber, labels }: Props) {
   return (
     <>
       <div className="overflow-x-auto rounded-md border">
-        {/* No min width: on phones the club and class move under the name
-          instead of taking their own columns, so DTR stays on screen without
+        {/* No min width: on phones the club moves under the name
+          instead of taking its own column, so DTR stays on screen without
           scrolling. */}
         <table className="w-full text-sm">
           <thead className="bg-muted/60 text-muted-foreground">

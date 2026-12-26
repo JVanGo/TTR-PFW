@@ -30,7 +30,7 @@ export const KLASSIERUNG_BANDS = [
 
 export type Klassierung = (typeof KLASSIERUNG_BANDS)[number];
 
-/** Each class with its DTR boundaries — used by the About page equivalence table. */
+/** Each class with its DTR boundaries. The ranking page's filters use the ranges, without the names (lib/dtr-ranges.ts). */
 export const KLASSIERUNG_BOUNDARIES: Array<{
   label: Klassierung;
   min: number;
