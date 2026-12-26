@@ -133,6 +133,17 @@ describe("checkRound", () => {
     expect(checkRound(rows, categories, ROUND).established.players).toBe(0);
   });
 
+  it("leaves out adults who were newcomers in an earlier round", () => {
+    const thisRound = Array.from({ length: 6 }, () => game("adult", "other", true));
+    const earlier = {
+      ...game("adult", "other", true),
+      match_date: "2026-03-01",
+      k_is_newcomer_bonus: true,
+    };
+    expect(checkRound(thisRound, categories, ROUND).established.players).toBe(1);
+    expect(checkRound([...thisRound, earlier], categories, ROUND).established.players).toBe(0);
+  });
+
   it("measures frequent placers over 12 months, and only in games between adults", () => {
     const placements = Array.from({ length: 5 }, (_, i) =>
       adjustment("adult", "TOU Recken", `2026-0${i + 2}-10`, 12),

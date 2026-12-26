@@ -200,7 +200,13 @@ export interface RoundCheck {
   youth: { category: YouthCategory | "All"; gap: Gap | null }[];
 }
 
-/** `rows` must reach back 12 months before the round's end (for the placement counts). */
+/**
+ * `rows` must reach back 12 months before the round's end (for the placement
+ * counts). To compare two rounds, pass the same rows for both: an established
+ * adult is one with no newcomer game anywhere in them, so both rounds then
+ * use the same group. Adults who only recently passed 30 career games tend to
+ * still be gaining, and would hide part of a downward drift.
+ */
 export function checkRound(
   rows: CheckRow[],
   ageCategoryByPlayer: Map<string, string | null>,
@@ -214,7 +220,10 @@ export function checkRound(
   const total = (list: CheckRow[]) => list.reduce((s, r) => s + r.ttr_delta, 0);
   const named = (competition: string) => inRound.filter((r) => r.competition === competition);
 
-  // Established adults: enough games this round, and none on the newcomer bonus.
+  // Established adults: enough games this round, and no newcomer game in all of `rows`.
+  const recentNewcomers = new Set(
+    rows.filter((r) => r.k_is_newcomer_bonus).map((r) => r.player_id),
+  );
   const gamesByPlayer = new Map<string, CheckRow[]>();
   for (const r of games) {
     const list = gamesByPlayer.get(r.player_id);
@@ -225,9 +234,7 @@ export function checkRound(
     [...gamesByPlayer]
       .filter(
         ([id, list]) =>
-          isAdult(id) &&
-          list.length >= ESTABLISHED_MIN_GAMES &&
-          !list.some((r) => r.k_is_newcomer_bonus),
+          isAdult(id) && list.length >= ESTABLISHED_MIN_GAMES && !recentNewcomers.has(id),
       )
       .map(([id]) => id),
   );
@@ -351,7 +358,8 @@ export function renderReport(check: RoundCheck, previous: RoundCheck | null): st
     "",
     "**1. Are ratings drifting?**",
     "",
-    `Adults with at least ${ESTABLISHED_MIN_GAMES} rated games this round and past their newcomer games. ` +
+    `Adults with at least ${ESTABLISHED_MIN_GAMES} rated games in the round, without those who were still newcomers ` +
+      "(fewer than 30 career games) recently. " +
       "As a group they should stay about level.",
     "",
     head,
