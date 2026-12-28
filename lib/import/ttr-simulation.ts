@@ -47,15 +47,17 @@ export const INACTIVITY_DEDUCTION_STAGE_3_TOTAL = 120;
 export const INACTIVITY_DEDUCTION_COMPETITION = "Inaktivitätsabzug";
 const INACTIVITY_DEDUCTION_OPPONENT_LABEL = "Inactivity deduction";
 
-// Lowered from 15/10/5 on 2026-10-20 (Jeff's call): every placement bonus is
-// new rating created from nothing, and at 15/10/5 it was the main source of
-// rating inflation, concentrated on the players who enter the most
-// tournaments.
-export const PLACEMENT_TTR_BONUS: Record<1 | 2 | 3, number> = { 1: 12, 2: 8, 3: 4 };
-// Small-category rule (Jeff, 2026-11-01): fewer than 6 players of the
-// category's higher Klassierung entered -> players of that Klassierung only
-// get 8/4/2. Which placements qualify is decided in tournament-entries.ts.
-export const REDUCED_PLACEMENT_TTR_BONUS: Record<1 | 2 | 3, number> = { 1: 8, 2: 4, 3: 2 };
+// Tournament bonuses were abolished on 2026-12-28 (Jeff's call): each one was
+// new rating created from nothing. Before that: 15/10/5, then 12/8/4 from
+// 2026-10-20. Placements stay in the player's history as 0-point rows rather
+// than being dropped, because a placement also counts as activity: without
+// the row, a player whose only results are placements would get an
+// Inaktivitätsabzug or lose the rating they carry into the next season.
+export const PLACEMENT_TTR_BONUS: Record<1 | 2 | 3, number> = { 1: 0, 2: 0, 3: 0 };
+// Small-category rule (Jeff, 2026-11-01; 8/4/2 until 2026-12-28): fewer than
+// 6 players of the category's higher Klassierung entered. Which placements
+// qualify is decided in tournament-entries.ts; no effect while both are 0.
+export const REDUCED_PLACEMENT_TTR_BONUS: Record<1 | 2 | 3, number> = { 1: 0, 2: 0, 3: 0 };
 /** Appended to a placement row's label when the reduced bonus applied. */
 export const REDUCED_PLACEMENT_LABEL_SUFFIX = " (small category)";
 
@@ -910,7 +912,7 @@ export function simulateSeason(input: SimulationInput): SimulationResult {
             playerId: state.id,
             matchDate: event.placement.isoDate,
             competition: event.placement.competition,
-            opponentName: `Tournament — ${event.placement.place === 1 ? "1st" : event.placement.place === 2 ? "2nd" : "3rd"} place${reduced ? REDUCED_PLACEMENT_LABEL_SUFFIX : ""}`,
+            opponentName: `Tournament — ${event.placement.place === 1 ? "1st" : event.placement.place === 2 ? "2nd" : "3rd"} place${reduced && bonus > 0 ? REDUCED_PLACEMENT_LABEL_SUFFIX : ""}`,
             opponentPlayerId: null,
             opponentTtr: null,
             score: null,

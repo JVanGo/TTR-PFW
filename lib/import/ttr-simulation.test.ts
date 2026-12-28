@@ -588,7 +588,7 @@ describe("simulateSeason", () => {
     expect(playerLastMatchDates.find((s) => s.playerId === "a")!.returningGamesLeft).toBe(14);
   });
 
-  it("excludes TOU tournament games from per-game scoring but applies a flat placement bonus", () => {
+  it("excludes TOU tournament games from per-game scoring and lists a placement without any points", () => {
     const players = [player({ id: "a", name: "Alice", startingTtr: 1000 })];
     const matches: RawSeasonMatch[] = [
       match({
@@ -620,11 +620,11 @@ describe("simulateSeason", () => {
     expect(summary.tournamentGamesExcluded).toBe(1);
     expect(summary.matchesGraded).toBe(0);
     expect(matchRows).toHaveLength(1);
-    expect(matchRows[0].ttrDelta).toBe(4);
-    expect(matchRows[0].newTtr).toBe(1004);
+    expect(matchRows[0].ttrDelta).toBe(0);
+    expect(matchRows[0].newTtr).toBe(1000);
   });
 
-  it("gives the reduced 8/4/2 bonus for a small-category placement and labels it", () => {
+  it("gives no points for any place, still counts as activity, and drops the small-category label", () => {
     const players = [player({ id: "a", name: "Alice", startingTtr: 1000 })];
     const placements: RawSeasonPlacement[] = [1, 2, 3].map((place) => ({
       sortKey: `p${place}`,
@@ -634,7 +634,7 @@ describe("simulateSeason", () => {
       place: place as 1 | 2 | 3,
       reduced: true,
     }));
-    const { matchRows } = simulateSeason({
+    const { matchRows, playerLastMatchDates } = simulateSeason({
       players,
       staticTtrByNameKey: new Map(),
       matches: [],
@@ -643,8 +643,10 @@ describe("simulateSeason", () => {
       seasonStartIsoDate: SEASON_START,
     });
 
-    expect(matchRows.map((r) => r.ttrDelta)).toEqual([8, 4, 2]);
-    expect(matchRows[0].opponentName).toBe("Tournament — 1st place (small category)");
+    expect(matchRows.map((r) => r.ttrDelta)).toEqual([0, 0, 0]);
+    expect(matchRows.at(-1)!.newTtr).toBe(1000);
+    expect(matchRows[0].opponentName).toBe("Tournament — 1st place");
+    expect(playerLastMatchDates[0].lastMatchIsoDate).toBe("2025-11-13");
   });
 
   it("excludes COU FELTEN matches entirely, with no placement bonus substitute", () => {
