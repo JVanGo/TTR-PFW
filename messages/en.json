@@ -198,7 +198,7 @@
     "bySets": "By match length",
     "sets": "{count} sets",
     "noGames": "No games",
-    "note": "Rated games of the selected season. Forfeits, club tournament games and the Coupe Félix Felten are not included. “Similarly rated” means at most {margin} DTR points apart before the game."
+    "note": "Rated games of the selected season. Forfeits, club tournament games, the L&G-Days and the Coupe Félix Felten are not included. “Similarly rated” means at most {margin} DTR points apart before the game."
   },
   "TtrChart": {
     "vs": "vs",
@@ -218,8 +218,8 @@
     "inactivityBody": "A player who goes 24 months or more without a rated match starts losing DTR points, since a rating that hasn't been tested in that long no longer reflects their real current strength: −80 points at 24 months, a further −20 at 30 months, and a final −20 at 36 months, for a maximum deduction of −120. Youth players are exempt from this rule.",
     "distributionHeading": "Current rating distribution",
     "distributionSubtitle": "How today's {count, number} DTR values are spread out, grouped into bands of 100 points.",
-    "tournamentHeading": "Tournaments",
-    "tournamentSubtitle": "Club tournaments don't count towards the DTR: neither the games nor the final placings gain or cost any points.",
+    "tournamentHeading": "Tournaments and L&G-Days",
+    "tournamentSubtitle": "Club tournaments don't count towards the DTR: neither the games nor the final placings gain or cost any points. Games at the L&G-Days (ladies and girls days) aren't rated either, so nobody loses points for taking part.",
     "lineupRulesHeading": "Team lineup rules (Mannschaftsaufstellung)",
     "lineupRulesIntro1": "The Lineup Builder on the",
     "lineupRulesRankingLink": "Ranking page",

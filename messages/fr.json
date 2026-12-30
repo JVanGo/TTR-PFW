@@ -198,7 +198,7 @@
     "bySets": "Selon le nombre de sets",
     "sets": "{count} sets",
     "noGames": "Aucun match",
-    "note": "Matchs classés de la saison choisie. Les forfaits, les matchs de tournois de club et la Coupe Félix Felten ne sont pas inclus. « Niveau similaire » signifie au plus {margin} points de DTR d’écart avant le match."
+    "note": "Matchs classés de la saison choisie. Les forfaits, les matchs de tournois de club, les L&G-Days et la Coupe Félix Felten ne sont pas inclus. « Niveau similaire » signifie au plus {margin} points de DTR d’écart avant le match."
   },
   "TtrChart": {
     "vs": "contre",
@@ -218,8 +218,8 @@
     "inactivityBody": "Un joueur qui passe 24 mois ou plus sans match classé commence à perdre des points de DTR, car un classement qui n’a pas été mis à l’épreuve depuis si longtemps ne reflète plus son niveau actuel : −80 points à 24 mois, encore −20 à 30 mois, et un dernier −20 à 36 mois, soit une déduction maximale de −120. Les jeunes ne sont pas concernés par cette règle.",
     "distributionHeading": "Répartition actuelle des classements",
     "distributionSubtitle": "Comment les {count, number} valeurs de DTR actuelles se répartissent, par tranches de 100 points.",
-    "tournamentHeading": "Tournois",
-    "tournamentSubtitle": "Les tournois de club ne comptent pas pour le DTR : ni les matchs ni les places obtenues ne rapportent ou ne coûtent de points.",
+    "tournamentHeading": "Tournois et L&G-Days",
+    "tournamentSubtitle": "Les tournois de club ne comptent pas pour le DTR : ni les matchs ni les places obtenues ne rapportent ou ne coûtent de points. Les matchs des L&G-Days (journées dames et filles) ne sont pas classés non plus, afin que personne ne perde de points en y participant.",
     "lineupRulesHeading": "Règles de composition des équipes",
     "lineupRulesIntro1": "L’outil de composition des équipes sur la",
     "lineupRulesRankingLink": "page Classement",

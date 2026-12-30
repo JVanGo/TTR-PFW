@@ -198,7 +198,7 @@
     "bySets": "Nach Anzahl der Sätze",
     "sets": "{count} Sätze",
     "noGames": "Keine Partien",
-    "note": "Gewertete Partien der gewählten Saison. Forfaits, Partien bei Vereinsturnieren und die Coupe Félix Felten sind nicht enthalten. „Ähnlich eingestuft“ heißt: höchstens {margin} DTR-Punkte Unterschied vor der Partie."
+    "note": "Gewertete Partien der gewählten Saison. Forfaits, Partien bei Vereinsturnieren, die L&G-Days und die Coupe Félix Felten sind nicht enthalten. „Ähnlich eingestuft“ heißt: höchstens {margin} DTR-Punkte Unterschied vor der Partie."
   },
   "TtrChart": {
     "vs": "gegen",
@@ -218,8 +218,8 @@
     "inactivityBody": "Ein Spieler, der 24 Monate oder länger keine gewertete Partie bestritten hat, verliert DTR-Punkte, da eine so lange ungeprüfte Bewertung die tatsächliche aktuelle Spielstärke nicht mehr widerspiegelt: −80 Punkte nach 24 Monaten, weitere −20 nach 30 Monaten und noch einmal −20 nach 36 Monaten, insgesamt höchstens −120 Punkte. Jugendspieler sind von dieser Regel ausgenommen.",
     "distributionHeading": "Aktuelle Verteilung der Bewertungen",
     "distributionSubtitle": "Wie sich die {count, number} aktuellen DTR-Werte verteilen, gruppiert in 100-Punkte-Bänder.",
-    "tournamentHeading": "Turniere",
-    "tournamentSubtitle": "Vereinsturniere zählen nicht für den DTR: Weder die Partien noch die Platzierungen bringen oder kosten Punkte.",
+    "tournamentHeading": "Turniere und L&G-Days",
+    "tournamentSubtitle": "Vereinsturniere zählen nicht für den DTR: Weder die Partien noch die Platzierungen bringen oder kosten Punkte. Auch die Partien der L&G-Days (Damen- und Mädchentage) werden nicht gewertet, damit niemand durch die Teilnahme Punkte verliert.",
     "lineupRulesHeading": "Mannschaftsaufstellung",
     "lineupRulesIntro1": "Die Mannschaftsaufstellung auf der",
     "lineupRulesRankingLink": "Rangliste-Seite",

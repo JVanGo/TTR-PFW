@@ -63,7 +63,10 @@ export const REDUCED_PLACEMENT_LABEL_SUFFIX = " (small category)";
 
 // Competitions that never count towards the rating at all — no per-game
 // score, no placement bonus either, unlike TOU club tournaments.
-const NON_RATED_COMPETITION_PREFIXES = ["COU FELTEN"];
+// The ladies and girls days (L&G-Day) since 2026-12-30 (Jeff's call): under
+// the old rules players could only gain points there, so losing them for
+// taking part was unfair, and counting only gains would inflate ratings.
+const NON_RATED_COMPETITION_PREFIXES = ["COU FELTEN", "L&G"];
 
 export function isNonRatedCompetition(competition: string): boolean {
   const upper = competition.toUpperCase();

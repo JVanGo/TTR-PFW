@@ -649,6 +649,31 @@ describe("simulateSeason", () => {
     expect(playerLastMatchDates[0].lastMatchIsoDate).toBe("2025-11-13");
   });
 
+  it("excludes the ladies and girls days (L&G-Day) entirely", () => {
+    const { matchRows, summary } = simulateSeason({
+      players: [
+        player({ id: "a", name: "Alice", startingTtr: 1000 }),
+        player({ id: "b", name: "Bob", startingTtr: 1000 }),
+      ],
+      staticTtrByNameKey: new Map(),
+      matches: [
+        match({
+          playerNameKey: "alice",
+          opponentNameKey: "bob",
+          opponentName: "Bob",
+          competition: "L&G-Day",
+          won: false,
+        }),
+      ],
+      placements: [],
+      youthGrowthPeriods: IRRELEVANT_GROWTH_PERIODS,
+      seasonStartIsoDate: SEASON_START,
+    });
+
+    expect(summary.nonRatedGamesExcluded).toBe(1);
+    expect(matchRows).toHaveLength(0);
+  });
+
   it("excludes COU FELTEN matches entirely, with no placement bonus substitute", () => {
     const players = [
       player({ id: "a", name: "Alice", startingTtr: 1000 }),
