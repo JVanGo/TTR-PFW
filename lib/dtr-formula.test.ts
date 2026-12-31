@@ -31,7 +31,7 @@ describe("calculateMatchday", () => {
     const { games, newDtr } = calculateMatchday({ dtr: 1500, k: 16 }, [
       { opponent: { dtr: 1500, k: 20 }, won: true },
     ]);
-    expect(games[0].delta).toBe(8);
+    expect(games[0].exactDelta).toBe(8);
     expect(games[0].opponentDelta).toBe(-10);
     expect(games[0].opponentNewDtr).toBe(1490);
     expect(newDtr).toBe(1508);
@@ -43,18 +43,31 @@ describe("calculateMatchday", () => {
       { opponent: { dtr: 1720, k: 16 }, won: false },
       { opponent: { dtr: 1618, k: 16 }, won: true },
     ]);
-    expect(day.games.map((g) => g.delta + 0)).toEqual([0, 22]);
+    expect(day.games.map((g) => Math.round(g.exactDelta) + 0)).toEqual([0, 22]);
     expect(day.newDtr).toBe(1483);
   });
 
-  it("scores every game against the start-of-day rating and rounds each game on its own", () => {
+  it("scores every game against the start-of-day rating", () => {
     const day = calculateMatchday({ dtr: 1500, k: 16 }, [
       { opponent: { dtr: 1500, k: 16 }, won: true },
       { opponent: { dtr: 1500, k: 16 }, won: true },
     ]);
     // Both games use 1500, not 1508 for the second one.
-    expect(day.games.map((g) => g.delta)).toEqual([8, 8]);
+    expect(day.games.map((g) => g.exactDelta)).toEqual([8, 8]);
     expect(day.totalDelta).toBe(16);
+  });
+
+  it("rounds once for the whole matchday, not per game", () => {
+    // +11.44, +5.07 and −8 make +8.52: rounded once that is +9, while
+    // rounding each game first would give 11 + 5 − 8 = +8.
+    const day = calculateMatchday({ dtr: 1500, k: 16 }, [
+      { opponent: { dtr: 1560, k: 16 }, won: true },
+      { opponent: { dtr: 1450, k: 16 }, won: true },
+      { opponent: { dtr: 1500, k: 16 }, won: false },
+    ]);
+    expect(day.exactNewDtr).toBeCloseTo(1508.52, 2);
+    expect(day.totalDelta).toBe(9);
+    expect(day.newDtr).toBe(1509);
   });
 });
 

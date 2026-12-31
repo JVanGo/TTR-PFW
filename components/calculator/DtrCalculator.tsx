@@ -378,7 +378,11 @@ function Result({
   const t = useTranslations("Calculator");
   const locale = useLocale();
   const num = (n: number, digits: number) =>
-    n.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    n.toLocaleString(locale, {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+      useGrouping: false,
+    });
   const signed = (n: number) => (n + 0).toLocaleString(locale, { signDisplay: "exceptZero" });
   const tone = (n: number) =>
     n > 0
@@ -451,7 +455,6 @@ function Result({
                     p: num(g.winProbability, 3),
                     k: selfK,
                     exact: num(g.exactDelta, 2),
-                    delta: signed(g.delta),
                   })}
                 </p>
                 <p className="text-muted-foreground tabular-nums">
@@ -471,8 +474,8 @@ function Result({
         <p className="mt-4 font-medium tabular-nums">
           {t("totalLine", {
             calc: `${selfDtr}${result.games
-              .map((g) => (g.delta < 0 ? ` − ${-g.delta}` : ` + ${g.delta + 0}`))
-              .join("")} = ${result.newDtr}`,
+              .map((g) => ` ${g.exactDelta < 0 ? "−" : "+"} ${num(Math.abs(g.exactDelta), 2)}`)
+              .join("")} = ${num(result.exactNewDtr, 2)} → ${result.newDtr}`,
           })}
         </p>
         {mode === "matchday" && result.games.length > 1 && (

@@ -83,9 +83,8 @@ export interface CalculatorGame {
 
 export interface CalculatedGame {
   winProbability: number;
-  /** Your change for this game, before rounding: (result − P) × K. */
+  /** Your change for this game, unrounded: (result − P) × K. Only the matchday total is rounded. */
   exactDelta: number;
-  delta: number;
   /** The opponent's change for this one game (their own K, their own perspective). */
   opponentDelta: number;
   opponentNewDtr: number;
@@ -93,15 +92,17 @@ export interface CalculatedGame {
 
 export interface CalculatedMatchday {
   games: CalculatedGame[];
+  /** Your DTR plus every game's unrounded change; `newDtr` is this, rounded. */
+  exactNewDtr: number;
   totalDelta: number;
   newDtr: number;
 }
 
 /**
  * One competition on one matchday, settled the way the season simulation settles it: every
- * game uses the ratings from the start of the day, each game's change is
- * rounded on its own, and the changes are added up once at the end. A single
- * game is just a matchday with one entry.
+ * game uses the ratings from the start of the day, the unrounded changes are
+ * added up, and the result is rounded once at the end. A single game is just
+ * a matchday with one entry.
  */
 export function calculateMatchday(
   self: CalculatorSide,
@@ -114,13 +115,13 @@ export function calculateMatchday(
     return {
       winProbability: p,
       exactDelta,
-      delta: Math.round(exactDelta),
       opponentDelta,
       opponentNewDtr: opponent.dtr + opponentDelta,
     };
   });
-  const totalDelta = calculated.reduce((sum, g) => sum + g.delta, 0);
-  return { games: calculated, totalDelta, newDtr: self.dtr + totalDelta };
+  const exactNewDtr = self.dtr + calculated.reduce((sum, g) => sum + g.exactDelta, 0);
+  const newDtr = Math.round(exactNewDtr);
+  return { games: calculated, exactNewDtr, totalDelta: newDtr - self.dtr, newDtr };
 }
 
 export interface PointsTableRow {
