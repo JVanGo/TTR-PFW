@@ -157,10 +157,15 @@ async function streamToString(body: unknown): Promise<string> {
   return Buffer.concat(chunks).toString("utf-8");
 }
 
-/** Longest a single R2 request (including reading its body) may take before
- * it's treated as failed. A normal player file arrives in well under a
- * second; 60s leaves plenty of room for a slow-but-alive connection. */
-const R2_ATTEMPT_TIMEOUT_MS = 60_000;
+/** Longest each attempt at an R2 request (including reading its body) may
+ * take before it's treated as failed. A normal player file arrives in well
+ * under a second. Later attempts get longer, so a file that is merely slow to
+ * arrive can still finish. One entry per attempt. */
+const R2_ATTEMPT_TIMEOUTS_MS = [60_000, 120_000, 180_000, 180_000, 180_000, 180_000];
+
+/** Pause after each failed attempt, to sit out a slow spell at R2. Worst case
+ * one file takes ~18 min in total, well inside the weekly job's 90 min. */
+const R2_RETRY_WAITS_MS = [5_000, 15_000, 30_000, 60_000, 60_000];
 
 /** Rejects (and aborts the request) if `fn` hasn't settled within `ms` — a
  * connection that goes silent instead of erroring never rejects on its own. */
@@ -180,26 +185,33 @@ async function withTimeout<T>(fn: (signal: AbortSignal) => Promise<T>, ms: numbe
   }
 }
 
-/** Retries a single transient socket drop (e.g. ECONNRESET) talking to R2 —
- * confirmed in prod 2026-10-08, where one dropped connection ~5000 files into
- * an 8-minute, 5,116-file catalog fetch killed the whole weekly sync. Waits
- * 1s/2s between the 3 attempts; a non-transient failure (e.g. bad creds)
- * still surfaces immediately on the final attempt. Each attempt is also
- * capped at R2_ATTEMPT_TIMEOUT_MS — on 2026-10-23 a connection hung silently
- * and stalled the weekly sync for 20+ minutes with no error to retry on. */
-async function withR2Retry<T>(fn: (signal: AbortSignal) => Promise<T>, attempts = 3): Promise<T> {
-  let lastErr: unknown;
-  for (let attempt = 1; attempt <= attempts; attempt++) {
+/** True for an answer R2 would repeat however often it's asked (bad
+ * credentials, missing file): any 4xx except "timeout" and "too many requests". */
+function isPermanentR2Error(err: unknown): boolean {
+  const status = (err as { $metadata?: { httpStatusCode?: number } } | null)?.$metadata
+    ?.httpStatusCode;
+  return status != null && status >= 400 && status < 500 && status !== 408 && status !== 429;
+}
+
+/** Retries transient trouble talking to R2, where one bad file would
+ * otherwise kill the whole weekly sync: a dropped connection (2026-10-08), a
+ * connection that hung silently (2026-10-23), and a slow spell that outlasted
+ * the earlier 3 attempts with 1s/2s pauses (2027-01-01). Permanent errors
+ * surface immediately. */
+export async function withR2Retry<T>(fn: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
     try {
-      return await withTimeout(fn, R2_ATTEMPT_TIMEOUT_MS);
+      return await withTimeout(fn, R2_ATTEMPT_TIMEOUTS_MS[attempt]);
     } catch (err) {
-      lastErr = err;
-      if (attempt < attempts) {
-        await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
-      }
+      if (isPermanentR2Error(err) || attempt >= R2_RETRY_WAITS_MS.length) throw err;
+      const wait = R2_RETRY_WAITS_MS[attempt];
+      const reason = err instanceof Error ? err.message : String(err);
+      console.warn(
+        `  R2 attempt ${attempt + 1}/${R2_ATTEMPT_TIMEOUTS_MS.length} failed (${reason}), retrying in ${wait / 1000}s...`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, wait));
     }
   }
-  throw lastErr;
 }
 
 /**

@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   mapPlayerHistoryToSeasonData,
   playerIdFromHistoryKey,
+  withR2Retry,
   type PlayerHistory,
   type PlayerHistorySeason,
   type RencontresRawRow,
@@ -130,5 +131,42 @@ describe("playerIdFromHistoryKey", () => {
   it("skips the manifest and anything outside the folder", () => {
     expect(playerIdFromHistoryKey("player-histories/manifest.json")).toBeNull();
     expect(playerIdFromHistoryKey("other/17057.json")).toBeNull();
+  });
+});
+
+describe("withR2Retry", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("survives a slow spell of five failed attempts", async () => {
+    let calls = 0;
+    const fn = vi.fn(() =>
+      ++calls <= 5 ? new Promise<string>(() => {}) : Promise.resolve("file"),
+    );
+    const result = withR2Retry(fn);
+    await vi.runAllTimersAsync();
+    expect(await result).toBe("file");
+    expect(fn).toHaveBeenCalledTimes(6);
+  });
+
+  it("gives up after six attempts", async () => {
+    const fn = vi.fn(() => Promise.reject(new Error("ECONNRESET")));
+    const check = expect(withR2Retry(fn)).rejects.toThrow("ECONNRESET");
+    await vi.runAllTimersAsync();
+    await check;
+    expect(fn).toHaveBeenCalledTimes(6);
+  });
+
+  it("does not retry a permanent error such as bad credentials", async () => {
+    const denied = Object.assign(new Error("denied"), { $metadata: { httpStatusCode: 403 } });
+    const fn = vi.fn(() => Promise.reject(denied));
+    await expect(withR2Retry(fn)).rejects.toThrow("denied");
+    expect(fn).toHaveBeenCalledTimes(1);
   });
 });
